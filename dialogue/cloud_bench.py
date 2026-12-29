@@ -2,7 +2,9 @@
 
 from pathlib import Path
 from time import perf_counter
-import argparse, json, os, re, subprocess as sp
+import argparse, json, os, re, shutil, subprocess as sp
+from render_job import RENDERERS, render
+from produce import encode, PRESETS
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "benchmarks/dialogue"
@@ -10,6 +12,35 @@ CLIP = ASSETS / "Dialogue-540p30.blend"
 
 
 def measure(out, method, frames=150):
+    if method not in RENDERERS:
+        return legacy_measure(out, method, frames)
+    if not 1 <= frames <= 150:
+        raise ValueError(frames)
+    out.mkdir(parents=True)
+    shutil.copyfile(ASSETS / "dialogue.wav", out / "dialogue.wav")
+    (out / "timing.json").write_text(json.dumps({"duration": frames / 30}))
+    start = perf_counter()
+    report = render(CLIP, out, method, frames)
+    before_encode = perf_counter()
+    encode(out, PRESETS["preview"])
+    end = perf_counter()
+    report.update(
+        method=method,
+        fps=30,
+        size=[540, 960],
+        pipeline="preview-v1",
+        ffmpeg_and_probe_s=end - before_encode,
+        total_s=end - start,
+        seconds_per_frame=(end - start) / frames,
+        below_target=frames == 150 and (end - start) < 22.5,
+    )
+    text = json.dumps(report, indent=2)
+    (out / "results.json").write_text(text + "\n")
+    print(text)
+
+
+def legacy_measure(out, method, frames):
+    """Historic CPU profiles. Never eligible for automatic GPU selection."""
     out.mkdir(parents=True)
     raw = out / "frames"
     raw.mkdir()
@@ -42,8 +73,6 @@ def measure(out, method, frames=150):
             stderr=sp.STDOUT,
         )
     result["blender_s"] = perf_counter() - start
-    if method in ("cuda", "optix"):
-        result["gpu"] = re.search(r"^BENCH_GPU (.+)$", log.read_text(), re.M)[1]
     timings = [
         int(m) * 60 + float(s)
         for m, s in re.findall(r"Time: (\d+):([\d.]+) \(Saving", log.read_text())
@@ -123,6 +152,9 @@ def measure(out, method, frames=150):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    parser.add_argument("method", choices=("eevee2", "eevee4", "fast60", "optix", "cuda"))
+    parser.add_argument("method", choices=(*RENDERERS, "eevee2", "eevee4", "fast60"))
+    parser.add_argument("--frames", type=int, default=150)
     args = parser.parse_args()
-    measure(args.out.resolve(), args.method)
+    if not 1 <= args.frames <= 150:
+        parser.error("1–150 rutor")
+    measure(args.out.resolve(), args.method, args.frames)

@@ -18,7 +18,7 @@ def select_gpu(scene, prefs, backend):
     for device in devices:
         device.use = device.id == card.id
     scene.cycles.device = "GPU"
-    print(f"BENCH_GPU {backend} {card.name}", flush=True)
+    return card.name
 
 
 def tune(scene, mode):
@@ -55,11 +55,51 @@ def tune(scene, mode):
     scene.render.image_settings.color_mode = "RGB"
 
 
+def configure(scene, mode, prefs):
+    if mode in ("cuda", "optix"):
+        return select_gpu(scene, prefs, mode.upper())
+    if mode == "cpu":
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        return "CPU"
+    if mode == "eevee":
+        from cloud_gpu import probe
+
+        devices = list(probe())
+        nvidia = [d for d in devices if "NVIDIA" in d.get("vendor", "").upper()]
+        if not nvidia or len(nvidia) != len(devices):
+            raise RuntimeError(f"Kräver NVIDIA EGL med OpenGL 4.3. Hittade {devices}")
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+        scene.eevee.taa_render_samples = 16
+        scene.eevee.use_shadows = True
+        return nvidia[0]["renderer"]
+    tune(scene, mode)
+    return "legacy"
+
+
 if __name__ == "__main__":
     import bpy
+    import json
+    from pathlib import Path
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     mode = sys.argv[-1]
-    if mode in ("cuda", "optix"):
-        select_gpu(bpy.context.scene, bpy.context.preferences.addons["cycles"].preferences, mode.upper())
-    else:
-        tune(bpy.context.scene, mode)
+    sc = bpy.context.scene
+    device = configure(sc, mode, bpy.context.preferences.addons["cycles"].preferences)
+    print(
+        "TOWN_RENDER "
+        + json.dumps(
+            dict(
+                renderer=mode,
+                engine=sc.render.engine,
+                device=device,
+                samples=(
+                    sc.eevee.taa_render_samples
+                    if mode == "eevee"
+                    else sc.cycles.samples
+                ),
+                bounces=sc.cycles.max_bounces,
+            )
+        ),
+        flush=True,
+    )

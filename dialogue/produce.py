@@ -6,6 +6,7 @@ import json
 import subprocess as sp
 from math import ceil
 from speech import prepare, ROOT
+from render_job import RENDERERS, from_benchmark, select_renderer, render
 
 HERE = Path(__file__).parent.resolve()
 PRESETS = json.loads((HERE / "presets.json").read_text())
@@ -124,7 +125,15 @@ def main():
     parser.add_argument(
         "--stage", choices=("all", "prepare", "render", "encode"), default="all"
     )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--renderer", choices=RENDERERS)
+    group.add_argument("--benchmark", type=Path)
     args = parser.parse_args()
+    if args.benchmark and args.preset != "preview":
+        parser.error("GPU-provet gäller endast preview, 540 × 960 i 30 fps.")
+    requested = from_benchmark(args.benchmark) if args.benchmark else args.renderer
+    if requested == "eevee" and args.preset != "preview":
+        parser.error("Eevee stöds endast för preview.")
     out = args.out.resolve()
     scene = out / "Dialogue.blend"
     if PRESETS[args.preset].get("denoise") == "oidn":
@@ -146,6 +155,7 @@ def main():
                 raise ValueError(src)
             m["file"] = str(src)
         result["preset"] = args.preset
+        result["renderer"] = requested or "cpu"
         (out / "timing.json").write_text(json.dumps(result, indent=2))
         blender(
             ROOT / "assets/Town-2.blend",
@@ -159,9 +169,16 @@ def main():
     saved = json.loads((out / "timing.json").read_text())
     if saved.get("preset", args.preset) != args.preset:
         parser.error("Använd samma profil som vid prepare.")
+    renderer = select_renderer(saved, requested)
     if args.stage in ("all", "render"):
-        blender(scene, "-o", out / "frames/#####", "-a")
+        render(
+            scene, out, renderer, ceil(saved["duration"] * PRESETS[args.preset]["fps"])
+        )
     if args.stage in ("all", "encode"):
+        if "renderer" in saved:
+            metadata = json.loads((out / "render.json").read_text())
+            if metadata["renderer"] != renderer:
+                parser.error("Renderingen stämmer inte med vald profil.")
         encode(out, PRESETS[args.preset])
 
 
