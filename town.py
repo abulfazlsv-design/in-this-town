@@ -142,7 +142,12 @@ def prepare(p, base):
     return p
 
 
-def edit(folder, n, voice):
+def edit(folder, n, voice, size=(1080, 1920)):
+    filters = [f"scale={size[0]}:{size[1]}", "setsar=1"]
+    if size == (360, 640):
+        # Rumslig brusreducering för snabbtest med få Cycles-samplingar.
+        filters.append("nlmeans=s=4:p=5:r=9")
+    filters.append("format=yuv420p")
     cmd = [
         "ffmpeg",
         "-n",
@@ -170,7 +175,7 @@ def edit(folder, n, voice):
         "-t",
         str(n / FPS),
         "-vf",
-        "scale=1080:1920,setsar=1,format=yuv420p",
+        ",".join(filters),
         "-c:v",
         "libx264",
         "-crf",
@@ -183,7 +188,7 @@ def edit(folder, n, voice):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["story", "still", "film"])
+    parser.add_argument("mode", choices=["story", "still", "film", "walktest"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--topic", default="den röda knappen")
     parser.add_argument("--seed", type=int, default=5)
@@ -196,7 +201,17 @@ def main():
         with file.open("x") as out:
             json.dump(story(args.topic, args.seed), out, indent=2, ensure_ascii=False)
         return
-    p = prepare(json.loads(file.read_text()), base)
+    test = args.mode == "walktest"
+    if test:
+        plan = story(args.topic, args.seed)
+        plan["scenes"] = [
+            dict(seconds=3, action="walk", shot="track", face="happy", text="")
+        ]
+        plan["size"] = [360, 640]
+        plan["draft"] = True
+    else:
+        plan = json.loads(file.read_text())
+    p = prepare(plan, base)
     if not 1 <= args.frame <= p["frames"]:
         parser.error("Bildrutan ligger utanför manuset")
     for cmd, version in [
@@ -205,7 +220,9 @@ def main():
     ]:
         if not sp.check_output(cmd, text=True).startswith(version):
             raise RuntimeError(version)
-    folder = base / ("frames" if args.mode == "film" else "preview")
+    folder = (
+        base / {"film": "frames", "walktest": "walktest", "still": "preview"}[args.mode]
+    )
     folder.mkdir(exist_ok=args.mode == "still")
     job = folder / "job.json"
     job.write_text(json.dumps(p))
@@ -224,8 +241,9 @@ def main():
         ],
         check=True,
     )
-    if args.mode == "film":
-        sp.run(edit(folder, p["frames"], p["voice"]), check=True)
+    if args.mode in ("film", "walktest"):
+        cmd = edit(folder, p["frames"], p["voice"], p.get("size", (1080, 1920)))
+        sp.run(cmd, check=True)
 
 
 if __name__ == "__main__":

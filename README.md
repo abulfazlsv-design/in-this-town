@@ -81,3 +81,19 @@ i bildöversikterna. Granska även rörelser och synk i normal hastighet.
 - [bibek0k/Roblox-Shorts-Engine](https://github.com/bibek0k/Roblox-Shorts-Engine/tree/bee126b), speciallicens 4.1 av Bibek Debnath. Den medger kommersiella filmer men kräver gratis vidareförmedling av motorn även efter ändring samt bibehållna licens- och upphovsuppgifter. Tredjepartsnotiserna pekar på oklarheter om texturer och modeller. Ingen kod, berättarmetod eller resurs från den motorn ingår.
 
 Webbaserade renderare, externa spelresurser och installationsskript från referenserna ingår inte.
+
+## Granska gången utan att göra ett helt avsnitt
+
+Kör `python3 town.py walktest local/gangprov` i projektets rot.
+Välj en ny mapp för varje körning. Testet använder samma figur, gata och
+rörelsekod som en vanlig produktion. Det skapar en ljudlös MP4 i
+`local/gangprov/walktest/film.mp4` med 90 bildrutor på tre sekunder.
+Upplösningen är 360 × 640. FFmpeg minskar bildbruset i testet.
+Vanliga avsnitt behåller 1080 × 1920.
+
+Kör följande kommando efter testet för att kontrollera fotkontakt och
+vilande mun i Blender utan att rendera igen.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P check_walk.py -- local/gangprov/walktest/job.json
+```

@@ -16,10 +16,15 @@ sc = b.context.scene
 sc.render.engine = "CYCLES"
 sc.cycles.samples = 12 if still else 32
 sc.cycles.use_denoising = False
-sc.render.resolution_x, sc.render.resolution_y, sc.render.fps = 1080, 1920, 30
+sc.render.fps = 30
+if p.get("draft"):
+    sc.cycles.samples = 7
+    sc.cycles.max_bounces = 2
+    sc.render.use_persistent_data = True
+sc.render.resolution_x, sc.render.resolution_y = p.get("size", (1080, 1920))
 sc.frame_end = p["frames"]
 sc.world = b.data.worlds.new("Himmel")
-sc.world.color = (0.52, 0.72, 1)
+sc.world.color = (0.39, 0.55, 0.82)
 sc.view_settings.look = "AgX - Medium High Contrast"
 ink = "201932"
 skin = "FFAD70"
@@ -102,14 +107,15 @@ def street():
                 )
     b.ops.object.light_add(type="SUN")
     sun = b.context.object
-    sun.rotation_euler = (0.45, -0.55, -0.2)
-    sun.data.energy = 2.3
-    sun.data.angle = 0.22
-    b.ops.object.light_add(type="AREA", location=(1, -4, 6))
+    sun.rotation_euler = (0.62, 0.52, 0.15)
+    sun.data.energy = 3.2
+    sun.data.color = (1, 0.86, 0.69)
+    sun.data.angle = 0.16
+    b.ops.object.light_add(type="AREA", location=(3, -4, 6))
     lamp = b.context.object
-    lamp.data.energy = 380
+    lamp.data.energy = 480
     lamp.data.size = 5
-    aim(lamp, (1, 0, 2))
+    aim(lamp, (3, 0, 2))
 
 
 def aim(o, target):
@@ -192,54 +198,65 @@ def pose(t):
     action = scene["action"]
     walk = action == "walk"
     phase = elapsed * 2 * pi
+    ease = u * u * (3 - 2 * u)
+    glance = sin(pi * u) ** 4 if walk else 0
     jump = (
         0.58 * max(0, sin(min(pi, (elapsed + 0.08) * pi / 0.65)))
         if action == "jump"
         else 0
     )
     x = distance + 1.6 * elapsed * walk
-    hip = 1.255 + jump + (0.04 * sin(phase) ** 2 if walk else 0.014 * sin(4 * t))
+    hip = (
+        1.235 + jump + (0.064 * sin(phase - 0.14) ** 2 if walk else 0.014 * sin(4 * t))
+    )
     root.location = (x, 0, hip)
     root.rotation_euler.z = pi / 2 if walk else 0.08 * sin(t * 3)
     body.rotation_euler = (
-        0.08 * walk,
+        0.048 * walk + 0.012 * sin(2 * phase),
         0.035 * sin(phase) * walk,
-        0.115 * cos(phase) * walk,
+        -0.09 * cos(phase) * walk,
     )
     head.rotation_euler = (
-        0.06 * sin(5 * t),
-        0.075 * sin(3 * t),
-        -0.58 if walk else 0.105 * sin(t * 2),
+        0.038 * sin(2 * phase - 0.65) - 0.065 * glance,
+        0.035 * sin(3 * t) + 0.08 * glance,
+        -0.32 - 0.47 * glance + 0.055 * cos(phase) if walk else 0.105 * sin(t * 2),
     )
     for d, eye, brow, arm, fore, thigh, shin, shoe in limbs:
         q = (elapsed + (d == 1) * 0.5) % 1
-        # Foten står still i världen under stödhalvan. Lös knävinkeln med cosinussatsen.
-        forward = (
-            (0.4 - 1.6 * q if q < 0.5 else -0.4 * cos(2 * pi * (q - 0.5)))
-            if walk
-            else 0
-        )
-        lift = 0.225 * sin(pi * (2 * q - 1)) ** 2 if walk and q > 0.5 else 0
+        # 56 % markkontakt. I luften förflyttas foten ett helt steg
+        # med noll världshastighet vid både avstamp och landning.
+        swing = max(0, (q - 0.56) / 0.44)
+        stride = swing**3 * (10 - 15 * swing + 6 * swing**2)
+        forward = 1.6 * (0.28 - q + stride) if walk else 0
+        lift = 0.175 * sin(pi * swing) ** 2 if walk else 0
+        pitch = 0.23 * sin(2 * pi * swing) * sin(pi * swing) ** 2 if walk else 0
         down = hip - 0.23 - lift - jump
         bend = acos(min(1, sqrt(down**2 + forward**2) / 1.12))
         thigh.rotation_euler.x = -atan2(forward, down) - bend
         shin.rotation_euler.x = 2 * bend
-        shoe.rotation_euler.x = -thigh.rotation_euler.x - 2 * bend
+        shoe.rotation_euler.x = pitch - thigh.rotation_euler.x - 2 * bend
         strength = min(1, u * 7, (1 - u) * 7)
-        arm.rotation_euler = (forward * 1.3 - 0.1, -d * (0.14 + 2.7 * jump), 0)
-        fore.rotation_euler.x = -0.19
+        swing_arm = cos(2 * pi * q - 0.25) * walk
+        arm.rotation_euler = (
+            0.46 * swing_arm + 0.06 * walk - 0.1,
+            -d * (0.14 + 2.7 * jump),
+            0,
+        )
+        fore.rotation_euler.x = -0.29 + 0.14 * cos(2 * pi * q - 0.55) * walk
         if d == 1 and action == "wave":
             arm.rotation_euler.y -= strength * (2.15 + 0.34 * sin(13 * t))
         if d == -1 and action == "point":
             arm.rotation_euler.x -= 1.35 * strength
-        eye.scale.z = max(0.07, min(1, abs((t + 0.4) % 2.7 - 1.4) * 14))
+        blink = min(1, abs((t + 0.4) % 2.7 - 1.4) / 0.105)
+        eye.scale.z = 0.06 + 0.94 * blink**2 * (3 - 2 * blink)
+        brow.location.z = 0.84 + 0.08 * (scene["face"] == "shock")
+        brow.location.z += glance * (0.065 + 0.035 * d)
         brow.rotation_euler.y = (
             d * dict(shock=0.2, happy=-0.1, worry=0.43)[scene["face"]]
         )
-        brow.location.z = 0.84 + 0.08 * (scene["face"] == "shock")
     symbol = next(
         (v for a, z, v in p["mouth"] if a <= t < z),
-        "X" if p["mouth"] else dict(shock="E", happy="C", worry="B")[scene["face"]],
+        "X",
     )
     mouth.scale.x, mouth.scale.z = dict(
         A=(1, 0.13),
@@ -258,7 +275,7 @@ def pose(t):
 
     dx, depth, height, target = dict(
         push=(0.8 - 1.2 * u, 11.8 - 3.1 * min(1, elapsed * 0.96), 2.1, 2.25),
-        track=(4.6, -0.5 * u + 7.6, 2.1, 2),
+        track=(3.35 + 1.65 * ease, 7.25 - 1.3 * ease, 1.64 + 0.58 * ease, 2.02),
         close=(0.45, 5.3 - 0.4 * u, 3, 2.88),
         orbit=(3 * sin(1.6 * u - 0.8), 10.75, 2.8 - u, 2.05),
     )[scene["shot"]]
@@ -269,7 +286,7 @@ def pose(t):
     for _, poster_obj in posters:
         poster_obj.location.x = x + dx * 1.45 / depth
         poster_obj.rotation_euler.z = atan2(dx, depth)
-    aim(cam, (x, 0, target + jump * 0.55))
+    aim(cam, (x + (0.18 if walk else 0), 0, target + jump * 0.55))
     cam.data.dof.focus_distance = (cam.location - Vector((x, 0, hip + 1.65))).length
 
 
@@ -282,8 +299,9 @@ cam.data.lens = 48
 cam.data.dof.use_dof = True
 cam.data.dof.aperture_fstop = 3
 sc.render.image_settings.file_format = "PNG"
-for frame in ([still] if still else range(1, sc.frame_end + 1)):
-    sc.frame_set(frame)
-    pose((frame - 1) / 30)
-    sc.render.filepath = str(job.parent / f"{frame:05}.png")
-    b.ops.render.render(write_still=True)
+if __name__ == "__main__":
+    for frame in ([still] if still else range(1, sc.frame_end + 1)):
+        sc.frame_set(frame)
+        pose((frame - 1) / 30)
+        sc.render.filepath = str(job.parent / f"{frame:05}.png")
+        b.ops.render.render(write_still=True)
