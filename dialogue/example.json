@@ -1,0 +1,9 @@
+{
+  "language": "en",
+  "lines": [
+    {"speaker":"Kim","text":"Did you study for the test?","emotion":"curious","gesture":"ask","shot":"pair","pause":0.16},
+    {"speaker":"Rio","text":"All night!","emotion":"proud","gesture":"boast","shot":"single","pause":0.21},
+    {"speaker":"Kim","text":"Really?","emotion":"doubt","gesture":"lean","shot":"single","pause":0.28},
+    {"speaker":"Rio","text":"In my dreams.","emotion":"sheepish","gesture":"shrug","shot":"reveal","pause":0.81}
+  ]
+}
