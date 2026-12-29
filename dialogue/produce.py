@@ -28,6 +28,15 @@ def encode(out, preset):
         if not png.is_file():
             raise FileNotFoundError(png)
     path = out / "Dialogue.mp4"
+    if path.exists():
+        raise FileExistsError(path)
+    if preset.get("denoise") == "oidn":
+        from denoise import denoise
+
+        frames = denoise(frames, 1, count)
+        noise_filter = ""
+    else:
+        noise_filter = "nlmeans=s=6:p=5:r=11,"
     cmd = [
         "ffmpeg",
         "-n",
@@ -43,7 +52,7 @@ def encode(out, preset):
         str(out / "dialogue.wav"),
     ]
     # Matcha samma bildbehandling som School V2, inklusive manuella bildval.
-    graph = "[0:v]nlmeans=s=6:p=5:r=11,eq=saturation=1.09[base];"
+    graph = f"[0:v]{noise_filter}eq=saturation=1.09[base];"
     prev = "base"
     for n, meme in enumerate(data.get("memes", [])):
         src = Path(meme["file"])
@@ -118,6 +127,10 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve()
     scene = out / "Dialogue.blend"
+    if PRESETS[args.preset].get("denoise") == "oidn":
+        from denoise import require_oidn
+
+        require_oidn()
     if args.stage in ("prepare", "all"):
         if not sp.check_output(["blender", "--version"]).startswith(
             b"Blender 4.3.2"

@@ -16,7 +16,10 @@ if frame > sc.frame_end:
 sc.frame_set(frame)
 results = {}
 vertical = sc.render.resolution_y > sc.render.resolution_x
+# Specialprofiler med separat efterbearbetning mäts i compare_render.py.
 for name, p in profiles.items():
+    if "tuning" in p:
+        continue
     if (p["height"] > p["width"]) != vertical:
         continue
     sc.render.resolution_x = p["width"]

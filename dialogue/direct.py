@@ -28,6 +28,10 @@ sc.render.resolution_y = preset["height"]
 sc.cycles.samples = preset["samples"]
 sc.cycles.max_bounces = preset["bounces"]
 sc.render.use_persistent_data = True
+if "tuning" in preset:
+    from render_tuning import tune
+
+    tune(sc, preset["tuning"])
 sc.render.use_sequencer = False
 sc.render.filepath = "//frames/"
 # Avlägsna endast den fristående rekvisitan i denna kopia.
