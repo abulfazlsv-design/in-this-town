@@ -1,0 +1,57 @@
+{
+  "draft": {
+    "width": 270,
+    "height": 480,
+    "fps": 24,
+    "samples": 3,
+    "bounces": 2,
+    "crf": 19,
+    "frame": 61,
+    "device": "CPU",
+    "seconds": 0.502
+  },
+  "preview": {
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "samples": 5,
+    "bounces": 3,
+    "crf": 15,
+    "frame": 61,
+    "device": "CPU",
+    "seconds": 1.75
+  },
+  "portrait30": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "samples": 12,
+    "bounces": 3,
+    "crf": 15,
+    "frame": 61,
+    "device": "CPU",
+    "seconds": 15.354
+  },
+  "portrait60": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "samples": 12,
+    "bounces": 3,
+    "crf": 15,
+    "frame": 61,
+    "device": "CPU",
+    "seconds": 15.536
+  },
+  "landscape60": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "samples": 12,
+    "bounces": 3,
+    "crf": 15,
+    "frame": 61,
+    "device": "CPU",
+    "seconds": 15.112
+  }
+}
