@@ -4,11 +4,15 @@
 
 Använd inga betalda GPU-timmar eller röstkrediter utan godkännande. Den här guiden förutsätter en redan tillgänglig och godkänd miljö. Ingen del av verktyget skapar en Pod. En startad Pod kan debitera även när den står still. Lagring kan kosta även efter stopp.
 
+## Kontrollera uppstarten först
+
+Se [Runpod-start](Runpod-start.md) för de tre meddelandena från det senaste RTX 4090-provet. Webbterminalen fungerar. Kontrollera hämtningskod och lagring utan rendering innan du kör ett jobb.
+
 ## Innan nästa godkända prov
 
 1. Använd bilden i [[Kodning]]. Behåll bildens startkommando. Ingen animering ska starta vid uppstart. Processen tini håller tjänsten under uppsikt, och Bash finns för interaktiva sessioner. Det tidigare kommandot körde ett test och avslutades.
 2. Montera en **beständig volym på /workspace**. Enbart en mapp med det namnet räcker inte. Startprogrammet behöver kunna skapa den privata undermappen `/workspace/town-results`. Det ändrar inte ägare på hela volymen. Renderaren kör som användare 10001. Om volymen har egna behörighetsregler måste ägaren ge 10001 rätt att passera rotmappen och skriva i just undermappen. Inget jobb ska starta om lagringsprovet misslyckas.
-3. För webbhämtning, använd en separat hemlighet `TOWN_DOWNLOAD_TOKEN`. Skapa exempelvis 48 slumpmässiga bokstäver och siffror i en lösenordshanterare. Tillåtna tecken är A–Z, a–z, 0–9, understreck och bindestreck. Dela den aldrig i chatt, Git, URL eller en skärmbild. Alla med koden och ett jobbnamn kan hämta det jobbets filer. Rotera koden mellan användare. Utan en giltig kod lyssnar ingen webbserver.
+3. För webbhämtning, använd en separat hemlighet `TOWN_DOWNLOAD_TOKEN`. Skapa exempelvis 48 slumpmässiga bokstäver och siffror i en lösenordshanterare. Koden måste ha 32–128 tecken. Tillåtna tecken är A–Z, a–z, 0–9, understreck och bindestreck. Dela den aldrig i chatt, Git, URL eller en skärmbild. Alla med koden och ett jobbnamn kan hämta det jobbets filer. Rotera koden mellan användare. Utan en giltig kod lyssnar ingen webbserver.
 4. Tillåt bara **8080/http via Runpods HTTPS-proxy**. Öppna ingen publik TCP-port eller egen terminaltjänst. Servern förutsätter `X-Forwarded-Proto: https` på Runpod. Anslut via Connect och välj HTTP-tjänsten. Prova åtkomst innan någon rendering. Den adresseras som `https://<pod-id>-8080.proxy.runpod.net/`.
 5. Kontrollera ledigt utrymme även i /tmp. Där mellanlagras PNG lokalt för att undvika tusentals nätverksoperationer. 3 600 bilder på 1,2 MB kräver ungefär 4,3 GB före marginal. Resultat sparas som MP4, mätvärden och kontrollsummor, utan råbilder eller privata manus.
 
