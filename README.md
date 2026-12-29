@@ -1,1 +1,83 @@
 in this town video engine
+
+## Kom igång
+
+Kör kommandona i projektets rot med Python 3.10 eller senare, Blender 4.3.2,
+FFmpeg 7.1.5 och ffprobe. Inga API-nycklar behövs. Allt arbete sker lokalt.
+
+1. Skapa ett avsnitt med `python3 town.py story local/ett --topic "den blå nyckeln" --seed 7`.
+2. Öppna `local/ett/story.json`. Läs och justera replikerna i `text`. Välj ett nytt mappnamn för nästa avsnitt.
+3. Kör `python3 town.py still local/ett --frame 8`. Bilden sparas i `local/ett/preview/00008.png`. En sekund motsvarar 30 bildrutor. Första rutan är 1.
+4. Kontrollera flera tidpunkter innan du beställer en film. Testa koden med `python3 -m unittest -v`.
+
+Manuset byggs av svenska mallar med en öppning, jakt, paus och vändning.
+Ändra seed för att variera plats och händelse. Ämnet används i berättelsen.
+Nya föremål och miljöer som nämns i texten behöver modelleras separat.
+
+## Regi
+
+Ändra följande fält i story.json. Behåll dubbla citattecken runt text.
+
+| Fält | Val |
+|---|---|
+| hero, jacket | Namn och tröjans färg med sex hexadecimala tecken, exempelvis 00A99D |
+| seconds | Scenens längd i sekunder. Anpassa till inspelningen. |
+| action | jump (hopp), walk (gång), point (peka), wave (vinka) |
+| shot | push (åk fram), track (följ), close (närbild), orbit (åk runt) |
+| face | shock (överraskad), worry (orolig), happy (glad) |
+
+I scene.py bygger actor figuren, street gatan och pose beräknar rörelsen för varje tidpunkt.
+De återanvänds i alla avsnitt. Gången använder två ledade ben med beräknade knävinklar.
+Den första scenen börjar mitt i ett hopp. Kameran anpassas när en bild visas.
+
+## Din egen ElevenLabs-röst och valda memes
+
+Lägg en redan exporterad ljudfil och tidsfil i samma mapp som story.json.
+Ersätt motsvarande tre fält i manuset med exempelvis följande.
+
+```json
+{
+  "voice": "rost.mp3",
+  "timing": "mun.json",
+  "memes": [{"file":"min-bild.png","start":1.2,"end":2.4}]
+}
+```
+
+Använd bara material du får använda. Välj PNG eller JPEG. Varje bild placeras
+på en yta i 3D framför figuren. Tider räknas i sekunder från avsnittets början.
+Bilder får inte överlappa. Utan memes används en tom lista. Utan röst sätts
+voice och timing till null. Inga filer i local/ skickas till GitHub av standardflödet.
+
+För noggrann kontroll kan mun.json innehålla Rhubarb-format med tidsatta
+munformer. Exemplet nedan visar bara början av en replik.
+
+```json
+{"mouthCues":[{"start":0,"end":0.1,"value":"A"},{"start":0.1,"end":0.3,"value":"D"}]}
+```
+
+A är stängd mun, D öppen och X vila. Ange alla intervall i ordning.
+Motorn visar formerna A–H och X med olika bredd och höjd. Den läser även
+ElevenLabs alignment med characters, character_start_times_seconds och
+character_end_times_seconds. Bokstäver ger en ungefärlig tolkning av uttalet.
+Kontrollera läppsynken mot ljudet. En MP3 ensam räcker inte. Ingen röst
+hämtas, klonas eller genereras. Justera scenerna så att hela ljudet ryms.
+
+## Först när en hel film är beställd
+
+Kör då `python3 town.py film local/ett`. Blender renderar en PNG per ruta.
+FFmpeg sammanfogar bilder och eventuellt ljud till frames/film.mp4 i avsnittets
+mapp, H.264, 1080 × 1920, 30 bilder per sekund. Räkna med lång rendering på CPU.
+Använd en ny avsnittsmapp om frames redan finns. Utan röst blir filmen stum.
+
+Valfri efterkontroll med NumPy och Pillow installerade i Python
+körs med `python3 vendor/reels/short_qa.py local/ett/frames/film.mp4 local/ett/qa`.
+Läs qa/report.md och kontrollera misstänkta svarta eller stillastående rutor
+i bildöversikterna. Granska även rörelser och synk i normal hastighet.
+
+## Källor och licensbeslut
+
+- [playlikemen/roblox-reels-skill](https://github.com/playlikemen/roblox-reels-skill/tree/fd5397d), MIT. Endast short_qa.py från skills/roblox-reels/scripts ingår, oförändrad. Verktyget kommer enligt THIRD_PARTY_NOTICES.md från Mr omi. Båda MIT-texterna finns i vendor/reels. Musikfilerna saknar tydligt tillstånd och ingår inte.
+- [SandeshYaar/roblox-in-this-town](https://github.com/SandeshYaar/roblox-in-this-town/tree/f8cf9b1), MIT. Regiråden om snabba öppningar, helbild för rörelse och närbild för reaktioner har inspirerat egna Blender-funktioner. Inga filer kopierade.
+- [bibek0k/Roblox-Shorts-Engine](https://github.com/bibek0k/Roblox-Shorts-Engine/tree/bee126b), speciallicens 4.1 av Bibek Debnath. Den medger kommersiella filmer men kräver gratis vidareförmedling av motorn även efter ändring samt bibehållna licens- och upphovsuppgifter. Tredjepartsnotiserna pekar på oklarheter om texturer och modeller. Ingen kod, berättarmetod eller resurs från den motorn ingår.
+
+Webbaserade renderare, externa spelresurser och installationsskript från referenserna ingår inte.

@@ -12,3 +12,11 @@ Reglerna gäller alla framtida videor i hela projektet.
 ## Rendering i molnmiljön
 
 Om Cycles rapporterar att OpenImageDenoise saknas, stäng av brusreduceringen med `bpy.context.scene.cycles.use_denoising = False` och testa en enskild bildruta.
+
+## Arbetsflöde för In This Town
+
+- Läs README.md. Använd town.py och scene.py med Blender 4.3.2 och FFmpeg 7.1.5. Behåll 1080 × 1920 och 30 bilder per sekund.
+- Börja med synlig handling under första sekunden. Återanvänd actor, street och pose. Granska händer, fotkontakt, ansiktsuttryck och kamerautsnitt i flera provbilder.
+- Spara privata avsnitt under local/. Använd exporterad ElevenLabs-röst och tidsdata lokalt. Kontrollera munformer mot tal innan godkännande.
+- Kör python3 -m unittest -v vid ändringar. Rendera hela filmen först när användaren beställer den. Kontrollera då även ljud och rörelser med uppspelning och short_qa.py.
+- Bevara licenser i vendor/reels. Kontrollera rättigheter separat för nya resurser.
