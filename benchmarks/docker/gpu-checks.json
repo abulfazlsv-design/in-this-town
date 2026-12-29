@@ -1,0 +1,14 @@
+{
+  "eevee": {
+    "error": "RuntimeError: NVIDIA EGL saknas. Kräver NVIDIA Container Toolkit med graphics.",
+    "frames_written": 0
+  },
+  "optix": {
+    "error": "RuntimeError: Ingen OPTIX-GPU i Blender. Avbryter före rendering.",
+    "frames_written": 0
+  },
+  "cuda": {
+    "error": "RuntimeError: Ingen CUDA-GPU i Blender. Avbryter före rendering.",
+    "frames_written": 0
+  }
+}

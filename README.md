@@ -1,6 +1,9 @@
 # In This Town
 
 **Nästa session** – läs [RESUME.md](RESUME.md) och [prestandamätningarna](knowledge/Molnrendering.md) innan du startar några tester.
+
+Se [Docker och GPU](knowledge/Docker.md) och [senaste validering](knowledge/Dockertest.md) för den testade bilden och nästa hårdvaruprov.
+
 ## Skapa dialog med Kim och Rio
 
 School V2 är godkänd stilreferens. [Börja i den svenska projektguiden](knowledge/Start.md)

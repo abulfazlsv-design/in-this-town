@@ -1,0 +1,20 @@
+{
+  "renderer": "cpu",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 5,
+  "bounces": 3,
+  "blender_s": 16.769446275999826,
+  "frames": 3,
+  "method": "cpu",
+  "fps": 30,
+  "size": [
+    540,
+    960
+  ],
+  "pipeline": "preview-v1",
+  "ffmpeg_and_probe_s": 1.649698343999944,
+  "total_s": 18.421742215999984,
+  "seconds_per_frame": 6.140580738666661,
+  "below_target": false
+}

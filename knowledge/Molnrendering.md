@@ -2,6 +2,8 @@
 
 [[Start]] · [[Prestanda]] · [[Rendering]]
 
+Aktuellt arbetsflöde och tester finns i [[Docker]] och [[Dockertest]]. Mätningarna här gjordes före Docker-bygget.
+
 **Beslut** – behåll Blender, de godkända originalen och FFmpeg. Ingen uppmätt metod klarar ännu 0,15 sekunder per färdig bild. Nästa kandidat är Cycles på en kostnadsfri moln-GPU med originalets fem samplingar och tre ljusstudsar. Den behöver ingen konvertering av scenen. GPU-hastigheten är okänd.
 
 ## Vad tog fem sekunder att producera?

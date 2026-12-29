@@ -1,0 +1,9 @@
+SPECS 540x960 30/1 fps, 30 frames, 1.000 s; audio: aac 48000 Hz 1ch
+LOUDNESS I:         -16.6 LUFS | LRA:         0.0 LU | Peak:       -0.4 dBFS
+SILENCES none
+FRAMES 30; black []; unplanned white []; frozen spans >=12f []
+POPS (unplanned frame-diff spikes > 3x local median): []
+MOTION mean diff 9.51; frames with diff<0.3 (held): 0 (0%)
+
+PER SHOT  (luma mean / std / p2 / p98 / saturation mean, medians over the shot)
+  shot  0 f0-29: 0.564 / 0.248 / 0.077 / 0.856 / 0.484

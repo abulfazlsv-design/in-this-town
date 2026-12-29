@@ -1,0 +1,50 @@
+{
+    "conclusion": "success",
+    "html_url": "https://github.com/abulfazlsv-design/in-this-town/actions/runs/52517598319/job/162478632778",
+    "id": 162478632778,
+    "status": "completed",
+    "steps": [
+        {
+            "completed_at": "2026-12-29T12:10:21Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "started_at": "2026-12-29T12:10:20Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:10:24Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "started_at": "2026-12-29T12:10:21Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:11:22Z",
+            "conclusion": "success",
+            "name": "Build Linux amd64",
+            "started_at": "2026-12-29T12:10:24Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:13:25Z",
+            "conclusion": "success",
+            "name": "Validate the exact candidate offline",
+            "started_at": "2026-12-29T12:11:22Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:14:41Z",
+            "conclusion": "success",
+            "name": "Publish only after validation",
+            "started_at": "2026-12-29T12:13:25Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:14:42Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "started_at": "2026-12-29T12:14:42Z"
+        },
+        {
+            "completed_at": "2026-12-29T12:14:42Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "started_at": "2026-12-29T12:14:42Z"
+        }
+    ]
+}

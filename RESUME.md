@@ -11,25 +11,9 @@
 - 540 × 960 vid 30 fps är klart på CPU. Återanvänd [rådata, filmer och jämförelse](benchmarks/cloud540/). För 150 bilder tog Cycles med OIDN 79,693 s och Eevee via llvmpipe 147,816 s inklusive kodning. Upprepa inte dessa prov på samma maskin. Ingen av metoderna klarade målet. Ingen ny standard är vald.
 - Blender-export av ruta 61 via GLB tappade båda arealjusen. Pausa Three.js och Godot. GPU-val i a72db73 är testat utan grafikkort och med simulerade enheter. Alla 13 tester passerade. Verklig GPU-rendering återstår.
 
-## Nästa steg i molnet
+## Fortsätt med den validerade Docker-versionen
 
-1. Kontrollera tillåtna arbetsuppgifter, automatisering, kostnadsfri tilldelning, sessionslängd och återstående kvot i en ansluten molnsession. Kaggle är första kandidaten. Ingen Colab- eller Kaggle-session var ansluten och deras gränser kunde inte verifieras. Starta ingen schemalagd körning. Om hårdvara saknas, dokumentera hindret och avstå från att upprepa CPU-proven.
-2. Använd en privat arbetskopia på Linux med Blender 4.3.2, FFmpeg och ffprobe 7.1.5 samt Python 3. Utgå från projektroten. Använd befintlig Dialogue-540p30.blend och dialogue.wav i benchmarks/dialogue. Inga nya röster eller ny Rhubarb-körning behövs.
-
-```bash
-blender --version
-ffmpeg -version
-ffprobe -version
-python3 dialogue/cloud_gpu.py
-blender -b --python-expr 'import bpy; p=bpy.context.preferences.addons["cycles"].preferences; p.refresh_devices(); print([(d.type,d.name) for d in p.devices])'
-```
-
-3. Om kostnadsfri körning är tillåten och en NVIDIA-enhet visas i Cycles, välj en metod. Använd optix om den stöds, annars cuda. Kommandot nedan kräver en ny sökväg för resultatet. Kontrollera render.log vid fel. En saknad GPU avbryter Cycles-provet före första bilden.
-
-```bash
-python3 dialogue/cloud_bench.py local/gpu540 optix
-```
-
-4. För Eevee krävs hårdvaruaccelererad OpenGL 4.3 eller senare. Bara om EGL visar ett fysiskt kort, kör `python3 dialogue/cloud_bench.py local/gpu-ee540 eevee2` och kontrollera vilken enhet Blender belastar under provet. Eevee väljer själv grafikdrivrutin. Redovisa aldrig ett sådant resultat som GPU-tid utan belägg. GPU-kortet i sig löser inte skillnaden i stil.
-5. Jämför samma rutor 18, 61 och 85 och alla 150 bilder mot benchmarks/cloud540/reference.mp4. Granska färger, skuggor, ansikten, läppsynk och flimmer. Kravet är högst 22,5 s totalt för fem sekunder, helst 7,5–15 s. Realtid är 5 s. Testa 1080 × 1920 vid 30 fps först om 540 har tillräcklig marginal. Ändra då en kopia av 30-fps-scenen och anpassa verktygets upplösningskontroll. Ändra aldrig fps i en 60-fps-fil för att göra detta.
-6. Räkna också in tid för manus, ljud, scenbygge och molnöverföring innan tio olika filmer på 60–120 s per dag och 10–15 min per produktion bedöms möjligt. Dokumentera mätningar i knowledge, kör `python3 -m unittest -v`, gör commit, pusha och jämför HEAD med `git ls-remote origin refs/heads/main`. Lägg inga privata filer eller nycklar i Git.
+1. Börja i [Docker-guiden](knowledge/Docker.md) och [testprotokollet](knowledge/Dockertest.md). Hämta samma bild via angiven SHA om den är tillgänglig. Starta inte Runpod. Använd inga betalda tjänster, ingen ElevenLabs-nyckel och ingen GPU som kan medföra en kostnad.
+2. Nästa hårdvarutest kräver en redan tillgänglig kostnadsfri NVIDIA-värd med NVIDIA Container Toolkit. En virtuell skärm eller Mesa llvmpipe ger inga GPU-resultat. Kontrollera GPU, drivrutin, OptiX och faktisk NVIDIA EGL/OpenGL. Kör i tur och ordning optix och eevee enligt Docker-guiden. Spara resultaten i egna mappar. Avbryt vid saknad GPU.
+3. Använd bara den förberedda 30-fps-scenen. Jämför samma rutor 18, 61 och 85 samt hela rörelsen med benchmarks/cloud540/reference.mp4. Granska färger, skuggor, ansikten, läppsynk och flimmer. Kravet är under 22,5 s totalt för 150 rutor, helst 7,5–15 s. Realtid är 5 s. Ingen helfilm förrän kvalitet och prestanda är verifierade.
+4. Använd godkänt results.json med --benchmark i produktionen. För 120 sekunder och 30 fps ger 0,15 s/ruta 9 minuter. Räkna också med manus, ljud, scenbygge och molnöverföring. Spara mätvärden, dokumentera i knowledge och kontrollera att GitHub och lokal HEAD matchar.
