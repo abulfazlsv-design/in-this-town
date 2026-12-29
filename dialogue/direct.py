@@ -55,7 +55,11 @@ def shot(line, t, f):
         roll = 0.031 - 0.046 * u
     elif mode == "single" or mode == "reveal" and t < line["end"] + 0.035:
         location = (direction * (0.37 + 0.44 * u), -8.47 + 1.10 * u, 5.03 - 0.36 * u)
-        target = (direction * 1.50, 0, 4.27)
+        target = (
+            (direction * 1.50, 0, 4.27)
+            if preset["height"] > preset["width"]
+            else (direction * 0.45, 0, 4.18)
+        )
         lens = 46 + u * 3
         roll = direction * (0.052 - 0.08 * u)
     else:
@@ -68,7 +72,7 @@ def shot(line, t, f):
     axis = Vector(target) - cam.location
     cam.rotation_euler = axis.to_track_quat("-Z", "Y").to_euler()
     cam.rotation_euler.rotate_axis("Z", roll)
-    cam.data.lens = lens if preset["height"] > preset["width"] else lens * 0.79
+    cam.data.lens = lens if preset["height"] > preset["width"] else lens * 0.73
     cam.data.dof.focus_distance = axis.length
     keys(f, cam, "location", "rotation_euler")
     keys(f, cam.data, "lens", "dof.focus_distance")

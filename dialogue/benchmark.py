@@ -15,15 +15,16 @@ if frame > sc.frame_end:
     frame = (1 + sc.frame_end) // 2
 sc.frame_set(frame)
 results = {}
-lens = sc.camera.data.lens
+vertical = sc.render.resolution_y > sc.render.resolution_x
 for name, p in profiles.items():
+    if (p["height"] > p["width"]) != vertical:
+        continue
     sc.render.resolution_x = p["width"]
     sc.render.resolution_y = p["height"]
     sc.cycles.samples = p["samples"]
     sc.cycles.max_bounces = p["bounces"]
     sc.render.use_persistent_data = False
     sc.render.filepath = str(out / (name + ".png"))
-    sc.camera.data.lens = lens * (0.79 if p["width"] > p["height"] else 1)
     start = perf_counter()
     b.ops.render.render(write_still=True)
     elapsed = perf_counter() - start

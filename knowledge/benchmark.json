@@ -50,8 +50,8 @@
     "samples": 12,
     "bounces": 3,
     "crf": 15,
-    "frame": 61,
+    "frame": 121,
     "device": "CPU",
-    "seconds": 15.112
+    "seconds": 14.111
   }
 }
