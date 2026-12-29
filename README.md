@@ -137,3 +137,17 @@ För att justera rörelserna kan du ändra school.py och köra
 `blender -b assets/Town-2.blend --python-exit-code 1 -P school.py -- local/variant`.
 Öppna sedan local/variant/School.blend. Originalfilen lämnas orörd.
 För att återskapa stillbilderna används fortfarande board-läget.
+
+### School v2
+
+Kör `bash school.sh render v2` för att öppna den befintliga School.blend i
+Blender 4.3.2, byta rörelser i en kopia och rendera 150 bildrutor.
+FFmpeg 7.1.5 skapar en ljudlös film i 540 × 960 vid 30 bilder per sekund.
+Filerna heter `local/v2/School-v2.blend` och `local/v2/School-v2.mp4`.
+Kör `bash school.sh encode v2` för att enbart koda om färdiga PNG-bilder
+i local/v2. Flytta en tidigare MP4 före omkodning.
+
+Kamerabytena ligger på rutorna 28, 48, 78 och 113. Använd tidslinjens
+markörer i Blender för att granska träffarna på rutorna 42 och 90.
+I school_v2.py styr pose kropparna, face ögon och bryn, donut kastbanan
+och shot kameran. Munformerna följer enbart huvudena.
