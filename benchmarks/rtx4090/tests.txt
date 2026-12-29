@@ -1,0 +1,34 @@
+test_cut_in_gap (test_dialogue.Dialogue.test_cut_in_gap) ... ok
+test_mouth_transition (test_dialogue.Dialogue.test_mouth_transition) ... ok
+test_presets_and_audio_clock (test_dialogue.Dialogue.test_presets_and_audio_clock) ... ok
+test_silence (test_dialogue.Dialogue.test_silence) ... ok
+test_browser (test_pod.Safety.test_browser) ... ok
+test_existing_volume_is_private_and_dedicated (test_pod.Safety.test_existing_volume_is_private_and_dedicated) ... ok
+test_fail_closed (test_pod.Safety.test_fail_closed) ... Verifierat /tmp/tmpmb3o4_hd/town-results/nostop
+Verifierat /tmp/tmpmb3o4_hd/town-results/missing
+Verifierat /tmp/tmpmb3o4_hd/town-results/edited
+Hämtningsfönster 1 s före stopp
+ok
+test_stop_api_error (test_pod.Safety.test_stop_api_error) ... ok
+test_symlink_is_not_provisioned (test_pod.Safety.test_symlink_is_not_provisioned) ... ok
+test_verify_then_stop_only_current_pod (test_pod.Safety.test_verify_then_stop_only_current_pod) ... Verifierat /tmp/tmpyrr_tny0/town-results/demo
+Runpod har tagit emot stoppbegäran.
+ok
+test_choice_survives_separate_stages (test_render_job.RenderJob.test_choice_survives_separate_stages) ... ok
+test_cpu_uses_cycles (test_render_job.RenderJob.test_cpu_uses_cycles) ... ok
+test_no_eevee_fallback (test_render_job.RenderJob.test_no_eevee_fallback) ... ok
+test_only_a_complete_fast_gpu_benchmark_is_eligible (test_render_job.RenderJob.test_only_a_complete_fast_gpu_benchmark_is_eligible) ... ok
+test_eevee_uses_real_shadows (test_render_tuning.RenderTests.test_eevee_uses_real_shadows) ... ok
+test_fast_profile_preserves_resolution_fps_and_bounces (test_render_tuning.RenderTests.test_fast_profile_preserves_resolution_fps_and_bounces) ... ok
+test_missing_gpu_stops_before_render (test_render_tuning.RenderTests.test_missing_gpu_stops_before_render) ... ok
+test_reference_is_not_changed (test_render_tuning.RenderTests.test_reference_is_not_changed) ... ok
+test_single_gpu_keeps_reference_sampling (test_render_tuning.RenderTests.test_single_gpu_keeps_reference_sampling) ... ok
+test_alignment (test_town.Production.test_alignment) ... ok
+test_bad_timing (test_town.Production.test_bad_timing) ... ok
+test_local_voice_and_edit_without_movie (test_town.Production.test_local_voice_and_edit_without_movie) ... ok
+test_story (test_town.Production.test_story) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.006s
+
+OK

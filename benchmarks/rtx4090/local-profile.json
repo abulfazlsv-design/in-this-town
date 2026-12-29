@@ -1,0 +1,34 @@
+{
+  "frames": 150,
+  "fps": 30,
+  "size": [
+    540,
+    960
+  ],
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "seconds": {
+    "decode_color": 2.43402,
+    "decode_color_nlmeans": 72.01334,
+    "original": 79.47098,
+    "probe_original": 0.247,
+    "control_no_nlmeans": 14.48991,
+    "probe_control_no_nlmeans": 0.45708,
+    "control_veryfast": 6.18344,
+    "probe_control_veryfast": 0.18332
+  },
+  "quality": {
+    "original": {
+      "bytes": 4946683
+    },
+    "control_no_nlmeans": {
+      "bytes": 11000058,
+      "reference": "original",
+      "ssim": 0.821761
+    },
+    "control_veryfast": {
+      "bytes": 11580158,
+      "reference": "control_no_nlmeans",
+      "ssim": 0.977457
+    }
+  }
+}

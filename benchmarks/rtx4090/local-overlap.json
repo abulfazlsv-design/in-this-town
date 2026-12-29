@@ -1,0 +1,30 @@
+{
+  "renderer": "cpu",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 5,
+  "bounces": 3,
+  "blender_s": 59.38646333399811,
+  "frames": 8,
+  "encoder": "x264",
+  "overlap": true,
+  "filter_workers": 2,
+  "filter_worker_sum_s": 8.389068645999942,
+  "producer_window_s": 59.390302992000215,
+  "pipe_write_s": 0.05582423600208131,
+  "ffmpeg_wall_s": 61.16692543500176,
+  "ffprobe_s": 0.07715304199882667,
+  "encode_wall_s": 61.244382986002165,
+  "render_encode_s": 61.245548550999956,
+  "after_render_s": 1.859085217001848,
+  "method": "cpu",
+  "fps": 30,
+  "size": [
+    540,
+    960
+  ],
+  "pipeline": "preview-v2",
+  "total_s": 61.24557020400243,
+  "seconds_per_frame": 7.655696275500304,
+  "below_target": false
+}

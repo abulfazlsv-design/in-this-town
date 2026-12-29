@@ -1,6 +1,6 @@
 # Fortsätt här – In This Town
 
-**Nästa uppgift är en GPU-kontroll i molnet.** Läs AGENTS.md och [Molnrendering](knowledge/Molnrendering.md). Svara på svenska. Skolans Mac ska bara behöva en webbläsare. Inga betalda resurser, inga nya långfilmer, ingen ombyggnad eller kvalitetsförsämring. Ingen process behöver hållas vid liv.
+**OptiX vann på RTX 4090. Nästa prov gäller den nya kodningen och bildkvaliteten.** Läs AGENTS.md och [Molnrendering](knowledge/Molnrendering.md). Svara på svenska. Skolans Mac ska bara behöva en webbläsare. Inga betalda resurser, inga nya långfilmer, ingen ombyggnad eller kvalitetsförsämring. Ingen process behöver hållas vid liv.
 
 ## Det här är redan klart
 
@@ -9,11 +9,11 @@
 - `a409cec` sparar den valbara CPU-profilen fast60, OIDN-installation, jämförelseverktyg och tester. `e99851d` sparar uppmätta värden och de färdiga scenerna. Se [mätprotokoll](knowledge/Prestanda.md), [rådata](benchmarks/dialogue/results.json), [bildjämförelse](benchmarks/dialogue/comparison.png), [testfilm](benchmarks/dialogue/test-60.mp4).
 - Kör inte om 60-fps-testet, bygg inte om riggar, generera inte nytt ljud och skapa ingen ny munkfilm. Originalen, synkroniserad dialog och tidsdata finns i Git. Då passerade 11 Python-tester. Testfilmen kodades från befintlig 60-fps-scen med samma separata renderings- och filtersteg som fast60. Det samlade kommandot för den nya profilen har ännu inte provkörts från början till slut.
 - 540 × 960 vid 30 fps är klart på CPU. Återanvänd [rådata, filmer och jämförelse](benchmarks/cloud540/). För 150 bilder tog Cycles med OIDN 79,693 s och Eevee via llvmpipe 147,816 s inklusive kodning. Upprepa inte dessa prov på samma maskin. Ingen av metoderna klarade målet. Ingen ny standard är vald.
-- Blender-export av ruta 61 via GLB tappade båda arealjusen. Pausa Three.js och Godot. GPU-val i a72db73 är testat utan grafikkort och med simulerade enheter. Alla 13 tester passerade. Verklig GPU-rendering återstår.
+- Blender-export av ruta 61 via GLB tappade båda arealjusen. Pausa Three.js och Godot. GPU-val i a72db73 är testat utan grafikkort och med simulerade enheter. Alla 13 tester passerade. De första verkliga GPU-tiderna finns nu i [Kodning](knowledge/Kodning.md).
 
-## Fortsätt med den validerade Docker-versionen
+## Fortsätt här
 
-1. Börja i [Docker-guiden](knowledge/Docker.md) och [testprotokollet](knowledge/Dockertest.md). Hämta samma bild via angiven SHA om den är tillgänglig. Starta inte Runpod. Använd inga betalda tjänster, ingen ElevenLabs-nyckel och ingen GPU som kan medföra en kostnad.
-2. Nästa hårdvarutest kräver en redan tillgänglig kostnadsfri NVIDIA-värd med NVIDIA Container Toolkit. En virtuell skärm eller Mesa llvmpipe ger inga GPU-resultat. Kontrollera GPU, drivrutin, OptiX och faktisk NVIDIA EGL/OpenGL. Kör i tur och ordning optix och eevee enligt Docker-guiden. Spara resultaten i egna mappar. Avbryt vid saknad GPU.
-3. Använd bara den förberedda 30-fps-scenen. Jämför samma rutor 18, 61 och 85 samt hela rörelsen med benchmarks/cloud540/reference.mp4. Granska färger, skuggor, ansikten, läppsynk och flimmer. Kravet är under 22,5 s totalt för 150 rutor, helst 7,5–15 s. Realtid är 5 s. Ingen helfilm förrän kvalitet och prestanda är verifierade.
-4. Använd godkänt results.json med --benchmark i produktionen. För 120 sekunder och 30 fps ger 0,15 s/ruta 9 minuter. Räkna också med manus, ljud, scenbygge och molnöverföring. Spara mätvärden, dokumentera i knowledge och kontrollera att GitHub och lokal HEAD matchar.
+1. Läs [Kodning](knowledge/Kodning.md) och [Runpod](knowledge/Runpod.md). De tidigare testerna tog 46,30 s med OptiX och 63,76 s med Eevee. Upprepa inte de gamla testerna. Projektet har inga sparade filmer från de körningarna.
+2. Nästa kontroll kräver en redan tillgänglig kostnadsfri NVIDIA-värd eller uttryckligt nytt godkännande av kostnaden. Starta inte någon Pod, aktivera inte betalning och använd inte ElevenLabs-krediter. Kontrollera volym, webbåtkomst och token, terminal och säkerhetsstopp före GPU-arbete.
+3. Prova först endast OptiX med fyra filterprocesser, x264 fast och samma arkiverade 150 bilder i 540 × 960 och 30 fps. Behåll full grafik. Kontrollera total_s, after_render_s, ffprobe_s och tid för lagring. Sikta på under 22,5 s för 150 bilder. Räkna även med manus, ljud, scenbygge och leverans före ett produktionsbeslut.
+4. Hämta Dialogue.mp4, results.json och manifest.json. Kontrollera SHA-256 och granska rutor 18, 61 och 85 samt hela rörelsen mot benchmarks/cloud540/reference.mp4. Spara inte personliga nycklar eller privata filmer i Git. Verifiera stopp i Runpod. Först därefter kan man bedöma om veryfast eller NVENC behövs. Ingen helfilm förrän kvalitet och prestanda har verifierats.

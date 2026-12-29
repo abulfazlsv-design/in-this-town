@@ -2,7 +2,7 @@
 
 **Nästa session** – läs [RESUME.md](RESUME.md) och [prestandamätningarna](knowledge/Molnrendering.md) innan du startar några tester.
 
-Se [Docker och GPU](knowledge/Docker.md) och [senaste validering](knowledge/Dockertest.md) för den testade bilden och nästa hårdvaruprov.
+Se [RTX 4090 och kodning](knowledge/Kodning.md) för senaste testresultat och [Runpod](knowledge/Runpod.md) för säker hämtning, volym och automatiskt stopp. [Docker](knowledge/Docker.md) visar hur du kör lokala kontroller.
 
 ## Skapa dialog med Kim och Rio
 

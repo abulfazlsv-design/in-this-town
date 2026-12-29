@@ -1,0 +1,19 @@
+{
+  "input": "150 frames decoded once to YUV420p from the local filtered x264 MP4. Re-encode to null. No audio or filter.",
+  "trials_s": {
+    "x264": [
+      4.21465,
+      3.0189,
+      3.23643
+    ],
+    "veryfast": [
+      1.78989,
+      1.4945,
+      1.69152
+    ]
+  },
+  "medians_s": {
+    "x264": 3.23643,
+    "veryfast": 1.69152
+  }
+}

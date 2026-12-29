@@ -1,0 +1,11 @@
+{
+  "encoder": "x264",
+  "overlap": false,
+  "filter_workers": 4,
+  "filter_worker_sum_s": 177.98169192099158,
+  "producer_window_s": 0.0,
+  "pipe_write_s": 2.388006836998102,
+  "ffmpeg_wall_s": 48.286826749998,
+  "ffprobe_s": 0.2438533889981045,
+  "encode_wall_s": 48.53726606800046
+}

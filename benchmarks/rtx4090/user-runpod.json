@@ -1,0 +1,19 @@
+{
+  "source": "User-reported Runpod results, not rerun",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "frames": 150,
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "visual_review": false,
+  "optix": {
+    "blender_s": 18.11,
+    "ffmpeg_and_probe_s": 28.17,
+    "total_s": 46.3
+  },
+  "eevee": {
+    "blender_s": 33.71,
+    "ffmpeg_and_probe_s": 30.05,
+    "total_s": 63.76
+  }
+}

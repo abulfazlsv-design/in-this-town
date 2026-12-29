@@ -1,0 +1,11 @@
+{
+  "encoder": "veryfast",
+  "overlap": false,
+  "filter_workers": 4,
+  "filter_worker_sum_s": 102.8516050259932,
+  "producer_window_s": 0.0,
+  "pipe_write_s": 1.878955235999456,
+  "ffmpeg_wall_s": 29.330934420999256,
+  "ffprobe_s": 0.12296465600229567,
+  "encode_wall_s": 29.456386243997258
+}

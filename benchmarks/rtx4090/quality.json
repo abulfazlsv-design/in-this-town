@@ -1,0 +1,19 @@
+{
+  "source": "local/dialogue/frames, first 150 frames (CPU), 540x960, 30 fps",
+  "veryfast_ssim_against_reference": 0.991079,
+  "parallel_ssim_against_reference": 1.0,
+  "files": {
+    "reference": {
+      "bytes": 4946683,
+      "sha256": "4e07bbaa6e5dc95ee8953185735ff7173e9b06fc5485cf4c3e02036e94e53254"
+    },
+    "parallel": {
+      "bytes": 4946683,
+      "sha256": "4e07bbaa6e5dc95ee8953185735ff7173e9b06fc5485cf4c3e02036e94e53254"
+    },
+    "veryfast": {
+      "bytes": 5349989,
+      "sha256": "deb81f32a17cdd4a3316baf54b2dbd18737273c0ea418ce3d7cfb78cc4fd6dbf"
+    }
+  }
+}

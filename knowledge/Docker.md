@@ -6,10 +6,10 @@ Målet är tio unika filmer per dygn. Grundprofilen heter `preview` och ger stå
 
 ## Hämta den testade bilden
 
-Se [[Dockertest]] för mätresultat. Använd denna version på en redan tillgänglig Linuxvärd. Det lokala namnet town:gpu i exemplen ska peka på den hämtade bilden eller på ett eget kontrollerat bygge.
+Se [[Kodning]] och [[Runpod]] för den nya bilden. [[Dockertest]] gäller den tidigare versionen. Använd denna version på en redan tillgänglig Linuxvärd. Det lokala namnet town:gpu i exemplen ska peka på den hämtade bilden eller på ett eget kontrollerat bygge.
 
 ```bash
-bild=ghcr.io/abulfazlsv-design/in-this-town@sha256:1f19adc3e0e9ff2fc107e8148a8625969f1c67b89d8a9109632cccd08e8e781e
+bild=ghcr.io/abulfazlsv-design/in-this-town@sha256:a2468e3f637871dd25fe6fb253bff0ceb830ea2a3d30ac81d86cf1fe7724f717
 docker pull "$bild"
 docker tag "$bild" town:gpu
 ```
@@ -22,7 +22,7 @@ Kör i projektets rot på en Linuxvärd med Docker för AMD64. Ingen programvara
 docker build -t town:gpu .
 docker run --rm --network none town:gpu python3 -m unittest -v
 docker run --rm --network none town:gpu python3 docker/smoke.py
-docker run --rm --network none town:gpu python3 dialogue/cloud_bench.py /work/probe cpu --frames 3
+bash docker/check_pod.sh town:gpu
 ```
 
 Bygget kräver internet. Om molnets HTTPS-proxy har en egen betrodd CA, använd `docker build --secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt -t town:gpu .` med värdens kompletta certifikatkedja. Den monteras bara under installationen. Dockerfilen låser grundbilderna med SHA-256. Den kopierar Blender 4.3.2 ur LinuxServers bild för AMD64. Vår Debian-bild använder Python 3, Pillow, NumPy, FFmpeg och ffprobe 7.1.5, Flite både som program och som FFmpeg-filter, EGL, GLVND och bibliotek för X11. Rhubarb 1.14.0 och OIDN 2.5.1 hämtas med projektets kontrollsummor. Det äldre filtret OIDN används endast av fast60. Om Debian slutar erbjuda exakt paketversion ska bygget stoppa. Uppdatera då den verifierade paketkällan innan nästa bygge.
@@ -37,12 +37,14 @@ Kräver en kompatibel NVIDIA-drivrutin, NVIDIA Container Toolkit, åtkomst till 
 docker volume create town-results
 docker run --rm --network none --gpus device=0 town:gpu python3 dialogue/cloud_gpu.py
 docker run --rm --network none --gpus device=0 -v town-results:/work town:gpu \
-  python3 dialogue/cloud_bench.py /work/optix optix
+  python3 dialogue/cloud_bench.py /work/optix optix --workers 4
 docker run --rm --network none --gpus device=0 -v town-results:/work town:gpu \
-  python3 dialogue/cloud_bench.py /work/eevee eevee
+  python3 dialogue/cloud_bench.py /work/eevee eevee --workers 4
 ```
 
 Kör i följd för att undvika konkurrens om GPU:n. Cycles väljer bara ett kort och behåller fem samplingar och tre studsar. Alternativet `cuda` är ett separat prov. Eevee väljer bara NVIDIA via EGL, med 16 samplingar och skuggor på. GPU-valen ska stoppa vid saknad enhet. De äldre metoderna eevee2, eevee4 och fast60 är jämförelseprofiler som inte kan användas som GPU-intyg.
+
+Kommandona med /work använder en Docker-volym. För /workspace, webbhämtning och stopp på en Pod gäller [[Runpod]].
 
 Varje prov mäter ruta 1–150 från samma sparade skoldialog. results.json visar Blender med processstart och PNG, FFmpeg med ljud och kontroll av filen, samt sekunder per färdig ruta. Förberedelse av nytt manus, ljud, scen och filöverföring mäts separat. Fem sekunder ska ta **under 22,5 s**. Realtid kräver högst 5 s. Bevara resultat, logg och Dialogue.mp4 utanför en tillfällig container.
 
