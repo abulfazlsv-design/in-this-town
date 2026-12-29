@@ -424,4 +424,16 @@ if __name__ == "__main__":
     sc.cycles.samples = p["samples"]
     sc.cycles.max_bounces = 3
     sc.render.filepath = str(job.parent / f"preview-{n+1}.png")
+    if p.get("archive"):
+        assert not any(o.type == "MESH" and not o.data.vertices for o in sc.objects)
+        print(
+            "GEOMETRY",
+            sum(o.type == "MESH" for o in sc.objects),
+            "LIGHTS",
+            sum(o.type == "LIGHT" for o in sc.objects),
+        )
+        b.ops.wm.save_as_mainfile(
+            filepath=str(Path(__file__).parent / "assets" / f"Town-{n+1}.blend"),
+            compress=True,
+        )
     b.ops.render.render(write_still=True)

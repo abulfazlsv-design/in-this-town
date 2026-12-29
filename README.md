@@ -112,3 +112,28 @@ Tempot är ett förslag och behöver bedömas i rörelse efter godkännande.
 
 Det nya utseendet är ett valbart förslag. De tidigare lägena för gångtest,
 stillbild och film behåller sin figur tills stilen har godkänts.
+
+## Godkänd modellbank och skoltest
+
+Öppna filerna i assets med Blender 4.3.2. Varje Town-fil har en motsvarande
+godkänd PNG. Figurerna har separata kroppsdelar med föräldralänkar. Välj
+figurens rot i Outliner för att flytta den. Välj dess hierarki för att kopiera
+hela figuren till en annan scen. Gemensamma material följer med.
+
+| Fil | Innehåll |
+|---|---|
+| Town-1.blend | Mira, bageri, bakverk och ljus |
+| Town-2.blend | Kim, Rio, munk, skåp och korridor |
+| Town-3.blend | Rio, takterrass och stad |
+| School.blend | Redigerbar femsekunderssekvens, 150 bildrutor, klipp vid 33, 61 och 111 |
+
+Kör `bash school.sh` för att rendera School.blend och skapa local/school/School.mp4.
+Om alla PNG-bilder redan finns kan du köra `bash school.sh encode`.
+FFmpeg skriver inte över befintlig MP4. Flytta tidigare resultat före en ny körning.
+Skoltestet använder 540 × 960 och fem Cycles-samplingar per pixel för kortare
+rendering. FFmpeg minskar brus och använder samma färgmättnad som i förhandsbilderna.
+
+För att justera rörelserna kan du ändra school.py och köra
+`blender -b assets/Town-2.blend --python-exit-code 1 -P school.py -- local/variant`.
+Öppna sedan local/variant/School.blend. Originalfilen lämnas orörd.
+För att återskapa stillbilderna används fortfarande board-läget.

@@ -3,3 +3,7 @@ __pycache__/
 *.blend*
 *.mp4
 .env*
+!assets/Town-1.blend
+!assets/Town-2.blend
+!assets/Town-3.blend
+!assets/School.blend

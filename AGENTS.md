@@ -20,3 +20,10 @@ Om Cycles rapporterar att OpenImageDenoise saknas, stäng av brusreduceringen me
 - Spara privata avsnitt under local/. Använd exporterad ElevenLabs-röst och tidsdata lokalt. Kontrollera munformer mot tal innan godkännande.
 - Kör python3 -m unittest -v vid ändringar. Rendera hela filmen först när användaren beställer den. Kontrollera då även ljud och rörelser med uppspelning och short_qa.py.
 - Bevara licenser i vendor/reels. Kontrollera rättigheter separat för nya resurser.
+
+## Godkänd stil
+
+Använd assets/Town-1.blend, Town-2.blend och Town-3.blend som original.
+Behåll figurernas geometri, ansikten, frisyrer, kläder, material och ljussättning.
+Arbeta i kopior och jämför med motsvarande PNG. För Kim och Rio utgår
+school.py direkt från Town-2.blend. Behåll fasta munformer vid tystnad.
