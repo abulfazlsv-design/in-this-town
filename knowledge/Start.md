@@ -20,4 +20,4 @@ School V2, Git-commit `76c6ba5`, är godkänd stil. Behåll läsbarheten hos de 
 
 ## Aktuell prioritet
 
-Se [[Prestanda]] och RESUME.md i projektroten innan fler tester startas.
+Börja i [[Molnrendering]] och läs RESUME.md i projektroten. Äldre mätningar finns i [[Prestanda]].

@@ -2,7 +2,7 @@
 
 [[Start]] · [[Rendering]] · [[Kvalitetskontroll]]
 
-**Status** – paus efter genomförd 60-fps-jämförelse. Nästa prioritet är 540 × 960 vid 30 fps, följt av 1080 × 1920 vid 30 fps. Exakt nästa kommando finns i RESUME.md i projektets rot.
+**Status** – se [[Molnrendering]] för aktuella 540 × 960-prov i 30 fps. Nedan finns de äldre 60-fps-mätningarna.
 
 ## Faktiska mätningar
 
@@ -38,11 +38,11 @@ Rutor 98–193, 96 unika bilder, 1,6 s i 1080 × 1920 vid 60 fps. Tiderna mätte
 
 Det är 2,070 sekunder per färdig ruta i detta kortprov. Ingen svart eller frusen sekvens upptäcktes. Tre referensrutor är inte en komplett referensfilm. Ingen fullständig 60–120 sekunders film har tidtagits. Tidigare 78 minuter var en uppskattning för fem sekunder vid 60 fps.
 
-## Kvar att undersöka
+## Fortsättning
 
-- [ ] Mät 540 × 960 och 1080 × 1920 i **30 fps** med samma animerade scen. Tidigare preview gav 247,46 sekunder för 158 Blender-rutor i 540 × 960, utan kodning. Det var gamla profilen, inte en mätning av optimerade metoder vid 30 fps.
-- [ ] Kontrollera hela kostnaden mot 10–15 minuter per film, 60–120 sekunder och tio filmer om dagen. För längsta formatet krävs högst 0,25 sekunder per färdig ruta vid 15 minuter. Ingen metod är hittills verifierad för detta mål.
-- [ ] Undersök lokal GPU, Godot och Three.js utan att bygga om projektet. Ingen extern GPU har varit åtkomlig. Godot finns, Three.js är inte bekräftat installerat. Det saknas jämförbara renderingsmätningar för båda.
+- [x] Jämför 150 bilder i 540 × 960 vid 30 fps på CPU och kontrollera årsaken till avvikande ljus i en GLB-export.
+- [ ] Verifiera GPU och regler i en kostnadsfri molnmiljö. Följ RESUME.md före nästa prov.
+- [ ] Mät hela produktionstiden när renderingsmålet uppnåtts. Vänta med 1080 × 1920 vid 30 fps tills det finns marginal.
 - [ ] Kontrollera stil mot avsedd referens. Användaren anger cirka 144 sekunder. Den lokalt tillgängliga komprimerade referensen var 512 × 910, 30 fps, 2 455 rutor och 81,833 sekunder. Jämför inte längder som om de avsåg samma fil.
 
 Mätfiler och jämförelsebild ligger i benchmarks/dialogue i Git. Projektets äldre mätvärden finns kvar i [[Rendering]].

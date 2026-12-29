@@ -1,6 +1,6 @@
 # In This Town
 
-**Nästa session** – läs [RESUME.md](RESUME.md) och [prestandamätningarna](knowledge/Prestanda.md) innan du startar några tester.
+**Nästa session** – läs [RESUME.md](RESUME.md) och [prestandamätningarna](knowledge/Molnrendering.md) innan du startar några tester.
 ## Skapa dialog med Kim och Rio
 
 School V2 är godkänd stilreferens. [Börja i den svenska projektguiden](knowledge/Start.md)
