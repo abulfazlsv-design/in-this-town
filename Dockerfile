@@ -10,7 +10,7 @@ RUN --mount=type=secret,id=proxy_ca,mode=0444 set -eu; \
     printf 'Package: src:ffmpeg\nPin: version 7:7.1.5-0+deb13u1\nPin-Priority: 1001\n' >/etc/apt/preferences.d/ffmpeg; \
     apt-get update -o APT::Update::Error-Mode=any; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      ca-certificates curl unzip python3 python3-pil python3-numpy \
+      ca-certificates curl unzip procps wget tini python3 python3-pil python3-numpy \
       ffmpeg=7:7.1.5-0+deb13u1 flite libegl1 libgl1 libglvnd0 libopengl0 \
       libegl-mesa0 libgl1-mesa-dri libxrender1 libxfixes3 libxi6 libxkbcommon0 \
       libxrandr2 libxxf86vm1 libsm6 libxinerama1 libxcursor1 libpulse0 libdbus-1-3; \
@@ -22,10 +22,12 @@ RUN --mount=type=secret,id=proxy_ca,mode=0444 set -eu; \
     rm -rf local/tools/install.* local/oidn-install.*
 COPY --from=blender /blender/ /opt/blender/
 ENV PATH="/opt/blender:/opt/town/local/tools/Rhubarb-Lip-Sync-1.14.0-Linux:${PATH}" \
-    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
-    HOME=/tmp/town PYTHONDONTWRITEBYTECODE=1
-RUN useradd -u 10001 --no-create-home render && install -d -o render /work && \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,video \
+    SHELL=/bin/bash PYTHONDONTWRITEBYTECODE=1
+RUN useradd -u 10001 -m -s /bin/bash render && install -d -o render /work && \
     chmod -R a+rX /opt/town/local && blender --version | grep '^Blender 4.3.2$'
 COPY --chown=render:render . .
-USER render
-CMD ["python3","docker/smoke.py"]
+COPY --chmod=0755 docker/pod.py /usr/local/bin/town
+EXPOSE 8080
+ENTRYPOINT ["/usr/bin/tini","--","/usr/local/bin/town"]
+CMD ["serve"]

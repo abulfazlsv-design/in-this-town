@@ -19,7 +19,9 @@ def from_benchmark(path):
         and report.get("frames") == 150
         and report.get("size") == [540, 960]
         and report.get("fps") == 30
-        and report.get("pipeline") == "preview-v1"
+        and report.get("pipeline") in ("preview-v1", "preview-v2")
+        and report.get("encoder", "x264") in ("x264", "veryfast", "nvenc")
+        and report.get("filter_workers", 0) in range(9)
         and 0 < report.get("total_s", 0) < 22.5
     ):
         raise ValueError("Kräver ett godkänt GPU-tidsprov under 22,5 s för 150 rutor.")
@@ -49,7 +51,7 @@ def environment(renderer):
     return env
 
 
-def render(scene, out, renderer, count):
+def render(scene, out, renderer, count, cancel=None):
     if renderer not in RENDERERS or count < 1:
         raise ValueError((renderer, count))
     raw = out / "frames"
@@ -77,7 +79,15 @@ def render(scene, out, renderer, count):
     log = out / "render.log"
     start = perf_counter()
     with log.open("w") as stream:
-        result = sp.run(cmd, env=environment(renderer), stdout=stream, stderr=sp.STDOUT)
+        with sp.Popen(
+            cmd, env=environment(renderer), stdout=stream, stderr=sp.STDOUT
+        ) as result:
+            while result.poll() is None:
+                if cancel is None:
+                    result.wait()
+                elif cancel.wait(0.025):
+                    result.kill()
+                    raise RuntimeError("Avbröt Blender efter kodningsfel")
     seconds = perf_counter() - start
     text = log.read_text(errors="replace")
     if result.returncode:

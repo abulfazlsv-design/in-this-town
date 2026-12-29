@@ -77,6 +77,20 @@ def main(root):
     check(len(thumbnails) > 2, "Statisk sekvens")
     movie = out / "Dialogue.mp4"
     run("ffmpeg", "-v", "error", "-xerror", "-i", movie, "-f", "null", "-")
+    # Verify the optimized filter order against the original on the same PNGs.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dialogue"))
+    from produce import PRESETS, encode
+
+    parallel = root / "parallel"
+    parallel.mkdir()
+    for name in ("frames", "timing.json", "dialogue.wav"):
+        (parallel / name).symlink_to(out / name)
+    encode(parallel, PRESETS["preview"], workers=2)
+    check(
+        movie.read_bytes() == (parallel / "Dialogue.mp4").read_bytes(),
+        "Parallell export avviker från referensen",
+    )
+    check("h264_nvenc" in run("ffmpeg", "-encoders"), "FFmpeg saknar NVENC")
     streams = json.loads(
         run(
             "ffprobe",

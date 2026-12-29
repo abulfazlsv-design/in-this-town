@@ -38,7 +38,7 @@ jobs:
         run: |
           docker run --rm --network none "$IMAGE" python3 -m unittest -v
           docker run --rm --network none "$IMAGE" python3 docker/smoke.py
-          docker run --rm --network none "$IMAGE" python3 dialogue/cloud_bench.py /work/probe cpu --frames 3
+          bash docker/check_pod.sh "$IMAGE"
       - name: Publish only after validation
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
