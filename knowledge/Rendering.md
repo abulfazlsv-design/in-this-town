@@ -27,3 +27,7 @@ blender -b local/min-scen/Dialogue.blend --python-exit-code 1 -P dialogue/benchm
 python3 dialogue/produce.py dialogue/example.json local/bred --preset landscape60 --stage prepare
 blender -b local/bred/Dialogue.blend --python-exit-code 1 -P dialogue/benchmark.py -- local/tider-bred
 ```
+
+## Prestandatest
+
+För nya mätningar och återstående 30-fps-arbete, läs [[Prestanda]].

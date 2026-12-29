@@ -17,3 +17,7 @@ tags: [in-this-town, start]
 ## Grundbeslut
 
 School V2, Git-commit `76c6ba5`, är godkänd stil. Behåll läsbarheten hos de blockformade figurerna, färgerna, kläderna och skolans ljussättning. Jobba i kopior. Använd Blender för 3D och FFmpeg för ljud, klipp och export. Tillåt inga betalda anrop utan uttryckligt godkännande.
+
+## Aktuell prioritet
+
+Se [[Prestanda]] och RESUME.md i projektroten innan fler tester startas.
