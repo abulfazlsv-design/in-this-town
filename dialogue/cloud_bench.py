@@ -42,6 +42,8 @@ def measure(out, method, frames=150):
             stderr=sp.STDOUT,
         )
     result["blender_s"] = perf_counter() - start
+    if method in ("cuda", "optix"):
+        result["gpu"] = re.search(r"^BENCH_GPU (.+)$", log.read_text(), re.M)[1]
     timings = [
         int(m) * 60 + float(s)
         for m, s in re.findall(r"Time: (\d+):([\d.]+) \(Saving", log.read_text())
@@ -121,6 +123,6 @@ def measure(out, method, frames=150):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    parser.add_argument("method", choices=("eevee2", "eevee4", "fast60"))
+    parser.add_argument("method", choices=("eevee2", "eevee4", "fast60", "optix", "cuda"))
     args = parser.parse_args()
     measure(args.out.resolve(), args.method)
