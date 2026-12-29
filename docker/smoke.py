@@ -27,11 +27,14 @@ def main(root):
         ("ffprobe", "-version", "ffprobe version 7.1.5"),
         ("rhubarb", "--version", "1.14.0"),
     ]:
-        line = run(program, flag).splitlines()[0]
+        line = run(program, flag).strip().splitlines()[0]
         check(expected in line, line)
         versions[program] = line.split(" Copyright")[0]
     check(" flite " in run("ffmpeg", "-filters"), "FFmpeg saknar Flite")
-    check("flite" in run("flite", "--version").lower(), "Flite saknas")
+    versions["flite"] = run("dpkg-query", "-W", "-f=${Version}", "flite")
+    sample = root / "flite.wav"
+    run("flite", "-t", "Hello", "-o", str(sample))
+    check(sample.stat().st_size > 1000, "Flite genererade inget ljud")
     backends = run(
         "blender",
         "-b",
