@@ -2,6 +2,8 @@
 
 **Nästa session** – läs [RESUME.md](RESUME.md) och [prestandamätningarna](knowledge/Molnrendering.md) innan du startar några tester.
 
+På Runpods FUSE-volym, följ [Krypterad lagring och mallinställningar](knowledge/Runpod-start.md). Kontrollera lagringen med `town storage-check` före rendering.
+
 Se [RTX 4090 och kodning](knowledge/Kodning.md) för senaste testresultat och [Runpod](knowledge/Runpod.md) för säker hämtning, volym och automatiskt stopp. [Docker](knowledge/Docker.md) visar hur du kör lokala kontroller.
 
 ## Skapa dialog med Kim och Rio

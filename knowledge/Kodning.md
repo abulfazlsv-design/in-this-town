@@ -4,7 +4,11 @@
 
 **Rekommendation** – prova OptiX, fyra parallella FFmpeg-filter och x264 fast med CRF 15 i 540 × 960 och 30 fps. Behåll färger, skuggor, originalets fem samplingar, tre studsar och brusfilter. Bildkvaliteten från den riktiga GPU:n är fortfarande öppen. Kontrollera resultat på samma kamera innan en längre produktion.
 
-## Validerad Docker-bild
+## Docker-bild för FUSE
+
+Se [[Runpod-start]] för aktuell version med krypterad resultatlagring. Använd inte den äldre bilden nedan på volymen som nekar ägarbyte.
+
+## Tidigare validerad Docker-bild
 
 `ghcr.io/abulfazlsv-design/in-this-town:87fd8db921608a2d8c2f008bb62bd7e0af95d2a2`
 

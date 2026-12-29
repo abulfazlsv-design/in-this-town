@@ -20,4 +20,4 @@ School V2, Git-commit `76c6ba5`, är godkänd stil. Behåll läsbarheten hos de 
 
 ## Aktuell prioritet
 
-Börja i [[Kodning]] och [[Runpod]]. Äldre CPU-tester finns i [[Docker]] och [[Dockertest]]. Se även [[Molnrendering]] och läs RESUME.md i projektroten. Äldre mätningar finns i [[Prestanda]].
+Börja i [[Runpod-start]] för säker FUSE-lagring. Fortsätt med [[Runpod]] och [[Kodning]]. Äldre CPU-tester finns i [[Docker]] och [[Dockertest]]. Se även [[Molnrendering]] och läs RESUME.md i projektroten. Äldre mätningar finns i [[Prestanda]].

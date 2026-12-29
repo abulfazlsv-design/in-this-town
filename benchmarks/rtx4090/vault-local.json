@@ -1,0 +1,17 @@
+{
+  "environment": "local Docker host CPU, temporary filesystem, simulated 0777 and denied chown; no real FUSE or GPU",
+  "source": "previous x264 CPU 540x960, 150 frames",
+  "size": 4946683,
+  "sha256": "4e07bbaa6e5dc95ee8953185735ff7173e9b06fc5485cf4c3e02036e94e53254",
+  "save_with_probe_and_readback_s": [
+    0.140407,
+    0.103055,
+    0.090633,
+    0.103043,
+    0.107395
+  ],
+  "median_s": 0.103055,
+  "reopened_download_byte_identical": true,
+  "invalid_token_http": 403,
+  "modified_file_http": 404
+}

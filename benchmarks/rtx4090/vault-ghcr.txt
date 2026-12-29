@@ -1,0 +1,3 @@
+Name:      ghcr.io/abulfazlsv-design/in-this-town:590915fdb1c08b72d98448a8ecc6fb256e9216b4
+MediaType: application/vnd.docker.distribution.manifest.v2+json
+Digest:    sha256:8b9de0cdfcb058f5ce2270cc607ed153f6920a5cb0a4f700611889a5c2c966f1

@@ -6,15 +6,17 @@ Målet är tio unika filmer per dygn. Grundprofilen heter `preview` och ger stå
 
 ## Hämta den testade bilden
 
-Se [[Kodning]] och [[Runpod]] för den nya bilden. [[Dockertest]] gäller den tidigare versionen. Använd denna version på en redan tillgänglig Linuxvärd. Det lokala namnet town:gpu i exemplen ska peka på den hämtade bilden eller på ett eget kontrollerat bygge.
+Se [[Runpod-start]] för den nya bilden med krypterad lagring på FUSE. [[Dockertest]] gäller den tidigare versionen. Använd denna version på en redan tillgänglig Linuxvärd. Det lokala namnet town:gpu i exemplen ska peka på den hämtade bilden eller på ett eget kontrollerat bygge.
 
 ```bash
-bild=ghcr.io/abulfazlsv-design/in-this-town@sha256:a2468e3f637871dd25fe6fb253bff0ceb830ea2a3d30ac81d86cf1fe7724f717
+bild=ghcr.io/abulfazlsv-design/in-this-town@sha256:8b9de0cdfcb058f5ce2270cc607ed153f6920a5cb0a4f700611889a5c2c966f1
 docker pull "$bild"
 docker tag "$bild" town:gpu
 ```
 
 ## Bygg och kontrollera utan externa tjänster
+
+Docker-imagen innehåller python3-cryptography. Vid fristående Python-tester i en annan Linuxmiljö krävs också paketet cryptography. `docker/check_pod.sh` provar både privat och krypterad lagring. Den andra containern kör med borttagen rätt att byta ägare och en testmapp med läge 0777. En riktig FUSE-montering behöver kontrolleras separat.
 
 Kör i projektets rot på en Linuxvärd med Docker för AMD64. Ingen programvara behöver installeras på skolans Mac.
 
