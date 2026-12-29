@@ -27,3 +27,10 @@ Använd assets/Town-1.blend, Town-2.blend och Town-3.blend som original.
 Behåll figurernas geometri, ansikten, frisyrer, kläder, material och ljussättning.
 Arbeta i kopior och jämför med motsvarande PNG. För Kim och Rio utgår
 school.py direkt från Town-2.blend. Behåll fasta munformer vid tystnad.
+
+## Godkänd referens för nya produktioner
+
+School V2 (76c6ba5, assets/School-v2.blend) är stilreferens. Behåll referensfilerna oförändrade.
+Använd dialogflödet för tal. Utgå från samma modeller i Town-2.blend och återanvänd
+blickar, bryn och leder från School V2. Behåll helt stilla mun vid tystnad.
+Använd inte den äldre rekvisitan i nya avsnitt om inte användaren ber om den.
