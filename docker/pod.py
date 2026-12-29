@@ -5,10 +5,8 @@ import argparse
 import fcntl
 import hashlib
 import http.client
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import shutil
@@ -17,8 +15,17 @@ import stat
 import subprocess as sp
 import sys
 import tempfile
+import threading
 import time
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs
+
+if __package__:
+    from .vault import Vault
+else:
+    from town_vault import Vault
 
 MOUNT = Path("/workspace")
 STORE = MOUNT / "town-results"
@@ -51,6 +58,21 @@ def persistent(path):
     return False
 
 
+def is_fuse(path):
+    for line in Path("/proc/self/mountinfo").read_text().splitlines():
+        record, fs = line.split(" - ", 1)
+        if record.split()[4] == str(path) and fs.split()[0].startswith("fuse"):
+            return True
+    return False
+
+
+def require_private(meta, uid):
+    if meta.st_uid != uid or stat.S_IMODE(meta.st_mode) != 0o700:
+        raise PermissionError(
+            "Resultatmappen är inte privat. Använd krypterad lagring."
+        )
+
+
 def provision(mount, uid, gid):
     """Touch only our private directory. Never chown a volume or follow a symlink."""
     parent = os.open(mount, DIR)
@@ -70,16 +92,23 @@ def provision(mount, uid, gid):
                 os.fchown(fd, uid, gid)
             if stat.S_IMODE(os.fstat(fd).st_mode) != 0o700:
                 os.fchmod(fd, 0o700)
+            require_private(os.fstat(fd), uid)
         finally:
             os.close(fd)
     finally:
         os.close(parent)
 
 
-def drop_privileges(command):
+def drop_privileges(command, mode):
     os.umask(0o077)
     if os.getuid() == 0:
-        if command in ("serve", "job", "submit") and MOUNT.is_dir():
+        if (
+            command in ("serve", "job", "submit", "storage-check")
+            and mode == "private"
+            and not os.getenv("TOWN_STORAGE_KEY")
+            and MOUNT.is_dir()
+            and not is_fuse(MOUNT)
+        ):
             try:
                 provision(MOUNT, 10001, 10001)
             except OSError as exc:
@@ -160,18 +189,25 @@ def stop_pod(pod, key):
         client.close()
 
 
-def complete(src, store, name, credentials=None, grace=0):
-    dst = store_results(src, store, name)
-    print(f"Verifierat {dst}", flush=True)
-    if credentials:
+def complete(src, store, name, credentials=None, grace=0, *, vault=None, root=None):
+    if vault:
+        saved = vault.save(root, src, name)
+        dst = name
+        print(f"Verifierat krypterat jobb {name}", flush=True)
+    else:
+        dst = store_results(src, store, name)
         saved = json.loads((dst / "manifest.json").read_text())
+        print(f"Verifierat {dst}", flush=True)
+    if credentials:
         if grace:
             print(f"Hämtningsfönster {grace} s före stopp", flush=True)
             time.sleep(grace)
-        if not persistent(store.parent) or any(
-            digest(dst / f) != value for f, value in saved.items()
-        ):
+        if not persistent(store.parent):
             raise RuntimeError("Volymen saknas, stoppar inte")
+        if vault:
+            vault.verify(name, saved)
+        elif any(digest(dst / f) != value for f, value in saved.items()):
+            raise RuntimeError("Resultatet ändrades, stoppar inte")
         stop_pod(*credentials)
         print("Runpod har tagit emot stoppbegäran.", flush=True)
     return dst
@@ -195,7 +231,9 @@ button{color:white;background:#483bba;border:0;font-weight:600;cursor:pointer}la
 <button>Hämta</button></form></main></html>""".encode()
 
 
-def handler(store, token):
+def handler(store, token, vault=None):
+    # Bound memory used by authenticated, fully verified downloads.
+    downloads = threading.BoundedSemaphore(1)
     if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         raise ValueError("Använd en slumpmässig hämtningskod på minst 32 tecken")
 
@@ -266,9 +304,23 @@ def handler(store, token):
                 return self.send_error(403)
             if not JOB.fullmatch(job) or file not in FILES:
                 return self.send_error(404)
+            if vault:
+                if not downloads.acquire(blocking=False):
+                    return self.send_error(503)
+                try:
+                    try:
+                        data = vault.download(job, file)
+                    except OSError:
+                        return self.send_error(404)
+                    self.reply(len(data), FILES[file], job + "-" + file)
+                    self.wfile.write(data)
+                finally:
+                    downloads.release()
+                return
             try:
                 root = os.open(store, DIR)
                 try:
+                    require_private(os.fstat(root), os.getuid())
                     folder = os.open(job, DIR, dir_fd=root)
                     try:
                         fd = os.open(
@@ -292,7 +344,7 @@ def handler(store, token):
     return Download
 
 
-def serve():
+def serve(vault):
     token = os.environ.pop("TOWN_DOWNLOAD_TOKEN", "")
     if token and not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         print("Ogiltig kod. Hämtning avstängd.", file=sys.stderr)
@@ -303,7 +355,7 @@ def serve():
         print("Terminal redo. Webbserver avstängd, ingen hämtningskod.", flush=True)
         while True:
             signal.pause()
-    with ThreadingHTTPServer(("0.0.0.0", 8080), handler(STORE, token)) as server:
+    with ThreadingHTTPServer(("0.0.0.0", 8080), handler(STORE, token, vault)) as server:
         print(
             "Hämtning på port 8080. Exponera endast via Runpods HTTPS-proxy.",
             flush=True,
@@ -311,7 +363,28 @@ def serve():
         server.serve_forever()
 
 
-def job(argv):
+@contextmanager
+def storage(vault, name=None):
+    if not persistent(MOUNT):
+        raise RuntimeError("Montera beständig lagring på /workspace")
+    if vault:
+        with vault.writer(name) as root:
+            yield root
+        return
+    require_private(STORE.lstat(), os.getuid())
+    if not STORE.is_dir() or STORE.is_symlink():
+        raise PermissionError("Ogiltig resultatmapp")
+    with (STORE / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if name and (STORE / name).exists():
+            raise FileExistsError(name)
+        with tempfile.NamedTemporaryFile(dir=STORE) as check:
+            os.fsync(check.fileno())
+            sync_dir(STORE)
+        yield None
+
+
+def job(argv, vault):
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
     parser.add_argument("--script", type=Path)
@@ -332,8 +405,6 @@ def job(argv):
         or not 0 <= args.grace <= 600
     ):
         parser.error("Kontrollera namn, rutor och väntetid")
-    if not persistent(MOUNT) or not STORE.is_dir() or STORE.is_symlink():
-        parser.error("Montera beständig lagring på /workspace innan rendering")
     creds = None
     key = os.environ.pop("RUNPOD_API_KEY", "")
     pod = os.getenv("RUNPOD_POD_ID", "")
@@ -342,14 +413,7 @@ def job(argv):
         if not key or not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", pod):
             parser.error("Stopp kräver Pod-id och dess egen API-nyckel före start")
         creds = (pod, key)
-    with (STORE / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if (STORE / args.name).exists():
-            raise FileExistsError(args.name)
-        # Test all required durability operations before spending render time.
-        with tempfile.NamedTemporaryFile(dir=STORE) as check:
-            os.fsync(check.fileno())
-            sync_dir(STORE)
+    with storage(vault, args.name) as root:
         temp = Path(tempfile.mkdtemp(prefix="town-job-", dir="/tmp"))
         out = temp / "out"
         print(f"Arbetskopia {temp}", flush=True)
@@ -380,22 +444,51 @@ def job(argv):
             ],
             check=True,
         )
-        complete(out, STORE, args.name, creds, args.grace)
+        complete(out, STORE, args.name, creds, args.grace, vault=vault, root=root)
         shutil.rmtree(temp)
 
 
 def main():
     args = sys.argv[1:] or ["serve"]
-    drop_privileges(args[0])
+    mode = os.getenv("TOWN_STORAGE", "private")
+    drop_privileges(args[0], mode)
+    secret = os.environ.pop("TOWN_STORAGE_KEY", "")
+    vault = None
+    if args[0] in ("serve", "submit", "job", "storage-check"):
+        try:
+            if mode == "encrypted":
+                if secret and secrets.compare_digest(
+                    secret.encode(), os.getenv("TOWN_DOWNLOAD_TOKEN", "").encode()
+                ):
+                    raise ValueError(
+                        "Använd olika hemligheter för lagring och hämtning"
+                    )
+                vault = Vault(MOUNT, secret)
+            elif mode != "private" or secret or is_fuse(MOUNT):
+                raise ValueError(
+                    "Kontrollera TOWN_STORAGE. FUSE kräver encrypted och separat TOWN_STORAGE_KEY."
+                )
+        except ValueError as exc:
+            if args[0] != "serve":
+                raise SystemExit(str(exc)) from None
+            print(f"Lagring spärrad. {exc}", file=sys.stderr)
+            os.environ.pop("TOWN_DOWNLOAD_TOKEN", None)
     if args[0] == "serve":
-        serve()
+        serve(vault)
+    elif args[0] == "storage-check":
+        with storage(vault):
+            print(f"Lagringsprov OK ({mode}), UID {os.getuid()}. Ingen rendering.")
     elif args[0] == "submit":
         # Independent of the browser PTY. tini reaps the child at container level.
         with tempfile.NamedTemporaryFile(
-            prefix="town-", suffix=".log", delete=False
+            prefix="town-", suffix=".log", delete=False, dir="/tmp"
         ) as log:
+            env = os.environ.copy()
+            if vault:
+                env["TOWN_STORAGE_KEY"] = secret
             process = sp.Popen(
-                ["/usr/local/bin/town", "job", *args[1:]],
+                args=["/usr/local/bin/town", "job", *args[1:]],
+                env=env,
                 start_new_session=True,
                 stdin=sp.DEVNULL,
                 stdout=log,
@@ -403,7 +496,7 @@ def main():
             )
             print(f"Startade process {process.pid}. Följ jobbet med tail -f {log.name}")
     elif args[0] == "job":
-        job(args[1:])
+        job(args[1:], vault)
     else:
         os.environ.pop("RUNPOD_API_KEY", None)
         os.environ.pop("TOWN_DOWNLOAD_TOKEN", None)
