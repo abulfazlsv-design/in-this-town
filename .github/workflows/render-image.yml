@@ -1,0 +1,48 @@
+name: Blender CPU validation and GHCR
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/render-image.yml
+      - docker/**
+      - dialogue/**
+      - assets/*.blend
+      - benchmarks/dialogue/Dialogue-540p30.blend
+      - benchmarks/dialogue/dialogue.wav
+      - install_*.sh
+      - '*.py'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    if: github.repository == 'abulfazlsv-design/in-this-town' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/abulfazlsv-design/in-this-town:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build Linux amd64
+        run: |
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE" .
+      - name: Validate the exact candidate offline
+        run: |
+          docker run --rm --network none "$IMAGE" python3 -m unittest -v
+          docker run --rm --network none "$IMAGE" python3 docker/smoke.py
+          docker run --rm --network none "$IMAGE" python3 dialogue/cloud_bench.py /work/probe cpu --frames 3
+      - name: Publish only after validation
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker logout ghcr.io
