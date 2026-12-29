@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!install_rhubarb.sh
+!install_oidn.sh
+!assets/*.blend
+!dialogue/*.py
+!dialogue/*.json
+!benchmarks/dialogue/Dialogue-540p30.blend
+!benchmarks/dialogue/dialogue.wav
+!town.py
+!scene.py
+!school.py
+!school_v2.py
+!test_*.py
+!docker/*.py
