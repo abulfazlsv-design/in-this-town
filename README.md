@@ -1,4 +1,21 @@
-in this town video engine
+# In This Town
+
+## Skapa dialog med Kim och Rio
+
+School V2 är godkänd stilreferens. [Börja i den svenska projektguiden](knowledge/Start.md)
+eller öppna `knowledge` som ett valv i Obsidian.
+
+```bash
+./install_rhubarb.sh
+python3 dialogue/produce.py dialogue/example.json local/min-scen --preset preview
+```
+
+Byt mappnamn för varje produktion. Filmen heter `local/min-scen/Dialogue.mp4`.
+För egna inspelningar, se [Manus och ljud](knowledge/Manus%20och%20ljud.md).
+Profilerna finns i [Rendering](knowledge/Rendering.md).
+
+## Äldre arbetsflöden och referensscener
+
 
 ## Kom igång
 
