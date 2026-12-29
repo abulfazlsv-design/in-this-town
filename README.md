@@ -97,3 +97,18 @@ vilande mun i Blender utan att rendera igen.
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P check_walk.py -- local/gangprov/walktest/job.json
 ```
+
+## Stillbilder för stilgranskning
+
+Kör `python3 town.py board local/stilprov` i en ny mapp. Blender skriver tre
+stående PNG-bilder (Town-1 till Town-3) samt råbilder i `local/stilprov/board/`. Kommandot skapar ingen video.
+
+I `board.py` finns tre återanvändbara figurer i `cast`. Funktionen `player`
+bygger deras leder, hår och kläder. `portrait` styr ansiktsuttryck och blick.
+`set_design` bygger bageriet, skolan och taket. `stage` placerar figurer,
+rekvisita och kamera för varje ögonblick. Bildmanuset använder bildrutorna
+10, 26 och 45 från en tänkt klippning med byten vid 19 och 33 (30 bilder/s).
+Tempot är ett förslag och behöver bedömas i rörelse efter godkännande.
+
+Det nya utseendet är ett valbart förslag. De tidigare lägena för gångtest,
+stillbild och film behåller sin figur tills stilen har godkänts.

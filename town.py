@@ -188,7 +188,7 @@ def edit(folder, n, voice, size=(1080, 1920)):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["story", "still", "film", "walktest"])
+    parser.add_argument("mode", choices=["story", "still", "film", "walktest", "board"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--topic", default="den röda knappen")
     parser.add_argument("--seed", type=int, default=5)
@@ -200,6 +200,48 @@ def main():
     if args.mode == "story":
         with file.open("x") as out:
             json.dump(story(args.topic, args.seed), out, indent=2, ensure_ascii=False)
+        return
+    if args.mode == "board":
+        folder = base / "board"
+        folder.mkdir()
+        job = folder / "job.json"
+        job.write_text(
+            json.dumps(
+                dict(board=True, frames=57, memes=[], size=[540, 960], samples=30)
+            )
+        )
+        for index, frame in enumerate((10, 26, 45), 1):
+            sp.run(
+                [
+                    "blender",
+                    "-b",
+                    "--factory-startup",
+                    "--python-exit-code",
+                    "1",
+                    "-P",
+                    str(ROOT / "board.py"),
+                    "--",
+                    str(job),
+                    str(frame),
+                ],
+                check=True,
+            )
+            sp.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-n",
+                    "-i",
+                    str(folder / f"preview-{index}.png"),
+                    "-vf",
+                    "nlmeans=s=5:p=5:r=11,eq=saturation=1.09",
+                    "-frames:v",
+                    "1",
+                    str(folder / f"Town-{index}.png"),
+                ],
+                check=True,
+            )
         return
     test = args.mode == "walktest"
     if test:

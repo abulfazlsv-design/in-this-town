@@ -30,7 +30,7 @@ ink = "201932"
 skin = "FFAD70"
 white = "FFF4DC"
 gold = "FFAE25"
-coat = p["jacket"]
+coat = p.get("jacket", "00A99D")
 
 
 @lru_cache(None)
@@ -290,8 +290,9 @@ def pose(t):
     cam.data.dof.focus_distance = (cam.location - Vector((x, 0, hip + 1.65))).length
 
 
-street()
-root, body, head, mouth, limbs = actor()
+if not p.get("board"):
+    street()
+    root, body, head, mouth, limbs = actor()
 posters = [(m, poster(m)) for m in p["memes"]]
 b.ops.object.camera_add()
 cam = sc.camera = b.context.object
