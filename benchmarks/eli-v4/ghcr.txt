@@ -1,0 +1,9 @@
+Name:      ghcr.io/abulfazlsv-design/in-this-town:8260c540f2db8e719343f704002736ce5fc39ccd
+MediaType: application/vnd.docker.distribution.manifest.v2+json
+Digest:    sha256:cdc7a8bf6caa058c39cd6ed418b61587b2009a14e909ea0801a69ee3aef671a3
+Anonymous manifest GET verified: HTTP 200, SHA-256 matches digest
+Platform: linux/amd64
+Entrypoint ["/usr/bin/tini", "--", "/usr/local/bin/town"]
+Cmd ["serve"]
+ExposedPorts {"8080/tcp": {}}
+Labels {"org.opencontainers.image.revision": "8260c540f2db8e719343f704002736ce5fc39ccd", "org.opencontainers.image.source": "https://github.com/abulfazlsv-design/in-this-town"}

@@ -1,0 +1,11 @@
+Blender 4.3.2
+Fra:1 Mem:139.58M (Peak 205.97M) | Time:00:00.89 | Mem:3.23M, Peak:3.23M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:139.58M (Peak 205.97M) | Time:00:00.98 | Mem:19.69M, Peak:27.55M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:151.41M (Peak 205.97M) | Time:00:00.99 | Mem:31.62M, Peak:31.62M | Scene, ViewLayer | Updating Lights | Importance map
+Fra:1 Mem:215.44M (Peak 503.41M) | Time:00:02.00 | Mem:95.65M, Peak:255.62M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:215.54M (Peak 503.41M) | Time:00:02.01 | Mem:95.72M, Peak:255.62M | Scene, ViewLayer | Sample 0/36
+Fra:1 Mem:231.57M (Peak 503.41M) | Time:00:03.24 | Remaining:00:43.02 | Mem:111.71M, Peak:255.62M | Scene, ViewLayer | Sample 1/36
+Fra:1 Mem:231.57M (Peak 503.41M) | Time:00:45.22 | Remaining:00:03.92 | Mem:111.71M, Peak:255.62M | Scene, ViewLayer | Sample 33/36
+Fra:1 Mem:238.68M (Peak 503.41M) | Time:00:49.22 | Mem:111.71M, Peak:255.62M | Scene, ViewLayer | Sample 36/36
+Fra:1 Mem:238.68M (Peak 503.41M) | Time:00:49.22 | Mem:111.71M, Peak:255.62M | Scene, ViewLayer | Finished
+Time: 00:49.32 (Saving: 00:00.09)

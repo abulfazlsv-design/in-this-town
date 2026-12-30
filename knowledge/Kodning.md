@@ -4,4 +4,4 @@
 
 Renderingsval för CPU, OptiX, CUDA och Eevee finns kvar. Använd Cycles för bildstandarden. Även parallell filtrering, val av kodare, OIDN för diagnostik och användarens manuella memer finns kvar. Föregående GPU-tider kan inte förutsäga prestandan för denna scen. Det nya grundprovet utan manus använder den statiska Eli-riggen och tyst ljud, så det mäter inte rörelsekostnaden.
 
-För framtida godkänd dialog, se [manusformatet](../dialogue/example.json). De lokala ljudfilerna i exemplet är platshållare. Rhubarb 1.14.0 får verkligt ljud först efter beställning. Flite är reserverat för uttryckliga syntetiska tester. Den tidigare publicerade imagen saknar Eli. Se [[Docker]] och [[Runpod]].
+För framtida godkänd dialog, se [manusformatet](../dialogue/example.json). De lokala ljudfilerna i exemplet är platshållare. Rhubarb 1.14.0 får verkligt ljud först efter beställning. Flite är reserverat för uttryckliga syntetiska tester. Använd Eli-versionen med taggen som börjar på `8260c54`. Se [[Docker]] och [[Runpod]].

@@ -1,0 +1,56 @@
+{
+    "conclusion": "success",
+    "html_url": "https://github.com/abulfazlsv-design/in-this-town/actions/runs/52745140744/job/163247893929",
+    "id": 163247893929,
+    "status": "completed",
+    "steps": [
+        {
+            "completed_at": "2026-12-30T11:58:10Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "started_at": "2026-12-30T11:58:09Z"
+        },
+        {
+            "completed_at": "2026-12-30T11:58:12Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "started_at": "2026-12-30T11:58:10Z"
+        },
+        {
+            "completed_at": "2026-12-30T11:59:23Z",
+            "conclusion": "success",
+            "name": "Build Linux amd64",
+            "started_at": "2026-12-30T11:58:12Z"
+        },
+        {
+            "completed_at": "2026-12-30T11:59:27Z",
+            "conclusion": "success",
+            "name": "Validate the exact candidate offline",
+            "started_at": "2026-12-30T11:59:23Z"
+        },
+        {
+            "completed_at": "2026-12-30T11:59:27Z",
+            "conclusion": "skipped",
+            "name": "Approved video smoke tests",
+            "started_at": "2026-12-30T11:59:27Z"
+        },
+        {
+            "completed_at": "2026-12-30T12:00:20Z",
+            "conclusion": "success",
+            "name": "Publish only after validation",
+            "started_at": "2026-12-30T11:59:27Z"
+        },
+        {
+            "completed_at": "2026-12-30T12:00:20Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "started_at": "2026-12-30T12:00:20Z"
+        },
+        {
+            "completed_at": "2026-12-30T12:00:20Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "started_at": "2026-12-30T12:00:20Z"
+        }
+    ]
+}

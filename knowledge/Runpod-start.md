@@ -14,7 +14,7 @@ Webbterminalen fungerar, port 8080 svarar och Tini-varningen är löst. Behåll 
 
 ## 1. Förbered den privata mallen
 
-Användaren har verifierat rendering, krypterad lagring och hämtning på RTX 4090 före övergången till Eli V4. Behåll dessa inställningar. Vänta med en ny Pod tills en Eli-version finns publicerad och kostnaden är godkänd. Se [[Docker]].
+Användaren har verifierat rendering, krypterad lagring och hämtning på RTX 4090 före övergången till Eli V4. Behåll dessa inställningar. Eli-imagen finns publicerad. Vänta med en ny Pod tills kostnaden är godkänd. Se [[Docker]].
 
 | Fält | Värde |
 |---|---|

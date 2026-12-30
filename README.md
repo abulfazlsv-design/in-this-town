@@ -2,7 +2,7 @@
 
 Eli V4 är projektets enda godkända visuella standard. Den levererade bilden har återgivits exakt med Blender och FFmpeg. Båda figurerna är riggade i en separat kopia. Rörelse och läppsynk väntar på granskning.
 
-[Start](knowledge/Start.md) · [Senaste beslut](knowledge/VAL.md) · [Återuppta arbetet](RESUME.md) · [Docker](knowledge/Docker.md)
+[Start](knowledge/Start.md) · [Senaste beslut](knowledge/VAL.md) · [Återuppta arbetet](RESUME.md) · [RTX 4090 och Docker](knowledge/Docker.md) · [Bildtider](knowledge/Eli-prestanda.md)
 
 ![Eli V4](assets/Eli-Soft-v4.png)
 
