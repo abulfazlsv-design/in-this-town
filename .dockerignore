@@ -11,3 +11,5 @@
 !town.py
 !test_*.py
 !docker/*.py
+!shots/hello/Hello.blend
+!shots/hello/timing.json

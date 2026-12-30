@@ -118,32 +118,37 @@ def verify(before, scene):
     return err
 
 
-out = Path(sys.argv[-1]).resolve()
-out.mkdir(parents=True, exist_ok=True)
-target = out / "Eli-V4-Rig.blend"
-if target.exists():
-    raise FileExistsError(target)
-sc = bpy.context.scene
-before = snapshot(sc)
-eli.attach(sc)
-verify(before, sc)
-bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True)
-bpy.ops.wm.open_mainfile(filepath=str(target), load_ui=False, use_scripts=False)
-sc = bpy.context.scene
-error = verify(before, sc)
-report = dict(
-    source=eli.MODEL_SHA,
-    rig=eli.sha(target),
-    original_objects=len(before[0]),
-    actor_parts={
-        n: sum(map(len, eli.bindings(i).values())) for i, n in enumerate(eli.CAST)
-    },
-    controls_per_actor=list(eli.CONTROLS),
-    objects=len(sc.objects),
-    max_matrix_error=error,
-    actions=len(bpy.data.actions),
-    libraries=len(bpy.data.libraries),
-    unchanged_visual_data=True,
-)
-(out / "rig-check.json").write_text(json.dumps(report, indent=2) + "\n")
-print(report)
+def main():
+    out = Path(sys.argv[-1]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / "Eli-V4-Rig.blend"
+    if target.exists():
+        raise FileExistsError(target)
+    sc = bpy.context.scene
+    before = snapshot(sc)
+    eli.attach(sc)
+    verify(before, sc)
+    bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True)
+    bpy.ops.wm.open_mainfile(filepath=str(target), load_ui=False, use_scripts=False)
+    sc = bpy.context.scene
+    error = verify(before, sc)
+    report = dict(
+        source=eli.MODEL_SHA,
+        rig=eli.sha(target),
+        original_objects=len(before[0]),
+        actor_parts={
+            n: sum(map(len, eli.bindings(i).values())) for i, n in enumerate(eli.CAST)
+        },
+        controls_per_actor=list(eli.CONTROLS),
+        objects=len(sc.objects),
+        max_matrix_error=error,
+        actions=len(bpy.data.actions),
+        libraries=len(bpy.data.libraries),
+        unchanged_visual_data=True,
+    )
+    (out / "rig-check.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(report)
+
+
+if __name__ == "__main__":
+    main()

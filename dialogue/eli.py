@@ -22,6 +22,32 @@ def source():
     return MODEL
 
 
+def verified_cast(scene):
+    if not scene.get("shot"):
+        return len(scene.objects) == 2201
+    if scene["shot"] != "hello-v1" or len(scene.objects) != 2258:
+        return False
+    # Only the existing Crowd hierarchy may be instanced in this shot.
+    root = scene.objects["Crowd"]
+    if len(root.children_recursive) != 56:
+        return False
+    for part in [root, *root.children_recursive]:
+        copy = scene.objects.get(passer_name(part.name))
+        if (
+            copy is None
+            or copy.data != part.data
+            or copy.type != part.type
+            or (copy.parent.name if copy.parent else None)
+            != (passer_name(part.parent.name) if part.parent else None)
+        ):
+            return False
+    return True
+
+
+def passer_name(name):
+    return "Passer" + name[5:] if name.startswith("Crowd") else "Passer." + name
+
+
 def require_eli(scene):
     import bpy
 
@@ -30,7 +56,7 @@ def require_eli(scene):
         or scene.get("source_sha256") != MODEL_SHA
         or bpy.data.libraries
         or any(name not in scene.objects for name in CAST)
-        or len(scene.objects) != 2201
+        or not verified_cast(scene)
         or any(
             f"{name}.{control}" not in scene.objects
             for name in CAST

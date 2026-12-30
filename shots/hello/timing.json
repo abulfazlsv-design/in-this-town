@@ -1,0 +1,33 @@
+{
+  "scene_sha256": "8b5ced215de7a7c3449bc37930593665155059e072ab69891e4449a9370d7121",
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "visual_standard": "Eli-Soft-v4",
+  "frames": 150,
+  "fps": 30,
+  "renderer": "optix",
+  "duration": 5,
+  "contact_count": {
+    "Eli": 8,
+    "Crowd": 8,
+    "Passer": 11
+  },
+  "max_planted_drift": 2.6645885665169465e-05,
+  "min_sole_z": 0.0019653729405254006,
+  "closed_eye_frames": {
+    "Eli": 10,
+    "Crowd": 6,
+    "Passer": 6
+  },
+  "projected_face_frames": {
+    "Eli": 150,
+    "Crowd": 83,
+    "Passer": 48
+  },
+  "wave_center_x": [
+    0.23319964110851288,
+    0.35838019847869873
+  ],
+  "unchanged_source_geometry_and_shaders": true,
+  "closed_mouths": true,
+  "rendered": false
+}

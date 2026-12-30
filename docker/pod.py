@@ -387,7 +387,11 @@ def storage(vault, name=None):
 def job(argv, vault):
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
-    parser.add_argument("--script", type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--script", type=Path)
+    source.add_argument(
+        "--scene", choices=["hello"], help="Eli V4, tyst vinkning i fem sekunder"
+    )
     parser.add_argument(
         "--renderer", choices=["optix", "cuda", "cpu", "eevee"], default="optix"
     )
@@ -405,6 +409,8 @@ def job(argv, vault):
         or not 0 <= args.grace <= 600
     ):
         parser.error("Kontrollera namn, rutor och väntetid")
+    if args.scene and (args.renderer != "optix" or args.frames != 150):
+        parser.error("hello kräver OptiX och 150 rutor")
     creds = None
     key = os.environ.pop("RUNPOD_API_KEY", "")
     pod = os.getenv("RUNPOD_POD_ID", "")
@@ -433,6 +439,8 @@ def job(argv, vault):
                 "--frames",
                 str(args.frames),
             ]
+            if args.scene:
+                cmd.extend(["--scene", args.scene])
         sp.run(
             [
                 sys.executable,
