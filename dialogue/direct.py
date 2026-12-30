@@ -13,7 +13,8 @@ from timeline import envelope, line_at, mouth_at
 
 out = Path(sys.argv[-2]).resolve()
 preset = json.loads(Path(__file__).with_name("presets.json").read_text())[sys.argv[-1]]
-lines = json.loads((out / "timing.json").read_text())["lines"]
+data = json.loads((out / "timing.json").read_text())
+lines = data["lines"]
 sc = b.context.scene
 cam = sc.camera
 fps = preset["fps"]
@@ -205,6 +206,11 @@ def act(name, t, f):
         keys(f, o, "rotation_euler")
 
 
+festival = None
+if data.get('cinema'):
+    from festival import Festival
+    festival = Festival(sc, data, cast, out)
+
 prev = None
 cuts = []
 for f in range(1, len(levels) + 1):
@@ -212,11 +218,15 @@ for f in range(1, len(levels) + 1):
     for name in cast:
         act(name, t, f)
     line = line_at(lines, t)
-    current = shot(line, t, f)
+    if festival:
+        festival.pose(t, f, eyes)
+        current = festival.camera(t, f)
+    else:
+        current = shot(line, t, f)
     if current != prev:
         if prev:
             cuts.append([f - 1, f - 1])
-        sc.timeline_markers.new("Reaktion" if current[1] else line["speaker"], frame=f)
+        sc.timeline_markers.new(current[0] if festival else ("Reaktion" if current[1] else line["speaker"]), frame=f)
     prev = current
 (out / "cuts.json").write_text(json.dumps({"planned": cuts}))
 sc.frame_set(1)

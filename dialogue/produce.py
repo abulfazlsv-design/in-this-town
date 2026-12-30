@@ -39,7 +39,8 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
         raise FileExistsError(path)
     if workers and preset.get("denoise") == "oidn":
         raise ValueError("OIDN använder en egen filterkedja")
-    if preset.get("denoise") == "oidn":
+    if preset.get("denoise") == "oidn" or (data.get("cinema") and not workers):
+        timing["denoise"] = "oidn"
         from denoise import denoise
 
         frames = denoise(frames, 1, count)
@@ -84,6 +85,12 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
         w = preset["width"] // 3
         graph += f"[{n+2}:v]scale={w}:-2[image{n}];[{prev}][image{n}]overlay=(W-w)/2:H-h-H/14:enable='gte(t,{a})*lt(t,{z})'[v{n}];"
         prev = f"v{n}"
+    if data.get("cinema"):
+        from captions import make_titles
+        title_input = len(data.get("memes", [])) + 2
+        cmd += ["-framerate", str(fps), "-start_number", "1", "-i", make_titles(out, data, preset, count)]
+        graph += f"[{prev}][{title_input}:v]overlay=0:H*0.68:shortest=1[subbed];"
+        prev = "subbed"
     graph += f"[{prev}]setsar=1,format=yuv420p[out]"
     partial = out / "Dialogue.partial.mp4"
     cmd += [
@@ -195,6 +202,9 @@ def main():
             b"ffmpeg version 7.1.5"
         ):
             parser.error("Använd Blender 4.3.2 och FFmpeg 7.1.5")
+        if json.loads(args.script.read_text()).get("cinema") and not workers:
+            from denoise import require_oidn
+            require_oidn()
         result = prepare(args.script, out)
         for m in result.get("memes", []):
             base = args.script.resolve().parent

@@ -1,0 +1,9 @@
+{
+  "language": "en",
+  "cinema": {"story": "At a summer festival by the sea, Kim loses a star balloon. Rio jumps to catch it but it lifts him into the sky.", "seed": 12, "balloon": "FFAC0C"},
+  "lines": [
+    {"speaker":"Kim","text":"Catch it!","pause":0.44},
+    {"speaker":"Rio","text":"Got it!","pause":0.50},
+    {"speaker":"Kim","text":"It got you!","pause":0.32}
+  ]
+}

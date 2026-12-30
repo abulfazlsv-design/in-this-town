@@ -13,3 +13,4 @@
 !school_v2.py
 !test_*.py
 !docker/*.py
+!dialogue/fonts/*
