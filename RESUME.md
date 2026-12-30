@@ -1,13 +1,20 @@
 # Fortsätt här – Eli V4
 
-**Femsekundersscenen är beställd för förberedelse inför GPU-rendering.** Behåll Eli V4 och befintlig infrastruktur. Starta ingen Pod och använd inga betalda resurser. Gör inga fler CPU-renderingsexperiment. Läs AGENTS.md och [beslutet](knowledge/VAL.md).
+**[Hälsningen](knowledge/Halsningen.md) är förberedd för OptiX och är ännu inte renderad.** Behåll Eli V4 och befintlig infrastruktur. Starta ingen Pod och använd inga betalda resurser. Gör inga fler CPU-renderingsexperiment. Läs AGENTS.md och [beslutet](knowledge/VAL.md).
 
 ## Klart
 
 - Backupgrenen [backup/pre-eli-v4](https://github.com/abulfazlsv-design/in-this-town/tree/backup/pre-eli-v4) är verifierad på GitHub vid `a4fd070`. Den innehåller även den avbrutna festivalprototypen. Använd aldrig den grafiken i aktiv produktion.
 - `bcb82f0` införde Eli V4. En CPU-bild renderades från den oförändrade Blender-filen. Med projektets NLMeans-filter matchade PNG-filen hela referensen byte för byte. [Mätvärden](benchmarks/eli-v4/comparison.json).
 - Båda rollfigurerna har 11 kontroller var i [arbetskopian](assets/Eli-V4-Rig.blend). De 2 179 ursprungliga objekten verifierades efter återöppning. Inga animeringsklipp och inga externa Blender-bibliotek. [Riggkontroll](benchmarks/eli-v4/rig-check.json).
-- Användaren har verifierat RTX 4090, krypterad lagring och hämtning före grafikbytet. Ändra inte den fungerande infrastrukturen. Använd bara den nya [V4-imagen och kommandona](knowledge/Docker.md).
+- Användaren har verifierat RTX 4090, krypterad lagring och hämtning före grafikbytet. Ändra inte den fungerande infrastrukturen. Använd den befintliga [V4-imagen](knowledge/Docker.md) med de nya kommandona i [Hälsningen](knowledge/Halsningen.md).
 - [CPU-mätningen](knowledge/Eli-prestanda.md) är avslutad. Tio bilder per metod gav 39,30 s per bild med Cycles och 27,02 s med Eevee. Endast Cycles matchade referensen. Inga fler CPU-renderingsexperiment.
 - [GitHub Actions](https://github.com/abulfazlsv-design/in-this-town/actions/runs/52745140744) byggde och validerade `8260c54` och publicerade benchmark-imagen utan videotest. [Manifestet](benchmarks/eli-v4/ghcr.txt) verifierades anonymt. Startkommando, port 8080, lagring och hämtning är bevarade.
 - [RTX 4090-provet](knowledge/Eli-prestanda.md) är slutfört enligt användaren. Eli V4, 512 × 910, 30 fps, Cycles OptiX med 36 samplingar och tre studsar gav **150 rutor på 29,89 s, 0,199 s per färdig bild**. Det är över målet på under 0,15 s. Upprepa inte provet. Det gäller den statiska scenen.
+- `48b116f` innehåller [Hello.blend](shots/hello/Hello.blend), källkod, [kontrollrapport](shots/hello/timing.json) och startkommando. Den andra förbipasserande delar data med Crowd. Alla tre figurer har stängd mun. 38 lokala tester godkända. Alla 150 bildrutor kontrollerade i Blender utan rendering.
+
+## Nästa steg efter godkännande
+
+1. Använd [Hälsningen](knowledge/Halsningen.md) med befintlig V4-image. Kör inte det gamla statiska benchmark-kommandot. Ingen ny GHCR-version behövs.
+2. Efter uttryckligt tillstånd för GPU-tid, kör enbart den fem sekunder långa scenen med OptiX. Verifiera krypterad lagring och hämta MP4, mätvärden och manifest på port 8080. Kontrollera stopp i RunPod.
+3. Granska steg, vinkning, blinkningar, kamera och eventuella överlappningar visuellt före längre produktion. Mät animationens verkliga kostnad separat från den statiska tiden. Ändra inte grafik eller kvalitetskrav utan godkännande.

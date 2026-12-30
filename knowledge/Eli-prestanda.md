@@ -16,7 +16,7 @@ Ljusberäkningen tog 95,7 % av tiden. Av förberedelsen gick cirka 1,01 s till k
 
 ## Så gjordes testet
 
-Två separata Blender-processer kördes i tur och ordning på AMD EPYC 9V74 med en kvot motsvarande fyra CPU-kärnor. Miljön saknade åtkomlig GPU. Eevee använde Mesa llvmpipe som utför grafikberäkningarna på CPU. Siffrorna kan inte användas som ett RTX 4090-test.
+Två separata Blender-processer kördes i tur och ordning på AMD EPYC 9V74 med en kvot motsvarande fyra CPU-kärnor. Miljön saknade åtkomlig GPU. Eevee använde Mesa llvmpipe som utför grafikberäkningarna på CPU. Siffrorna kan inte användas som ett RTX 4090-test. Det riktiga kortets resultat står längst ned.
 
 Båda processerna läste en egen kopia av samma kontrollerade Blender-original. Kameran, de 2 179 objekten, materialen, ljussättningen och färghanteringen behölls. Varje process renderade bildruta 1–10 i följd med separata anrop till Blender. Scenen är statisk. Testet mäter därmed inte uppdatering av rörliga figurer, ändrat ljus eller en rörlig kamera.
 

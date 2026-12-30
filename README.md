@@ -1,6 +1,6 @@
 # In This Town · Eli V4
 
-Eli V4 är projektets enda godkända visuella standard. Den levererade bilden har återgivits exakt med Blender och FFmpeg. Båda figurerna är riggade i en separat kopia. Rörelse och läppsynk väntar på granskning.
+Eli V4 är projektets enda godkända visuella standard. Den levererade bilden har återgivits exakt med Blender och FFmpeg. Båda figurerna är riggade i en separat kopia. [Hälsningen](knowledge/Halsningen.md) är en tyst femsekundersscen för OptiX med [färdiga Blender-nyckelbilder](shots/hello/Hello.blend). Visuell granskning återstår.
 
 [Start](knowledge/Start.md) · [Senaste beslut](knowledge/VAL.md) · [Återuppta arbetet](RESUME.md) · [RTX 4090 och Docker](knowledge/Docker.md) · [Bildtider](knowledge/Eli-prestanda.md)
 

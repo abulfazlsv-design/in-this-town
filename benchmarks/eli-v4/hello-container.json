@@ -1,0 +1,11 @@
+{
+  "source_commit": "48b116f074769e5174800d9f9d0c53f1fdde3d6a",
+  "image_digest": "sha256:cdc7a8bf6caa058c39cd6ed418b61587b2009a14e909ea0801a69ee3aef671a3",
+  "network": "none",
+  "blender": "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)",
+  "audit_matches_timing_json": true,
+  "frames_checked": 150,
+  "gpu_executed": false,
+  "rendered": false,
+  "unit_tests_local": 38
+}

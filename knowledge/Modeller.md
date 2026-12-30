@@ -14,4 +14,4 @@ Båda modellerna finns i [Eli-V4-Rig.blend](../assets/Eli-V4-Rig.blend). Öppna 
 
 Riggen använder stela leder utan ändrad mesh eller ommålning. Armarna och benen är hela former utan separata armbågar eller knän. Behåll den ursprungliga viloposen. Vid framtida rörelsetest behöver kontakten mellan skor och mark granskas.
 
-Rhubarb kan ge tidsdata till munkontrollen. Adapterkoden ändrar gruppens bredd och höjd vid tal. Originalets leende behålls i vila. Byte av munform, tal och läsbarhet i rörelse är inte visuellt godkända.
+Rhubarb kan ge tidsdata till munkontrollen. Adapterkoden ändrar gruppens bredd och höjd vid tal. I [[Halsningen]] är den mörka läppkurvan synlig, medan de tre delarna av den öppna munnen är dolda. Originalfilen behåller leendet. Byte av munform, tal och läsbarhet i rörelse är inte visuellt godkända.

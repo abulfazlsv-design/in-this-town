@@ -12,6 +12,6 @@ FFmpeg 7.1.5 med `nlmeans=s=6:p=5:r=11` återskapade referensfilen exakt. Alla 4
 
 Jämförelsen gäller det levererade originalet. Arbetsriggen verifierades därefter med objektdata i Blender, utan att rendera en andra bild. Se [[Kvalitetskontroll]].
 
-## Förslag som väntar på beställning
+## Första rörelseprovet
 
-Den bifogade anteckningen föreslår ett steg, en blick mot kommentaren och en reaktion medan bakgrundsfiguren går förbi. Behåll profilikonen. Prova detta först efter att användaren uttryckligen har beställt rörelse. Ingen ersättningsröst är beställd.
+Den bifogade anteckningen föreslår ett steg, en blick mot kommentaren och en reaktion medan bakgrundsfiguren går förbi. Behåll profilikonen. Det beställda provet [[Halsningen]] använder i stället en tyst hälsning mellan figurerna. Visuell granskning återstår.

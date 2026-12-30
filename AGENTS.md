@@ -8,7 +8,7 @@ Svara på svenska. Läs RESUME.md, knowledge/VAL.md och knowledge/Eli-v4.md inna
 - Bevara rundade armar, axlar, händer, byxor, skor, proportioner, hår, ansikten, stjärntröjor, material, shaders, sol, värld, byggnader, moln, skylt, profilikon, kamera och färghantering. Ändra inte originalen. Poppins-licensen ska följa filerna.
 - Ladda inga modeller, miljöer, riggar eller grafiska förinställningar ur arkivet, tidigare testfilmer, äldre Docker-imager eller gamla arbetskopior. Importera inte kod från `archive/`. Tidigare godkännanden har ersatts. Låt äldre filer och licenser ligga kvar i arkivet.
 - Referensen använder Blender 4.3.2, Cycles, 512 × 910, 36 samplingar, tre studsar och färghanteringen Standard. Efterbehandla med FFmpeg 7.1.5 och `nlmeans=s=6:p=5:r=11`. Lägg inte till färgmättnad eller andra filter vid referenskontroll.
-- Originalbilden och formen är godkända. Rörelse, läppsynk och färdig video kräver egna beslut. Skapa ingen animation, video eller röst i det aktuella steget. Utgå från användarens senaste uttryckliga beställning.
+- Originalbilden och formen är godkända. Rörelse, läppsynk och färdig video kräver egna beslut. Den tysta femsekundersscenen i shots/hello är beställd och förberedd. Använd knowledge/Halsningen.md för GPU-provet efter godkännande. Inga ytterligare CPU-renderingsexperiment eller röstjobb är beställda. Utgå från användarens senaste uttryckliga beställning.
 
 ## Produktion och säkerhet
 

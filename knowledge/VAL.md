@@ -9,7 +9,8 @@ Användaren angav i uppdraget att Eli V4 ersätter den gamla grafiken som **enda
 | [[Eli-v4]] | Uttryckligen godkänd av användaren |
 | Reproduktion | PNG-filen stämde byte för byte efter FFmpeg |
 | [[Modeller]] | Statisk rigg tekniskt kontrollerad |
-| Rörelse och läppsynk | Ingen video beställd eller godkänd |
+| [[Halsningen]] | Tyst femsekundersanimation beställd och förberedd. Visuell granskning återstår |
+| Läppsynk och röst | Ingen talproduktion beställd |
 | Kostnader | Ingen behörighet att använda betalda resurser |
 
-Bildgodkännandet gäller inte animation eller röst. Den bifogade anteckningens idé om ett rörelseprov är ett förslag för framtiden.
+Bildgodkännandet gäller fortfarande Eli V4. Användaren har beställt ett rörelseprov med stängd mun i en separat scenkopia. Ingen betald körning är beställd.

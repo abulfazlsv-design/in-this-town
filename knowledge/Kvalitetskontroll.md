@@ -17,6 +17,6 @@ Framöver behöver rörelser, kontakt med marken, blinkningar, munrörelser och 
 
 Vid importen passerade alla dåvarande 34 Python-tester lokalt. Ett äldre test blandade till en början ihop den separata diagnostikens enda sampling med Eli-originalets 36. Testet skiljer nu på de två fallen. [GitHub Actions](../benchmarks/eli-v4/actions.json) godkände bygget och den statiska kontrollen i Docker. Video och publicering hoppades över vid importen.
 
-Vid den senare publiceringen av [[Docker|V4-imagen för RTX 4090]] passerade alla 35 lokala tester och [bildens statiska kontroller](../benchmarks/eli-v4/ghcr-actions.json). Videotestet var avstängt. [[Eli-prestanda]] redovisar 20 tidigare renderade bilder. Något GPU-resultat för Eli V4 finns ännu inte.
+Vid den senare publiceringen av [[Docker|V4-imagen för RTX 4090]] passerade alla 35 lokala tester och [bildens statiska kontroller](../benchmarks/eli-v4/ghcr-actions.json). Videotestet var avstängt. [[Eli-prestanda]] redovisar 20 tidigare renderade bilder. Användaren rapporterade därefter 29,89 s för 150 statiska rutor på RTX 4090. Se [[Halsningen]] för den nya scenens rörelsekontroller.
 
 ![Referens till vänster och verifierad CPU-bild till höger](../benchmarks/eli-v4/comparison.png)

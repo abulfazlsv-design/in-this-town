@@ -1,6 +1,6 @@
 # Eli V4 · Docker och RTX 4090
 
-Denna version är avsedd för ett statiskt prestandaprov. Behåll [[Runpod-start|befintlig privat mall]], volym, lagringsnyckel, hämtningskod, port 8080 och tomt startkommando. Ingen Pod eller GPU har startats. Använd följande kommandon först efter ett eget kostnadsgodkännande för GPU-testet.
+**För att köra den nya animationen, använd [[Halsningen|Hälsningen]].** Det statiska provet nedan är redan avklarat på RTX 4090 på 29,89 s enligt användaren. Upprepa det inte. Behåll [[Runpod-start|befintlig privat mall]], volym, lagringsnyckel, hämtningskod, port 8080 och tomt startkommando. Ingen Pod eller GPU har startats. Använd följande kommandon först efter ett eget kostnadsgodkännande för GPU-testet.
 
 ## Image
 
@@ -10,7 +10,7 @@ ghcr.io/abulfazlsv-design/in-this-town:8260c540f2db8e719343f704002736ce5fc39ccd
 
 [GitHub Actions](https://github.com/abulfazlsv-design/in-this-town/actions/runs/52745140744) · [Validering](../benchmarks/eli-v4/ghcr-actions.json) · [Publicerad version](../benchmarks/eli-v4/ghcr.txt)
 
-Använd exakt tagg. GHCR svarade med HTTP 200 vid anonym hämtning av manifestet. Dess SHA-256 och bildens Git-version verifierades. Bygget är för Linux amd64 och innehåller Blender 4.3.2, FFmpeg 7.1.5, Rhubarb 1.14.0, Flite och endast Eli V4. Dockerfil, startpunkt, kryptering, webbserver och hämtning är oförändrade. Standardmaskinen i det offentliga projektet kontrollerade programmen, 35 tester, riggen och OptiX-stödet i Blender utan att rendera. Den kunde inte verifiera en faktisk NVIDIA-enhet.
+Använd exakt tagg. GHCR svarade med HTTP 200 vid anonym hämtning av manifestet. Dess SHA-256 och bildens Git-version verifierades. Bygget är för Linux amd64 och innehåller Blender 4.3.2, FFmpeg 7.1.5, Rhubarb 1.14.0, Flite och endast Eli V4. Dockerfil, startpunkt, kryptering, webbserver och hämtning är oförändrade. Standardmaskinen i det offentliga projektet kontrollerade programmen, 35 tester, riggen och OptiX-stödet i Blender utan att rendera. GitHubs standardmaskin saknade NVIDIA-enhet. Användarens senare prov på RTX 4090 finns i [[Eli-prestanda]].
 
 ## I webbterminalen när provet har godkänts
 
