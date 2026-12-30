@@ -64,3 +64,9 @@ För en ny arbetskopia, välj ett ledigt filnamn. Ersätt aldrig originalen. Kö
 ```bash
 blender -b -Y assets/Eli-V4-Rig.blend --python-exit-code 1 -P shots/hello/build.py -- /tmp/hello-new.blend
 ```
+
+## Automatisk engångskörning
+
+[Startskript](../automation/hello.sh) för en separat godkänd RTX 4090-körning. Behåll mallen och dess hemligheter. Sätt stopp i RunPod med stopAt före start, 8080/http, omstart NEVER och terminateOnExit false. Använd entrypoint ["/usr/bin/tini","--","/bin/bash","-c"] och hela skriptet som enda argument i cmd. Servern väntar på hämtning tills Podden stoppas. Jobbet heter eli-hello-01 och kräver en ny tom resultatplats. Vid fel kontrollera Pod-status och stoppa manuellt om den fortfarande kör. Volymen kostar även efter stopp.
+
+Bash-syntax och simulerade tester av rätt GPU, fel GPU, saknade hemligheter och fel kontrollsumma är kontrollerade. Ingen ändring av grafik eller standardmall. Projektets fulla testsvit och verify_eli.py kunde inte köras i den separata arbetsmappen utan projektutcheckning.
