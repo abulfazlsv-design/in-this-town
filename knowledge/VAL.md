@@ -10,7 +10,8 @@ Användaren angav i uppdraget att Eli V4 ersätter den gamla grafiken som **enda
 | Reproduktion | PNG-filen stämde byte för byte efter FFmpeg |
 | [[Modeller]] | Statisk rigg tekniskt kontrollerad |
 | [[Halsningen]] | Tyst femsekundersanimation beställd och förberedd. Visuell granskning återstår |
-| Läppsynk och röst | Ingen talproduktion beställd |
+| [[The-Last-100-Words]] | Beställd scenkopia med svart huvtröja, mörka jeans och vita sneakers. GPU-granskning återstår |
+| Läppsynk och röst | Två privata originalinspelningar. Rhubarb för memen. Ingen ny röst behövs |
 | Kostnader | Ingen behörighet att använda betalda resurser |
 
 Bildgodkännandet gäller fortfarande Eli V4. Användaren har beställt ett rörelseprov med stängd mun i en separat scenkopia. Ingen betald körning är beställd.

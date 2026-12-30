@@ -15,6 +15,7 @@ on:
       - docker/**
       - dialogue/**
       - assets/*.blend
+      - shots/last100/**
       - shots/hello/Hello.blend
       - shots/hello/timing.json
       - assets/Eli-Soft-v4.png
@@ -48,6 +49,7 @@ jobs:
           docker run --rm --network none "$IMAGE" python3 dialogue/cloud_bench.py --help
           docker run --rm --network none "$IMAGE" town job --help
           docker run --rm --network none "$IMAGE" blender -b -Y shots/hello/Hello.blend --python-exit-code 1 -P dialogue/render_tuning.py -- reference
+          docker run --rm --network none "$IMAGE" blender -b -Y shots/last100/Silent.blend --python-exit-code 1 -P dialogue/render_tuning.py -- reference
           docker run --rm --network none "$IMAGE" bash -ec '
             ffmpeg -version | grep "^ffmpeg version 7.1.5"
             ffprobe -version | grep "^ffprobe version 7.1.5"

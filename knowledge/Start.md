@@ -2,6 +2,7 @@
 
 Öppna [[VAL]] först. Här finns den aktuella projektinformationen.
 
+- [[The-Last-100-Words|The Last 100 Words]] är den aktuella öppningen på 15 sekunder.
 - [[Eli-v4]] visar originalbilden och den exakta jämförelsen.
 - [[Eli-prestanda]] visar tio bilder per renderare och var tiden gick.
 - [[Halsningen|Hälsningen]] är den första animerade Eli-scenen. Här finns GPU-kommandon för befintlig image.

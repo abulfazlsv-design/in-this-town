@@ -10,6 +10,10 @@ Svara på svenska. Läs RESUME.md, knowledge/VAL.md och knowledge/Eli-v4.md inna
 - Referensen använder Blender 4.3.2, Cycles, 512 × 910, 36 samplingar, tre studsar och färghanteringen Standard. Efterbehandla med FFmpeg 7.1.5 och `nlmeans=s=6:p=5:r=11`. Lägg inte till färgmättnad eller andra filter vid referenskontroll.
 - Originalbilden och formen är godkända. Rörelse, läppsynk och färdig video kräver egna beslut. Den tysta femsekundersscenen i shots/hello är beställd och förberedd. Använd knowledge/Halsningen.md för GPU-provet efter godkännande. Inga ytterligare CPU-renderingsexperiment eller röstjobb är beställda. Utgå från användarens senaste uttryckliga beställning.
 
+## The Last 100 Words
+
+Läs knowledge/The-Last-100-Words.md för den beställda scenkopian. Den får egen garderob, miljöutbyggnad, biroller och kamera. Bevara Eli V4-originalen. Skydda inspelningar, mix, privata Blender-filer och paket under local/. Endast kontrollerad Silent.blend får sparas i Git för avsnittet. Använd den levererade berättarrösten och Favela-renare. Generera inga nya röster. Ingen GPU-körning är godkänd.
+
 ## Produktion och säkerhet
 
 Använd Blender för verklig 3D och FFmpeg för komposition och export. Behåll Rhubarb, manuella memer, GPU-val, parallell kodning och krypterad lagring. Använd endast godkända lokala ljudfiler för produktion. Låt tysta figurers munnar vara stilla. Ersätt aldrig Blender med enkel 2D.

@@ -13,3 +13,6 @@
 !docker/*.py
 !shots/hello/Hello.blend
 !shots/hello/timing.json
+!shots/last100/Silent.blend
+!shots/last100/timing.json
+!shots/last100/story.py

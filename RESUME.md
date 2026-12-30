@@ -2,6 +2,12 @@
 
 **[Hälsningen](knowledge/Halsningen.md) är förberedd för OptiX och är ännu inte renderad.** Behåll Eli V4 och befintlig infrastruktur. Starta ingen Pod och använd inga betalda resurser. Gör inga fler CPU-renderingsexperiment. Läs AGENTS.md och [beslutet](knowledge/VAL.md).
 
+## Aktuellt · The Last 100 Words
+
+[Öppningen och kommandon](knowledge/The-Last-100-Words.md) · [450 kontrollerade rutor](shots/last100/timing.json). Denna beställning har förtur framför Hälsningen. 43 lokala tester godkända. Blender-scenen och ljudmixen är förberedda. Ingen MP4 eller GPU-körning ännu.
+
+Behåll det privata paketet med Episode.blend, originalinspelningarna, words.json och den verifierade 15-sekundersmixen. GitHub innehåller bara den ljudfria scenen och koden. Ingen röst ska genereras. Kör inga fler prestandaprov. Nästa steg är visuell granskning efter uttryckligt tillstånd för GPU-tid. Följ avsnittets instruktioner för den befintliga imagen, skyddad överföring och krypterad lagring.
+
 ## Klart
 
 - Backupgrenen [backup/pre-eli-v4](https://github.com/abulfazlsv-design/in-this-town/tree/backup/pre-eli-v4) är verifierad på GitHub vid `a4fd070`. Den innehåller även den avbrutna festivalprototypen. Använd aldrig den grafiken i aktiv produktion.
@@ -13,7 +19,7 @@
 - [RTX 4090-provet](knowledge/Eli-prestanda.md) är slutfört enligt användaren. Eli V4, 512 × 910, 30 fps, Cycles OptiX med 36 samplingar och tre studsar gav **150 rutor på 29,89 s, 0,199 s per färdig bild**. Det är över målet på under 0,15 s. Upprepa inte provet. Det gäller den statiska scenen.
 - `48b116f` innehåller [Hello.blend](shots/hello/Hello.blend), källkod, [kontrollrapport](shots/hello/timing.json) och startkommando. Den andra förbipasserande delar data med Crowd. Alla tre figurer har stängd mun. 38 lokala tester godkända. Alla 150 bildrutor kontrollerade i Blender utan rendering.
 
-## Nästa steg efter godkännande
+## Tidigare arbetsgång för Hälsningen
 
 1. Använd [Hälsningen](knowledge/Halsningen.md) med befintlig V4-image. Kör inte det gamla statiska benchmark-kommandot. Ingen ny GHCR-version behövs.
 2. Efter uttryckligt tillstånd för GPU-tid, kör enbart den fem sekunder långa scenen med OptiX. Verifiera krypterad lagring och hämta MP4, mätvärden och manifest på port 8080. Kontrollera stopp i RunPod.

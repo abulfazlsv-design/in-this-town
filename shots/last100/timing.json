@@ -1,0 +1,29 @@
+{
+  "visual_standard": "Eli-Soft-v4",
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "scene_sha256": "bca35dd872be7fa771389ecada54952044cbd8eded71e5087c97021f66a5e809",
+  "duration": 15,
+  "frames": 450,
+  "fps": 30,
+  "renderer": "optix",
+  "resolution": [
+    540,
+    960
+  ],
+  "samples": 36,
+  "bounces": 3,
+  "checked_frames": 450,
+  "max_planted_drift": 1.8073308751711607e-05,
+  "min_walking_sole_z": 0.007965273748151952,
+  "actions": 200,
+  "packed_audio_public": 0,
+  "highlighted_words": 36,
+  "max_town_counters": 4,
+  "margin": 0.0402,
+  "speaker_open_frames": 85,
+  "eli_blink_frames": 7,
+  "impact": 125,
+  "reveal": 376,
+  "rendered": false,
+  "mix_sha256": "40c55949bcc42fa96760ea6d4eef1bfe2b0f0da1f1b2febf81af22de9ae185d8"
+}

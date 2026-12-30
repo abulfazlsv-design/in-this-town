@@ -390,7 +390,7 @@ def job(argv, vault):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--script", type=Path)
     source.add_argument(
-        "--scene", choices=["hello"], help="Eli V4, tyst vinkning i fem sekunder"
+        "--scene", choices=["hello", "last100"], help="Förberedda Eli V4-scener"
     )
     parser.add_argument(
         "--renderer", choices=["optix", "cuda", "cpu", "eevee"], default="optix"
@@ -399,18 +399,23 @@ def job(argv, vault):
         "--encoder", choices=["x264", "veryfast", "nvenc"], default="x264"
     )
     parser.add_argument("--workers", type=int, choices=range(9), default=4)
-    parser.add_argument("--frames", type=int, default=150)
+    parser.add_argument("--frames", type=int)
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--grace", type=int, default=0)
     args = parser.parse_args(argv)
+    limit = 450 if args.scene == "last100" else 150
+    if args.frames is None:
+        args.frames = limit
+    if args.scene == "last100" and vault is None:
+        parser.error("last100 kräver krypterad lagring")
     if (
         not JOB.fullmatch(args.name)
-        or not 1 <= args.frames <= 150
+        or not 1 <= args.frames <= limit
         or not 0 <= args.grace <= 600
     ):
         parser.error("Kontrollera namn, rutor och väntetid")
-    if args.scene and (args.renderer != "optix" or args.frames != 150):
-        parser.error("hello kräver OptiX och 150 rutor")
+    if args.scene and (args.renderer != "optix" or args.frames != limit):
+        parser.error(f"{args.scene} kräver OptiX och {limit} rutor")
     creds = None
     key = os.environ.pop("RUNPOD_API_KEY", "")
     pod = os.getenv("RUNPOD_POD_ID", "")
