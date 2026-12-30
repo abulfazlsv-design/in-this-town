@@ -1,0 +1,15 @@
+{
+  "source_sha256": "a994502473a20353472fd836baa4fbfb1e2860c401d36f3ab9374caebfe7c0e3",
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "raw_sha256": "08b5b615f2b2c2b64168d21e81da39d2ff0ea906b5088a6c471c901905f9a9d1",
+  "reference_sha256": "80b55bb90ce932e5949fda1dabab24a0a060abd7efac095881fb621a0baf23bc",
+  "filtered_sha256": "80b55bb90ce932e5949fda1dabab24a0a060abd7efac095881fb621a0baf23bc",
+  "byte_identical": true,
+  "identical_pixels": 465920,
+  "filter": "nlmeans=s=6:p=5:r=11",
+  "width": 512,
+  "height": 910,
+  "frame": 1,
+  "renderer": "Cycles CPU",
+  "samples": 36
+}

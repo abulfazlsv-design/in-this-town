@@ -34,8 +34,7 @@ def story(topic, seed):
         twist,
     ]
     return dict(
-        hero="Lo",
-        jacket="00A99D",
+        hero="Eli",
         voice=None,
         timing=None,
         memes=[],
@@ -144,9 +143,6 @@ def prepare(p, base):
 
 def edit(folder, n, voice, size=(1080, 1920)):
     filters = [f"scale={size[0]}:{size[1]}", "setsar=1"]
-    if size == (360, 640):
-        # Rumslig brusreducering för snabbtest med få Cycles-samplingar.
-        filters.append("nlmeans=s=4:p=5:r=9")
     filters.append("format=yuv420p")
     cmd = [
         "ffmpeg",
@@ -187,105 +183,35 @@ def edit(folder, n, voice, size=(1080, 1920)):
 
 
 def main():
+    from dialogue.eli import source
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["story", "still", "film", "walktest", "board"])
+    parser.add_argument("mode", choices=("story", "rig"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("--topic", default="den röda knappen")
     parser.add_argument("--seed", type=int, default=5)
-    parser.add_argument("--frame", type=int, default=1)
     args = parser.parse_args()
     base = args.folder.resolve()
-    base.mkdir(exist_ok=True, parents=True)
-    file = base / "story.json"
-    if args.mode == "story":
-        with file.open("x") as out:
-            json.dump(story(args.topic, args.seed), out, indent=2, ensure_ascii=False)
-        return
-    if args.mode == "board":
-        folder = base / "board"
-        folder.mkdir()
-        job = folder / "job.json"
-        job.write_text(
-            json.dumps(
-                dict(board=True, frames=57, memes=[], size=[540, 960], samples=30)
-            )
+    if args.mode == "rig":
+        sp.run(
+            [
+                "blender",
+                "-b",
+                "-Y",
+                str(source()),
+                "--python-exit-code",
+                "1",
+                "-P",
+                str(ROOT / "dialogue/rigs.py"),
+                "--",
+                str(base),
+            ],
+            check=True,
         )
-        for index, frame in enumerate((10, 26, 45), 1):
-            sp.run(
-                [
-                    "blender",
-                    "-b",
-                    "--factory-startup",
-                    "--python-exit-code",
-                    "1",
-                    "-P",
-                    str(ROOT / "board.py"),
-                    "--",
-                    str(job),
-                    str(frame),
-                ],
-                check=True,
-            )
-            sp.run(
-                [
-                    "ffmpeg",
-                    "-v",
-                    "error",
-                    "-n",
-                    "-i",
-                    str(folder / f"preview-{index}.png"),
-                    "-vf",
-                    "nlmeans=s=5:p=5:r=11,eq=saturation=1.09",
-                    "-frames:v",
-                    "1",
-                    str(folder / f"Town-{index}.png"),
-                ],
-                check=True,
-            )
-        return
-    test = args.mode == "walktest"
-    if test:
-        plan = story(args.topic, args.seed)
-        plan["scenes"] = [
-            dict(seconds=3, action="walk", shot="track", face="happy", text="")
-        ]
-        plan["size"] = [360, 640]
-        plan["draft"] = True
     else:
-        plan = json.loads(file.read_text())
-    p = prepare(plan, base)
-    if not 1 <= args.frame <= p["frames"]:
-        parser.error("Bildrutan ligger utanför manuset")
-    for cmd, version in [
-        (["blender", "--version"], "Blender 4.3.2"),
-        (["ffmpeg", "-version"], "ffmpeg version 7.1.5"),
-    ]:
-        if not sp.check_output(cmd, text=True).startswith(version):
-            raise RuntimeError(version)
-    folder = (
-        base / {"film": "frames", "walktest": "walktest", "still": "preview"}[args.mode]
-    )
-    folder.mkdir(exist_ok=args.mode == "still")
-    job = folder / "job.json"
-    job.write_text(json.dumps(p))
-    sp.run(
-        [
-            "blender",
-            "-b",
-            "--factory-startup",
-            "--python-exit-code",
-            "1",
-            "-P",
-            str(ROOT / "scene.py"),
-            "--",
-            str(job),
-            str(args.frame if args.mode == "still" else 0),
-        ],
-        check=True,
-    )
-    if args.mode in ("film", "walktest"):
-        cmd = edit(folder, p["frames"], p["voice"], p.get("size", (1080, 1920)))
-        sp.run(cmd, check=True)
+        base.mkdir(parents=True, exist_ok=True)
+        with (base / "story.json").open("x") as out:
+            json.dump(story(args.topic, args.seed), out, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":

@@ -3,9 +3,5 @@ __pycache__/
 *.blend*
 *.mp4
 .env*
-!assets/Town-1.blend
-!assets/Town-2.blend
-!assets/Town-3.blend
-!assets/School.blend
-!assets/School-v2.blend
-!assets/Kim-Rio.blend
+!assets/Eli-Soft-v4.blend
+!assets/Eli-V4-Rig.blend

@@ -23,9 +23,9 @@ class RenderJob(unittest.TestCase):
             device="NVIDIA",
             frames=150,
             fps=30,
-            size=[540, 960],
+            size=[512, 910],
             total_s=21.5,
-            pipeline="preview-v1",
+            pipeline="Eli-Soft-v4",
         )
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "report.json"
@@ -37,7 +37,7 @@ class RenderJob(unittest.TestCase):
                 ("device", ""),
                 ("fps", 60),
                 ("total_s", 22.5),
-                ("pipeline", "old"),
+                ("pipeline", "preview-v2"),
             ]:
                 path.write_text(json.dumps(dict(report, **{key: value})))
                 with self.assertRaises(ValueError):

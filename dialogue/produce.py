@@ -9,7 +9,8 @@ from pathlib import Path
 import json
 import subprocess as sp
 from math import ceil
-from speech import prepare, ROOT
+from speech import prepare
+import eli
 from render_job import RENDERERS, from_benchmark, select_renderer, render
 
 HERE = Path(__file__).parent.resolve()
@@ -18,7 +19,15 @@ PRESETS = json.loads((HERE / "presets.json").read_text())
 
 def blender(file, *actions):
     sp.run(
-        ["blender", "-b", str(file), "--python-exit-code", "1", *map(str, actions)],
+        [
+            "blender",
+            "-b",
+            "-Y",
+            str(file),
+            "--python-exit-code",
+            "1",
+            *map(str, actions),
+        ],
         check=True,
     )
 
@@ -28,6 +37,8 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
     timing = dict(encoder=encoder, overlap=producer is not None, filter_workers=workers)
     fps = preset["fps"]
     data = json.loads((out / "timing.json").read_text())
+    if data.get("visual_standard") != eli.STYLE:
+        raise ValueError("Fel visuell standard")
     count = ceil(data["duration"] * fps - 1e-9)
     frames = out / "frames"
     for i in range(1, count + 1) if producer is None else ():
@@ -70,8 +81,8 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
             str(frames / "%05d.png"),
         ]
     cmd += ["-i", str(out / "dialogue.wav")]
-    # Matcha samma bildbehandling som School V2, inklusive manuella bildval.
-    graph = f"[0:v]{noise_filter}eq=saturation=1.09[base];"
+    # Preserve the approved colors, with the verified NLMeans pass only.
+    graph = f"[0:v]{noise_filter}null[base];"
     prev = "base"
     for n, meme in enumerate(data.get("memes", [])):
         src = Path(meme["file"])
@@ -82,7 +93,7 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
             raise ValueError("Använd PNG eller JPG")
         cmd += ["-protocol_whitelist", "file", "-i", str(src)]
         w = preset["width"] // 3
-        graph += f"[{n+2}:v]scale={w}:-2[image{n}];[{prev}][image{n}]overlay=(W-w)/2:H-h-H/14:enable='gte(t,{a})*lt(t,{z})'[v{n}];"
+        graph += f"[{n + 2}:v]scale={w}:-2[image{n}];[{prev}][image{n}]overlay=(W-w)/2:H-h-H/14:enable='gte(t,{a})*lt(t,{z})'[v{n}];"
         prev = f"v{n}"
     graph += f"[{prev}]setsar=1,format=yuv420p[out]"
     partial = out / "Dialogue.partial.mp4"
@@ -161,7 +172,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("script", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--preset", choices=PRESETS, default="preview")
+    parser.add_argument("--preset", choices=PRESETS, default="eli")
     parser.add_argument(
         "--stage", choices=("all", "prepare", "render", "encode"), default="all"
     )
@@ -170,18 +181,18 @@ def main():
     group.add_argument("--benchmark", type=Path)
     add_encoding_args(parser)
     args = parser.parse_args()
-    if args.benchmark and args.preset != "preview":
-        parser.error("GPU-provet gäller endast preview, 540 × 960 i 30 fps.")
+    if args.benchmark and args.preset != "eli":
+        parser.error("GPU-provet gäller endast Eli, 512 × 910 i 30 fps.")
     if args.benchmark and (args.encoder is not None or args.workers is not None):
         parser.error("Ett prestandaprov låser även kodare och filter.")
     requested = from_benchmark(args.benchmark) if args.benchmark else args.renderer
-    if requested == "eevee" and args.preset != "preview":
-        parser.error("Eevee stöds endast för preview.")
+    if requested == "eevee" and args.preset not in ("preview", "eli"):
+        parser.error("Eevee stöds endast för preview och eli.")
     config = json.loads(args.benchmark.read_text()) if args.benchmark else {}
     encoder = config.get("encoder", args.encoder)
     workers = config.get("filter_workers", args.workers)
-    if workers and args.preset != "preview":
-        parser.error("Parallella filter är avsedda för preview.")
+    if workers and args.preset not in ("preview", "eli"):
+        parser.error("Parallella filter är avsedda för preview och eli.")
     out = args.out.resolve()
     scene = out / "Dialogue.blend"
     if PRESETS[args.preset].get("denoise") == "oidn":
@@ -202,12 +213,13 @@ def main():
             if not src.is_relative_to(base):
                 raise ValueError(src)
             m["file"] = str(src)
+        result["visual_standard"] = eli.STYLE
         result["preset"] = args.preset
         result["renderer"] = requested or "cpu"
         result.update(encoder=encoder or "x264", filter_workers=workers or 0)
         (out / "timing.json").write_text(json.dumps(result, indent=2))
         blender(
-            ROOT / "assets/Town-2.blend",
+            eli.rig_source(),
             "-P",
             HERE / "direct.py",
             "--",
@@ -215,6 +227,9 @@ def main():
             args.preset,
         )
         blender(scene, "-P", HERE / "check_sync.py")
+        result["scene_sha256"] = eli.sha(scene)
+        (out / "timing.json").write_text(json.dumps(result, indent=2))
+    eli.check_scene_file(scene)
     saved = json.loads((out / "timing.json").read_text())
     if saved.get("preset", args.preset) != args.preset:
         parser.error("Använd samma profil som vid prepare.")

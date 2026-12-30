@@ -1,10 +1,15 @@
-"""One render path for the archived benchmark and new productions."""
+"""One render path for the Eli V4 benchmark and new productions."""
 
 import json
 import os
 from pathlib import Path
 import subprocess as sp
 from time import perf_counter
+
+if __package__:
+    from . import eli
+else:
+    import eli
 
 HERE = Path(__file__).resolve().parent
 RENDERERS = ("cpu", "optix", "cuda", "eevee")
@@ -17,9 +22,9 @@ def from_benchmark(path):
         report.get("renderer") in GPU
         and report.get("device")
         and report.get("frames") == 150
-        and report.get("size") == [540, 960]
+        and report.get("size") == [512, 910]
         and report.get("fps") == 30
-        and report.get("pipeline") in ("preview-v1", "preview-v2")
+        and report.get("pipeline") == eli.STYLE
         and report.get("encoder", "x264") in ("x264", "veryfast", "nvenc")
         and report.get("filter_workers", 0) in range(9)
         and 0 < report.get("total_s", 0) < 22.5
@@ -54,6 +59,7 @@ def environment(renderer):
 def render(scene, out, renderer, count, cancel=None):
     if renderer not in RENDERERS or count < 1:
         raise ValueError((renderer, count))
+    eli.check_scene_file(scene)
     raw = out / "frames"
     raw.mkdir(exist_ok=True)
     if any(raw.glob("*.png")):
@@ -61,6 +67,7 @@ def render(scene, out, renderer, count, cancel=None):
     cmd = [
         "blender",
         "-b",
+        "-Y",
         str(scene),
         "--python-exit-code",
         "1",

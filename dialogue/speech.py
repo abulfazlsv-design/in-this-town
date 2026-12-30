@@ -8,7 +8,7 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 RHUBARB = ROOT / "local/tools/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb"
 RATE = 48000
-VOICES = {"Kim": "slt", "Rio": "rms"}
+VOICES = {"Eli": "slt", "Crowd": "rms"}
 
 
 def line_audio(line, base, folder, language):
@@ -28,8 +28,10 @@ def line_audio(line, base, folder, language):
         audio = ["-protocol_whitelist", "file", "-i", str(source)]
         effects = "aresample=48000"
     else:
-        if language != "en":
-            raise ValueError("Ange audio för andra språk än engelska.")
+        if not line.get("flite_test") or language != "en":
+            raise ValueError(
+                "Ange en godkänd lokal ljudfil i audio. Flite är endast för uttryckliga tester."
+            )
         voice = VOICES[line["speaker"]]
         # Texten läses som en fil så citattecken inte tolkas som filter.
         audio = ["-f", "lavfi", "-i", f"flite=textfile=line.txt:voice={voice}"]
@@ -102,7 +104,7 @@ def prepare(script, out):
             or not 0 <= line.get("pause", 0.2) <= 60
         ):
             raise ValueError(line)
-        directory = out / f"line-{i+1}"
+        directory = out / f"line-{i + 1}"
         directory.mkdir()
         pcm, cues = line_audio(line, script.parent, directory, data["language"])
         line["start"] = len(track) / (2 * RATE)

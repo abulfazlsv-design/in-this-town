@@ -46,7 +46,7 @@ def measure(frames, wav, out, count, nvenc=False):
         "-i",
         str(frames / "%05d.png"),
     ]
-    tone = "eq=saturation=1.09,setsar=1,format=yuv420p"
+    tone = "setsar=1,format=yuv420p"
     original = "nlmeans=s=6:p=5:r=11," + tone
     for name, filters in [("decode_color", tone), ("decode_color_nlmeans", original)]:
         timed(

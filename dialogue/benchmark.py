@@ -6,6 +6,10 @@ from time import perf_counter
 import sys, json
 import struct
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from eli import require_eli
+
+require_eli(b.context.scene)
 profiles = json.loads(Path(__file__).with_name("presets.json").read_text())
 out = Path(sys.argv[-1]).resolve()
 out.mkdir(parents=True, exist_ok=False)

@@ -47,7 +47,8 @@ def main(root):
     script = root / "script.json"
     lines = json.loads(Path("dialogue/example.json").read_text())["lines"][:2]
     for line, words in zip(lines, ("Hey!", "What?")):
-        line.update(text=words, pause=0.1)
+        line.pop("audio", None)
+        line.update(text=words, pause=0.1, flite_test=True)
     script.write_text(json.dumps(dict(language="en", lines=lines)))
     out = root / "test"
     cmd = ["python3", "dialogue/produce.py", script, out, "--preset", "preview"]

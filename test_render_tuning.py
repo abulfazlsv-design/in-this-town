@@ -23,14 +23,20 @@ class RenderTests(unittest.TestCase):
         profiles = json.loads(
             (Path(__file__).parent / "dialogue/presets.json").read_text()
         )
-        fast = profiles["fast60"]
-        for key in ("width", "height", "fps", "bounces", "crf"):
-            self.assertEqual(fast[key], profiles["portrait60"][key])
-        tune(self.scene, fast["tuning"])
-        self.assertEqual(fast["denoise"], "oidn")
+        # Performance experiments stay available outside the production presets.
+        self.assertNotIn("fast60", profiles)
+        profile = profiles["portrait60"]
+        self.assertEqual(profile["samples"], 36)
+        for key in ("width", "height", "fps"):
+            setattr(self.scene.render, key, profile[key])
+        tune(self.scene, "fast60")
         self.assertEqual(self.scene.render.engine, "CYCLES")
-        self.assertEqual(self.scene.cycles.samples, fast["samples"])
-        self.assertEqual(self.scene.cycles.max_bounces, fast["bounces"])
+        self.assertEqual(self.scene.cycles.samples, 1)
+        self.assertEqual(self.scene.cycles.max_bounces, profile["bounces"])
+        self.assertEqual(
+            (self.scene.render.width, self.scene.render.height, self.scene.render.fps),
+            (1080, 1920, 60),
+        )
         self.assertTrue(self.scene.render.use_persistent_data)
         self.assertFalse(hasattr(self.scene.cycles, "use_camera_cull"))
 

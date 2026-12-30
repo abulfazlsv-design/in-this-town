@@ -25,6 +25,9 @@ MODES = (
 
 
 def render(scene, out, mode, frames):
+    from eli import check_scene_file
+
+    check_scene_file(scene)
     log = out / (mode + ".log")
     seq = ",".join(map(str, frames))
     start = perf_counter()
@@ -33,6 +36,7 @@ def render(scene, out, mode, frames):
             [
                 "blender",
                 "-b",
+                "-Y",
                 str(scene),
                 "--python-exit-code",
                 "1",

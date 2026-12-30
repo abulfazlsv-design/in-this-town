@@ -1,6 +1,11 @@
 name: Blender CPU validation and GHCR
 on:
   workflow_dispatch:
+    inputs:
+      video_approved:
+        description: Run the video smoke tests and publish after explicit approval
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -10,8 +15,7 @@ on:
       - docker/**
       - dialogue/**
       - assets/*.blend
-      - benchmarks/dialogue/Dialogue-540p30.blend
-      - benchmarks/dialogue/dialogue.wav
+      - assets/Eli-Soft-v4.png
       - install_*.sh
       - '*.py'
 
@@ -37,9 +41,15 @@ jobs:
       - name: Validate the exact candidate offline
         run: |
           docker run --rm --network none "$IMAGE" python3 -m unittest -v
+          docker run --rm --network none "$IMAGE" python3 town.py rig /tmp/rig-check
+          docker run --rm --network none "$IMAGE" blender -b -Y assets/Eli-V4-Rig.blend --python-exit-code 1 -P dialogue/render_tuning.py -- cpu
+      - name: Approved video smoke tests
+        if: github.event_name == 'workflow_dispatch' && inputs.video_approved
+        run: |
           docker run --rm --network none "$IMAGE" python3 docker/smoke.py
           bash docker/check_pod.sh "$IMAGE"
       - name: Publish only after validation
+        if: github.event_name == 'workflow_dispatch' && inputs.video_approved
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

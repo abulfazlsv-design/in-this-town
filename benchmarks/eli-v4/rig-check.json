@@ -1,0 +1,27 @@
+{
+  "source": "a994502473a20353472fd836baa4fbfb1e2860c401d36f3ab9374caebfe7c0e3",
+  "rig": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "original_objects": 2179,
+  "actor_parts": {
+    "Eli": 45,
+    "Crowd": 45
+  },
+  "controls_per_actor": [
+    "Torso",
+    "Head",
+    "Mouth",
+    "Eye.R",
+    "Eye.L",
+    "Shoulder.R",
+    "Shoulder.L",
+    "Hip.R",
+    "Hip.L",
+    "Foot.R",
+    "Foot.L"
+  ],
+  "objects": 2201,
+  "max_matrix_error": 4.76837158203125e-07,
+  "actions": 0,
+  "libraries": 0,
+  "unchanged_visual_data": true
+}

@@ -1,8 +1,6 @@
 {
-  "draft": {"width":270,"height":480,"fps":24,"samples":3,"bounces":2,"crf":19},
-  "preview": {"width":540,"height":960,"fps":30,"samples":5,"bounces":3,"crf":15},
-  "portrait30": {"width":1080,"height":1920,"fps":30,"samples":12,"bounces":3,"crf":15},
-  "portrait60": {"width":1080,"height":1920,"fps":60,"samples":12,"bounces":3,"crf":15},
-  "fast60": {"width":1080,"height":1920,"fps":60,"samples":1,"bounces":3,"crf":15,"tuning":"fast60","denoise":"oidn"},
-  "landscape60": {"width":1920,"height":1080,"fps":60,"samples":12,"bounces":3,"crf":15}
+  "eli": {"width":512,"height":910,"fps":30,"samples":36,"bounces":3,"crf":15},
+  "preview": {"width":540,"height":960,"fps":30,"samples":36,"bounces":3,"crf":15},
+  "portrait30": {"width":1080,"height":1920,"fps":30,"samples":36,"bounces":3,"crf":15},
+  "portrait60": {"width":1080,"height":1920,"fps":60,"samples":36,"bounces":3,"crf":15}
 }

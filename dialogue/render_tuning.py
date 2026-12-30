@@ -83,6 +83,9 @@ if __name__ == "__main__":
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from eli import require_eli
+
+    require_eli(bpy.context.scene)
     mode = sys.argv[-1]
     sc = bpy.context.scene
     device = configure(sc, mode, bpy.context.preferences.addons["cycles"].preferences)
