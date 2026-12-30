@@ -18,3 +18,7 @@
 1. Använd [Hälsningen](knowledge/Halsningen.md) med befintlig V4-image. Kör inte det gamla statiska benchmark-kommandot. Ingen ny GHCR-version behövs.
 2. Efter uttryckligt tillstånd för GPU-tid, kör enbart den fem sekunder långa scenen med OptiX. Verifiera krypterad lagring och hämta MP4, mätvärden och manifest på port 8080. Kontrollera stopp i RunPod.
 3. Granska steg, vinkning, blinkningar, kamera och eventuella överlappningar visuellt före längre produktion. Mät animationens verkliga kostnad separat från den statiska tiden. Ändra inte grafik eller kvalitetskrav utan godkännande.
+
+## Hälsningen 2026-12-30 – uppstart blockerad
+
+[Automatisk start](automation/hello.sh) finns och är simulerat testad enligt [guiden](knowledge/Halsningen.md). En godkänd RTX 4090 i Secure Cloud med 8080/http och schemalagt stopp kunde inte hämta hela imagen 8260c54. Tre lager visade Downloading och Retrying. Containern blev aldrig redo och skriptet kördes inte på GPU. Podden stoppades manuellt inom tidsgränsen och EXITED verifierades. Ingen MP4. Försök inte igen utan nytt kostnadsgodkännande. Prioritera en annan värd eller region och kontrollera hämtningen innan fler renderingsändringar.
