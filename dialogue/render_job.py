@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from pathlib import Path
 import subprocess as sp
 from time import perf_counter
@@ -56,6 +57,27 @@ def environment(renderer):
     return env
 
 
+def frame_times(log, count):
+    """Blender's per-frame totals include image writes, but exclude startup."""
+
+    def seconds(stamp):
+        value = 0.0
+        for part in stamp.split(":"):
+            value = value * 60 + float(part)
+        return value
+
+    stamps = re.findall(r"^Time: ([\d:.]+) \(Saving: ([\d:.]+)\)", log, re.MULTILINE)
+    if len(stamps) != count:
+        return {"frame_times_available": False}
+    frames = [seconds(total) for total, _ in stamps]
+    return {
+        "frame_times_available": True,
+        "frame_s": frames,
+        "png_save_s": sum(seconds(save) for _, save in stamps),
+        "warm_mean_s": sum(frames[1:]) / (count - 1) if count > 1 else None,
+    }
+
+
 def render(scene, out, renderer, count, cancel=None):
     if renderer not in RENDERERS or count < 1:
         raise ValueError((renderer, count))
@@ -68,9 +90,13 @@ def render(scene, out, renderer, count, cancel=None):
         "blender",
         "-b",
         "-Y",
-        str(scene),
         "--python-exit-code",
         "1",
+        "--python-expr",
+        'import time; print("TOWN_READY", time.perf_counter(), flush=True)',
+        str(scene),
+        "--python-expr",
+        'import time; print("TOWN_LOADED", time.perf_counter(), flush=True)',
         "-P",
         str(HERE / "render_tuning.py"),
         "-o",
@@ -107,6 +133,10 @@ def render(scene, out, renderer, count, cancel=None):
         raise RuntimeError("Blender bekräftade inte renderaren.")
     if len(list(raw.glob("*.png"))) != count:
         raise RuntimeError("Fel antal PNG-filer.")
-    info.update(blender_s=seconds, frames=count)
+    info.update(blender_s=seconds, frames=count, **frame_times(text, count))
+    points = dict(re.findall(r"^TOWN_(READY|LOADED) ([\d.]+)$", text, re.MULTILINE))
+    if "READY" in points and "LOADED" in points:
+        ready = float(points["READY"])
+        info.update(startup_s=ready - start, load_s=float(points["LOADED"]) - ready)
     (out / "render.json").write_text(json.dumps(info, indent=2) + "\n")
     return info

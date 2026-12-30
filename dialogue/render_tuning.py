@@ -18,6 +18,9 @@ def select_gpu(scene, prefs, backend):
     for device in devices:
         device.use = device.id == card.id
     scene.cycles.device = "GPU"
+    # Retain geometry between frames and use faster lossless PNG compression.
+    scene.render.use_persistent_data = True
+    scene.render.image_settings.compression = 8
     return card.name
 
 
@@ -101,7 +104,12 @@ if __name__ == "__main__":
                     if mode == "eevee"
                     else sc.cycles.samples
                 ),
-                bounces=sc.cycles.max_bounces,
+                bounces=None if mode == "eevee" else sc.cycles.max_bounces,
+                persistent_data=sc.render.use_persistent_data,
+                png_compression=sc.render.image_settings.compression,
+                view=sc.view_settings.view_transform,
+                resolution=[sc.render.resolution_x, sc.render.resolution_y],
+                resolution_percent=sc.render.resolution_percentage,
             )
         ),
         flush=True,

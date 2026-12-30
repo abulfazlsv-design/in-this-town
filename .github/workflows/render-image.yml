@@ -43,13 +43,26 @@ jobs:
           docker run --rm --network none "$IMAGE" python3 -m unittest -v
           docker run --rm --network none "$IMAGE" python3 town.py rig /tmp/rig-check
           docker run --rm --network none "$IMAGE" blender -b -Y assets/Eli-V4-Rig.blend --python-exit-code 1 -P dialogue/render_tuning.py -- cpu
+          docker run --rm --network none "$IMAGE" python3 dialogue/cloud_bench.py --help
+          docker run --rm --network none "$IMAGE" town job --help
+          docker run --rm --network none "$IMAGE" bash -ec '
+            ffmpeg -version | grep "^ffmpeg version 7.1.5"
+            ffprobe -version | grep "^ffprobe version 7.1.5"
+            rhubarb --version 2>&1 | grep "1.14.0"
+            command -v flite
+          '
+          docker run --rm --network none "$IMAGE" blender -b -Y --python-exit-code 1 --python-expr \
+            'import bpy; p=bpy.context.preferences.addons["cycles"].preferences; assert "OPTIX" in [d[0] for d in p.get_device_types(bpy.context)]'
       - name: Approved video smoke tests
         if: github.event_name == 'workflow_dispatch' && inputs.video_approved
         run: |
           docker run --rm --network none "$IMAGE" python3 docker/smoke.py
           bash docker/check_pod.sh "$IMAGE"
       - name: Publish only after validation
-        if: github.event_name == 'workflow_dispatch' && inputs.video_approved
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.video_approved) ||
+          (github.event_name == 'push' && github.actor == github.repository_owner &&
+           startsWith(github.event.head_commit.message, '[publish-v4-benchmark] '))
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

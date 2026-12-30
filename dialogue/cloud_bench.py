@@ -6,6 +6,7 @@ from pathlib import Path
 from time import perf_counter
 import wave
 import eli
+from verify_eli import measure_difference
 from render_job import RENDERERS
 from produce import finish, PRESETS, add_encoding_args
 
@@ -24,6 +25,9 @@ def measure(out, method, frames=150, encoder="x264", workers=0):
     start = perf_counter()
     report = finish(scene, out, method, frames, PRESETS["eli"], encoder, workers)
     total = perf_counter() - start
+    # Audit the filtered still before H.264, outside the timed render/encode path.
+    report["reference_check"] = measure_difference(out / "frames/00001.png")
+    report["reference_check_s"] = perf_counter() - start - total
     report.update(
         method=method,
         fps=30,

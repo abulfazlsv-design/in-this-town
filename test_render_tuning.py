@@ -66,3 +66,5 @@ class RenderTests(unittest.TestCase):
         self.assertEqual([d.use for d in devices], [False, True, False])
         self.assertEqual(self.scene.cycles.device, "GPU")
         self.assertEqual(self.scene.cycles.samples, 5)
+        self.assertTrue(self.scene.render.use_persistent_data)
+        self.assertEqual(self.scene.render.image_settings.compression, 8)
