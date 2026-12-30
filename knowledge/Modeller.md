@@ -1,23 +1,17 @@
-# Modeller och Mixamo
+# Eli och Crowd
 
-[[Start]] · [[Skådespeleri]]
+Båda modellerna finns i [Eli-V4-Rig.blend](../assets/Eli-V4-Rig.blend). Öppna den i Blender 4.3.2 och arbeta i en kopia. Den har inga nyckelbilder. Varje figur har en befintlig rot, 45 ursprungliga delar och 11 nya osynliga styrobjekt av typen Empty.
 
-| Projektfil | Syfte |
+| Kontroll efter Eli. eller Crowd. | Vad den styr |
 |---|---|
-| assets/School-v2.blend | Godkänd animation, bevarad som referens |
-| assets/Town-2.blend | Skolscen med Kim och Rio. Dialogmotorn öppnar en kopia och tar bort den gamla lösa rekvisitan. |
-| assets/Town-1.blend och Town-3.blend | Bageri med Mira respektive tak med Rio |
-| assets/Kim-Rio.blend | Separata Mixamo-förberedda T-poser. Inga inbakade rörelser. |
-| dialogue/mixamo.json | Namnmappning för 22 ben per figur |
+| Torso | Tröja, stjärna, bälte, huvud och axlar |
+| Head | Huvud, frisyr med 14 hårlockar, kinder, ögon och mun |
+| Shoulder.R / Shoulder.L | Hel rundad arm med ärm och kant |
+| Hip.R / Hip.L | Helt byxben och tillhörande sko |
+| Foot.R / Foot.L | Skons tre delar |
+| Eye.R / Eye.L | Den ursprungliga ögonkurvan på respektive sida |
+| Mouth | Mun, tunga, tänder och läppkurva tillsammans |
 
-## För en framtida Mixamo-import
+Riggen använder stela leder utan ändrad mesh eller ommålning. Armarna och benen är hela former utan separata armbågar eller knän. Behåll den ursprungliga viloposen. Vid framtida rörelsetest behöver kontakten mellan skor och mark granskas.
 
-Arbeta i en kopia av Kim-Rio.blend. Importera en tillåten FBX som ett separat källskelett och välj Kim_Rig eller Rio_Rig som mål. Jämför först T-poserna och kontrollera att figurernas framsidor, höftnivå och skala stämmer. Koppla benen via mappningen. Prefixet på målet är mixamorig:. Kontrollera riktningen på armar och ben före bakning av rörelsen. Kontrollera sedan särskilt fotkontakt och rotationer i axlarna.
-
-Riggarna använder stela block. Överarms- och lårben styr därför hela respektive block. Det finns mappade ben för armbåge, knä, hand och fot, men ingen separat deformation där. En verklig Mixamo-FBX och automatisk överföring av rörelser ingår inte i testet. Dialogscenen använder fortfarande originalets leder.
-
-För att återskapa riggarna med automatiskt rotationstest kör du följande i projektroten.
-
-```bash
-blender -b assets/Town-2.blend --python-exit-code 1 -P dialogue/rigs.py -- local/riggtest
-```
+Rhubarb kan ge tidsdata till munkontrollen. Adapterkoden ändrar gruppens bredd och höjd vid tal. Originalets leende behålls i vila. Byte av munform, tal och läsbarhet i rörelse är inte visuellt godkända.

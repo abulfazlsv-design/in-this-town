@@ -1,16 +1,20 @@
-# Kvalitetskontroll
+# Kontroll av Eli V4
 
-[[Start]] · [[Produktion]] · [[Rendering]]
+Från projektroten, utan ny bildrendering eller video, kör följande kommandon.
 
-## Varje gång
+```bash
+python3 -m unittest -v
+python3 dialogue/verify_eli.py
+```
 
-1. Kör `python3 -m unittest -v` i projektroten. Åtta tester täcker manus, tidsgränser, talarbyte, ljudlängd, exportinställningar och vila.
-2. Förbered en scen. Under prepare läser Blender tillbaka filen och jämför munformernas vikter på varje bildruta med Rhubarbs analys. Kör om kontrollen med `blender -b local/min-scen/Dialogue.blend --python-exit-code 1 -P dialogue/check_sync.py`.
-3. Kontrollera slutfilen med `python3 vendor/reels/short_qa.py local/min-scen/Dialogue.mp4 local/min-scen/qa local/min-scen/cuts.json`. Kräver NumPy och Pillow. Läs report.md och granska bilder kring klippen.
-4. Spela upp med ljud. Kontrollera läppslut vid M, B och P, den lyssnande figurens mun och luft mellan replikerna. Kontrollera att inte händer eller överlägg täcker ansikten.
+Verifieringen jämför en ny filtrering av den sparade råbilden mot originalets RGB-pixlar. Den redovisar också om PNG-filerna är identiska på filnivå. Originalet och arbetsriggen har var sin låst SHA-256.
 
-## Första dialogprovet
+Den sparade [riggkontrollen](../benchmarks/eli-v4/rig-check.json) gäller båda figurerna och miljön. Vid ny riggning jämförs bland annat meshkoordinater, vertexindex, material, shaderanslutningar, kamera och ljus mot originalet före och efter att Blender-filen öppnats igen. Maximalt absolut fel i objektens transformmatriser blev 0,000000477. Endast 22 osynliga kontroller har tillkommit. Inga externa Blender-bibliotek laddas. Poppins Bold är inbäddat.
 
-Kim undrar om Rio pluggat till provet. Rio säger att han pluggat hela natten, men avslöjar till sist att det var i drömmen. Ljudet kommer från två lokala Flite-röster. Filmen är 5,27 sekunder med fyra klipp. Alla 158 rutor matchade formnycklarna, med 57 rutor i gemensam vila. Ljudet i MP4-filen jämfördes mot WAV vid 48 kHz. Korrelationen var högst vid noll sampels förskjutning. Inga svarta eller frusna sekvenser upptäcktes.
+Framöver behöver rörelser, kontakt med marken, blinkningar, munrörelser och bildkomposition granskas i en separat beställd sekvens. Se [[VAL]].
 
-Rhubarb räknar ut sannolika munformer. Synkkontrollen visar att analysen används vid rätt tidpunkt, men den kan inte avgöra om varje språkljud klassades rätt. Det korta ordet “Really?” fick en enda aktiv form. Käköppningen varierar dessutom med ljudnivån.
+## Verifierade resultat
+
+Samtliga 34 Python-tester passerade lokalt. Ett äldre test blandade till en början ihop den separata diagnostikens enda sampling med Eli-originalets 36. Testet skiljer nu på de två fallen. [GitHub Actions](../benchmarks/eli-v4/actions.json) godkände bygget och den statiska kontrollen i Docker. Video och publicering hoppades över.
+
+![Referens till vänster och verifierad CPU-bild till höger](../benchmarks/eli-v4/comparison.png)

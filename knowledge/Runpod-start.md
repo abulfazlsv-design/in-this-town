@@ -14,11 +14,7 @@ Webbterminalen fungerar, port 8080 svarar och Tini-varningen är löst. Behåll 
 
 ## 1. Förbered den privata mallen
 
-Kopiera följande **Container Image**. Behåll föregående version som historik.
-
-```text
-ghcr.io/abulfazlsv-design/in-this-town:590915fdb1c08b72d98448a8ecc6fb256e9216b4
-```
+Användaren har verifierat rendering, krypterad lagring och hämtning på RTX 4090 före övergången till Eli V4. Behåll dessa inställningar. Vänta med en ny Pod tills en Eli-version finns publicerad och kostnaden är godkänd. Se [[Docker]].
 
 | Fält | Värde |
 |---|---|
@@ -72,12 +68,12 @@ Volymer kan kosta även efter stopp. Runpods lagringssidor anger olika prisuppgi
 
 [Runpods lagringstyper](https://docs.runpod.io/pods/storage/types) · [Network Volume](https://docs.runpod.io/storage/network-volumes) · [Global Volume](https://docs.runpod.io/storage/globalvolume/overview) · [S3](https://docs.runpod.io/storage/s3-api) · [Hemligheter](https://docs.runpod.io/pods/templates/secrets) · [FUSE](https://docs.kernel.org/filesystems/fuse/fuse.html) · [AESGCM](https://cryptography.io/en/latest/hazmat/primitives/aead/#cryptography.hazmat.primitives.ciphers.aead.AESGCM)
 
-## Testprotokoll
+## Historiska testprotokoll före Eli V4
 
-30 tester passerade lokalt. En tidigare CPU-renderad MP4 på 4 946 683 byte sparades fem gånger med simulerat nekat ägarbyte och en mapp med läge 0777. Medianen för lagringsprov, kryptering, skrivning och återläsning var 0,103055 sekunder lokalt. Hämtad fil var identisk byte för byte. Fel hämtningskod gav HTTP 403. Efter ändring av en byte i den krypterade filen fick vi HTTP 404. [Mätvärden](../benchmarks/rtx4090/vault-local.json). Detta säger inget om överföringstiden på Runpods FUSE. Det nya lagringsläget återstår att bekräfta där.
+30 tester passerade lokalt. En tidigare CPU-renderad MP4 på 4 946 683 byte sparades fem gånger med simulerat nekat ägarbyte och en mapp med läge 0777. Medianen för lagringsprov, kryptering, skrivning och återläsning var 0,103055 sekunder lokalt. Hämtad fil var identisk byte för byte. Fel hämtningskod gav HTTP 403. Efter ändring av en byte i den krypterade filen fick vi HTTP 404. [Mätvärden](../benchmarks/rtx4090/vault-local.json). Detta säger inget om överföringstiden på Runpods FUSE. Användaren har senare bekräftat lagring och hämtning på Runpod.
 
 [GitHub Actions](https://github.com/abulfazlsv-design/in-this-town/actions/runs/52613791132) byggde imagen på 57 sekunder och godkände den efter 173 sekunders validering. Kontrollerna körde utan nätverk i containrarna. Båda lagringslägena klarade en åtta bildrutor lång CPU-rendering, omstart och hämtning av MP4, mätvärden och manifest med verifierade kontrollsummor. Testet av det krypterade läget använde en separat Docker-volym med rotägd resultatkatalog i läge 0777 och utan rätt att byta ägare. Ingen Runpod-tjänst eller röstkredit användes.
 
-Vid ett separat lokalt prov med simulerad FUSE-information från monteringen avvisades okrypterat läge, saknad hemlighet och fel nyckel. Två kontroller i följd med samma nyckel lyckades. Testet bekräftar programmets beteende i de fallen. Serverns faktiska låsning, skrivbehörighet för UID 10001 och lagring efter stopp är fortfarande öppna frågor.
+Vid ett separat lokalt prov med simulerad FUSE-information från monteringen avvisades okrypterat läge, saknad hemlighet och fel nyckel. Två kontroller i följd med samma nyckel lyckades. Testet bekräftar programmets beteende i de fallen. Ett lyckat lagringsprov bevisar inte att lås fungerar mellan flera värdar.
 
 Publiceringen av `590915f` tog 79 sekunder efter godkända kontroller. Den publicerade imagen verifierades via GHCR. [Stegtider](../benchmarks/rtx4090/vault-actions.json) · [SHA-256 för imagen](../benchmarks/rtx4090/vault-ghcr.txt)

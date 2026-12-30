@@ -6,11 +6,11 @@ Använd inga betalda GPU-timmar eller röstkrediter utan godkännande. Den här 
 
 ## Kontrollera uppstarten först
 
-Följ [Runpod-start](Runpod-start.md) för den nya imagen, krypterad lagring och säkra mallinställningar. Webbterminalen och port 8080 fungerar på RTX 4090. Den befintliga FUSE-volymen nekar ägarbyte och behåller läge 0777. Kör `town storage-check` före ett jobb.
+Följ [Runpod-start](Runpod-start.md) för krypterad lagring och säkra mallinställningar. Webbterminalen och port 8080 fungerar på RTX 4090. Den befintliga FUSE-volymen nekar ägarbyte och behåller läge 0777. Kör `town storage-check` före ett jobb.
 
 ## Innan nästa godkända prov
 
-1. Använd bilden i [[Runpod-start]]. Behåll bildens startkommando. Ingen animering ska starta vid uppstart. Processen tini håller tjänsten under uppsikt, och Bash finns för interaktiva sessioner. Det tidigare kommandot körde ett test och avslutades.
+1. Vänta på den validerade Eli-versionen enligt [[Docker]]. Behåll bildens startkommando. Ingen animering ska starta vid uppstart. Processen tini håller tjänsten under uppsikt, och Bash finns för interaktiva sessioner. Det tidigare kommandot körde ett test och avslutades.
 2. Montera en **beständig volym på /workspace**. Använd `TOWN_STORAGE=encrypted` och en separat `TOWN_STORAGE_KEY` enligt [[Runpod-start]] för FUSE. Ingen ändring av ägare eller rättigheter behövs. UID 10001 måste kunna skriva på volymen. Läget `private` finns kvar för betrodda filsystem som ger resultatmappen läge 0700 med rätt ägare.
 3. För webbhämtning, använd en separat hemlighet `TOWN_DOWNLOAD_TOKEN`. Skapa exempelvis 48 slumpmässiga bokstäver och siffror i en lösenordshanterare. Koden måste ha 32–128 tecken. Tillåtna tecken är A–Z, a–z, 0–9, understreck och bindestreck. Dela den aldrig i chatt, Git, URL eller en skärmbild. Alla med koden och ett jobbnamn kan hämta det jobbets filer. Rotera koden mellan användare. Utan en giltig kod lyssnar ingen webbserver.
 4. Tillåt bara **8080/http via Runpods HTTPS-proxy**. Öppna ingen publik TCP-port eller egen terminaltjänst. Servern förutsätter `X-Forwarded-Proto: https` på Runpod. Anslut via Connect och välj HTTP-tjänsten. Prova åtkomst innan någon rendering. Den adresseras som `https://<pod-id>-8080.proxy.runpod.net/`.
@@ -18,16 +18,12 @@ Följ [Runpod-start](Runpod-start.md) för den nya imagen, krypterad lagring och
 
 ## Köra, hämta och stoppa
 
-Nedan visas ett kort prov för en redan godkänd GPU-session. Kommandot kör samma 150 bilder som i tidigare test, ingen helfilm. Kör det först när tid och eventuell kostnad är godkända.
-
-```bash
-town submit optix-test --renderer optix --workers 4 --encoder x264 --stop --grace 120
-```
+Vänta med körning tills både video och kostnad är godkända. Utan manus testar verktyget den statiska Eli-scenen med tyst ljud. Spara alltid med ett nytt jobbnamn.
 
 `town submit` startar en fristående process så att en stängd flik inte avbryter jobbet. Följ den utskrivna sökvägen med `tail -f`. `town job` kör i förgrunden. Använd ett nytt jobbnamn varje gång. Tillåtna tecken är bokstäverna a–z och A–Z, siffror, bindestreck och understreck, med bokstav eller siffra först. Jobben får inte skriva över varandra.
 
-- Efter MP4-kontrollen sparas krypterade resultat under `/workspace/town-vault-v1`. Vänta på `Verifierat krypterat jobb optix-test`. Vanliga privata volymer i läget `private` använder fortfarande `/workspace/town-results/optix-test`.
-- Öppna hämtningen i webbläsaren, ange `optix-test` och hämtningskoden och välj `Dialogue.mp4`, `results.json` eller `manifest.json`. Koden skickas med POST. Servern listar inga kataloger. Ingen fil skickas till tredje part.
+- Efter MP4-kontrollen sparas krypterade resultat under `/workspace/town-vault-v1`. Vänta på `Verifierat krypterat jobb eli-test`. Vanliga privata volymer i läget `private` använder fortfarande `/workspace/town-results/eli-test`.
+- Öppna hämtningen i webbläsaren, ange `eli-test` och hämtningskoden och välj `Dialogue.mp4`, `results.json` eller `manifest.json`. Koden skickas med POST. Servern listar inga kataloger. Ingen fil skickas till tredje part.
 - **Automatiskt stopp är valbart.** Använd `--stop` per jobb eller `TOWN_AUTO_STOP=1` för samtliga town-jobb. Utan något av dessa sker inget API-anrop. `--grace 120` ger två minuter för hämtning efter verifiering. Detta är fortsatt aktiv Pod-tid. Välj 0 för omedelbart stopp, vilket även stänger webbtjänsten. Verktyget väntar inte på att en påbörjad nedladdning ska slutföras. En fil kan återhämtas från volymen senare när den åter är tillgänglig.
 - Automatiskt stopp kräver Runpods egna variabler `RUNPOD_POD_ID` och `RUNPOD_API_KEY` med rätt att stoppa just denna Pod. Dessa tas aldrig med i resultatet. Kör på en dedikerad Pod, eftersom stopp även avbryter andra processer på maskinen. Vid stopp skickas bara [Runpods stop-åtgärd](https://docs.runpod.io/pods/manage-pods) till den aktuella Podden. Ingen raderingsåtgärd används.
 - **Kontrollera status i Runpod.** Om jobbet kraschar, skrivningen misslyckas, kontrollsumman ändras eller API:t nekar anropet kan Podden vara igång. Kontrollera loggen. Rädda då eventuell arbetskopia innan du stoppar manuellt. Använd Runpods oberoende [stopptid](https://docs.runpod.io/pods/pod-lifecycle) som skydd vid processfel och planera den med marginal för lagring. [Volymdisk](https://docs.runpod.io/pods/storage/types) överlever ett stopp men försvinner om Podden raderas. Lagringskostnad kan finnas kvar.
@@ -36,4 +32,4 @@ town submit optix-test --renderer optix --workers 4 --encoder x264 --stop --grac
 
 ## För produktion efter godkänd kvalitet
 
-`town job` och `town submit` kan ta `--script /input/manus/script.json`. Utan manus körs provscenen. Montera privata indata separat på en betrodd plats som är läsbar för renderaren. Använd de godkända värdena för `--renderer`, `--workers` och `--encoder`. Båda kodvägarna använder samma Blender- och FFmpeg-funktioner. Den befintliga vägen `python3 dialogue/produce.py ... --benchmark ...` läser även kodarval och antal filterprocesser från ett godkänt v2-resultat. Den kräver fortfarande under 22,5 s per 150 bilder och manuell bildgranskning. Den direkta Python-vägen hanterar inte Pod-stopp eller webbserverns resultatmapp.
+`town job` och `town submit` kan ta `--script /input/manus/script.json`. Utan manus används Eli-riggen. Montera privata indata separat på en betrodd plats som är läsbar för renderaren. Använd de godkända värdena för `--renderer`, `--workers` och `--encoder`. Båda kodvägarna använder samma Blender- och FFmpeg-funktioner. Den befintliga vägen `python3 dialogue/produce.py ... --benchmark ...` läser även kodarval och antal filterprocesser från ett godkänt v2-resultat. Den kräver fortfarande under 22,5 s per 150 bilder och manuell bildgranskning. Den direkta Python-vägen hanterar inte Pod-stopp eller webbserverns resultatmapp.

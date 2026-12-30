@@ -1,36 +1,19 @@
-# Projektregler för In This Town
+# In This Town
 
-Reglerna gäller alla framtida videor i hela projektet.
+Svara på svenska. Läs RESUME.md, knowledge/VAL.md och knowledge/Eli-v4.md innan du ändrar grafik. Projektet ska fungera i molnet utan installationer på användarens dator.
 
-- Använd Blender för att animera och rendera riktiga 3D-scener.
-- Ersätt aldrig Blender med enkel 2D-animation. Om renderingen misslyckas, felsök i Blender och rapportera kvarstående hinder.
-- Använd FFmpeg för videoredigering och komposition av bildlager, klipp och ljud.
-- Återanvänd karaktärsmodeller, miljöer och animationer mellan produktioner. Spara nya resurser separat så att de kan återanvändas.
-- Låt användaren välja memes manuellt per video. Stöd en lista med valda filer och tidpunkter och respektera användarens urval.
-- Förbruka aldrig betalda API-krediter utan användarens uttryckliga godkännande i förväg.
+## Enda godkända visuella standard
 
-## Rendering i molnmiljön
+- Använd endast Eli V4. Originalen är `assets/Eli-Soft-v4.blend` och `assets/Eli-Soft-v4.png`. Arbeta på kopior. `assets/Eli-V4-Rig.blend` är den kontrollerade arbetsriggen för Eli och bakgrundsfiguren Crowd.
+- Bevara rundade armar, axlar, händer, byxor, skor, proportioner, hår, ansikten, stjärntröjor, material, shaders, sol, värld, byggnader, moln, skylt, profilikon, kamera och färghantering. Ändra inte originalen. Poppins-licensen ska följa filerna.
+- Ladda inga modeller, miljöer, riggar eller grafiska förinställningar ur arkivet, tidigare testfilmer, äldre Docker-imager eller gamla arbetskopior. Importera inte kod från `archive/`. Tidigare godkännanden har ersatts. Låt äldre filer och licenser ligga kvar i arkivet.
+- Referensen använder Blender 4.3.2, Cycles, 512 × 910, 36 samplingar, tre studsar och färghanteringen Standard. Efterbehandla med FFmpeg 7.1.5 och `nlmeans=s=6:p=5:r=11`. Lägg inte till färgmättnad eller andra filter vid referenskontroll.
+- Originalbilden och formen är godkända. Rörelse, läppsynk och färdig video kräver egna beslut. Skapa ingen animation, video eller röst i det aktuella steget. Utgå från användarens senaste uttryckliga beställning.
 
-Om Cycles rapporterar att OpenImageDenoise saknas, stäng av brusreduceringen med `bpy.context.scene.cycles.use_denoising = False` och testa en enskild bildruta.
+## Produktion och säkerhet
 
-## Arbetsflöde för In This Town
+Använd Blender för verklig 3D och FFmpeg för komposition och export. Behåll Rhubarb, manuella memer, GPU-val, parallell kodning och krypterad lagring. Använd endast godkända lokala ljudfiler för produktion. Låt tysta figurers munnar vara stilla. Ersätt aldrig Blender med enkel 2D.
 
-- Läs README.md. Använd town.py och scene.py med Blender 4.3.2 och FFmpeg 7.1.5. Behåll 1080 × 1920 och 30 bilder per sekund.
-- Börja med synlig handling under första sekunden. Återanvänd actor, street och pose. Granska händer, fotkontakt, ansiktsuttryck och kamerautsnitt i flera provbilder.
-- Spara privata avsnitt under local/. Använd exporterad ElevenLabs-röst och tidsdata lokalt. Kontrollera munformer mot tal innan godkännande.
-- Kör python3 -m unittest -v vid ändringar. Rendera hela filmen först när användaren beställer den. Kontrollera då även ljud och rörelser med uppspelning och short_qa.py.
-- Bevara licenser i vendor/reels. Kontrollera rättigheter separat för nya resurser.
+Starta ingen Pod, köp inga tjänster och använd inga betalda API- eller röstkrediter utan uttryckligt tillstånd. Skydda hemligheter och spara privata filer under local/. Håll videostegen i GitHub Actions avstängda tills en video har beställts. Säkerställ kostnadsfri tillgång före körning.
 
-## Godkänd stil
-
-Använd assets/Town-1.blend, Town-2.blend och Town-3.blend som original.
-Behåll figurernas geometri, ansikten, frisyrer, kläder, material och ljussättning.
-Arbeta i kopior och jämför med motsvarande PNG. För Kim och Rio utgår
-school.py direkt från Town-2.blend. Behåll fasta munformer vid tystnad.
-
-## Godkänd referens för nya produktioner
-
-School V2 (76c6ba5, assets/School-v2.blend) är stilreferens. Behåll referensfilerna oförändrade.
-Använd dialogflödet för tal. Utgå från samma modeller i Town-2.blend och återanvänd
-blickar, bryn och leder från School V2. Behåll helt stilla mun vid tystnad.
-Använd inte den äldre rekvisitan i nya avsnitt om inte användaren ber om den.
+Kör `python3 -m unittest -v` och `python3 dialogue/verify_eli.py` efter ändringar. De behöver varken ny bildrendering eller video. Dokumentera resultat och kvarstående begränsningar i knowledge/ och RESUME.md. Spara verifierade ändringar på GitHub.

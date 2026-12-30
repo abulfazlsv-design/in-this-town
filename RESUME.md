@@ -1,19 +1,17 @@
-# Fortsätt här – In This Town
+# Fortsätt här – Eli V4
 
-**OptiX vann på RTX 4090. Kontrollera först den nya krypterade lagringen enligt [Runpod-start](knowledge/Runpod-start.md).** Läs AGENTS.md och [Molnrendering](knowledge/Molnrendering.md). Svara på svenska. Skolans Mac ska bara behöva en webbläsare. Inga betalda resurser, inga nya långfilmer, ingen ombyggnad eller kvalitetsförsämring. Ingen process behöver hållas vid liv.
+**Stanna vid stillbild och statisk rigg.** Användaren godkände Eli V4 som enda bildstandard 2026-12-30. Ingen rörelse, video, Pod-start eller betald tjänst är beställd. Läs [beslutet](knowledge/VAL.md), [verifieringen](knowledge/Eli-v4.md) och AGENTS.md.
 
-## Det här är redan klart
+## Klart
 
-- GitHub `abulfazlsv-design/in-this-town`, gren `main`. Kontrollera `git status -sb` och `git log -4 --oneline`. Bevara lokala ändringar. Utgå från nuvarande checkout.
-- Godkänd stil är School V2, `76c6ba5`. Tidigare fungerande dialogmotor och kunskapsbas finns i `3726f61`. Inga original i assets har ändrats under prestandaarbetet.
-- `a409cec` sparar den valbara CPU-profilen fast60, OIDN-installation, jämförelseverktyg och tester. `e99851d` sparar uppmätta värden och de färdiga scenerna. Se [mätprotokoll](knowledge/Prestanda.md), [rådata](benchmarks/dialogue/results.json), [bildjämförelse](benchmarks/dialogue/comparison.png), [testfilm](benchmarks/dialogue/test-60.mp4).
-- Kör inte om 60-fps-testet, bygg inte om riggar, generera inte nytt ljud och skapa ingen ny munkfilm. Originalen, synkroniserad dialog och tidsdata finns i Git. Då passerade 11 Python-tester. Testfilmen kodades från befintlig 60-fps-scen med samma separata renderings- och filtersteg som fast60. Det samlade kommandot för den nya profilen har ännu inte provkörts från början till slut.
-- 540 × 960 vid 30 fps är klart på CPU. Återanvänd [rådata, filmer och jämförelse](benchmarks/cloud540/). För 150 bilder tog Cycles med OIDN 79,693 s och Eevee via llvmpipe 147,816 s inklusive kodning. Upprepa inte dessa prov på samma maskin. Ingen av metoderna klarade målet. Ingen ny standard är vald.
-- Blender-export av ruta 61 via GLB tappade båda arealjusen. Pausa Three.js och Godot. GPU-val i a72db73 är testat utan grafikkort och med simulerade enheter. Alla 13 tester passerade. De första verkliga GPU-tiderna finns nu i [Kodning](knowledge/Kodning.md).
+- Backupgrenen [backup/pre-eli-v4](https://github.com/abulfazlsv-design/in-this-town/tree/backup/pre-eli-v4) är verifierad på GitHub vid `a4fd070`. Den innehåller även den avbrutna festivalprototypen. Använd aldrig den grafiken i aktiv produktion.
+- `bcb82f0` införde Eli V4. En CPU-bild renderades från den oförändrade Blender-filen. Med projektets NLMeans-filter matchade PNG-filen hela referensen byte för byte. [Mätvärden](benchmarks/eli-v4/comparison.json).
+- Båda rollfigurerna har 11 kontroller var i [arbetskopian](assets/Eli-V4-Rig.blend). De 2 179 ursprungliga objekten verifierades efter återöppning. Inga animeringsklipp och inga externa Blender-bibliotek. [Riggkontroll](benchmarks/eli-v4/rig-check.json).
+- Användaren har verifierat RTX 4090, krypterad lagring och hämtning före grafikbytet. Ändra inte den fungerande infrastrukturen. Den tidigare publicerade imagen innehåller den gamla grafiken. Den ska inte användas för Eli.
+- GitHub Actions kör statiska Docker-kontroller vid push. Videotest och GHCR-publicering kräver separat manuell körning med godkännande. Inga äldre GPU-mätvärden gäller för den nya scenen.
 
-## Fortsätt här
+## Nästa steg först efter ny beställning
 
-1. Läs [Kodning](knowledge/Kodning.md) och [Runpod](knowledge/Runpod.md). De tidigare testerna tog 46,30 s med OptiX och 63,76 s med Eevee. Upprepa inte de gamla testerna. Projektet har inga sparade filmer från de körningarna.
-2. Webbterminalen och port 8080 fungerar på riktig RTX 4090. Tini-varningen är löst. FUSE på EUR-IS-2 nekade fchown på rad 70 i 87fd8db och behöll 0777 efter chmod. Upprepa inte de gamla åtgärderna. Följ [Runpod-start](knowledge/Runpod-start.md) för imagen 590915f och de två separata hemligheterna. Under nästa godkända session, kör `town storage-check` först. Verifiera den krypterade lagringen efter omstart när det finns godkänd tillgång. Ingen betald drift, nya volymer, Pod-start eller ElevenLabs-krediter utan uttryckligt godkännande.
-3. Prova först endast OptiX med fyra filterprocesser, x264 fast och samma arkiverade 150 bilder i 540 × 960 och 30 fps. Behåll full grafik. Kontrollera total_s, after_render_s, ffprobe_s och tid för lagring. Sikta på under 22,5 s för 150 bilder. Räkna även med manus, ljud, scenbygge och leverans före ett produktionsbeslut.
-4. Hämta Dialogue.mp4, results.json och manifest.json. Kontrollera SHA-256 och granska rutor 18, 61 och 85 samt hela rörelsen mot benchmarks/cloud540/reference.mp4. Spara inte personliga nycklar eller privata filmer i Git. Verifiera stopp i Runpod. Först därefter kan man bedöma om veryfast eller NVENC behövs. Ingen helfilm förrän kvalitet och prestanda har verifierats.
+1. Kontrollera `git status -sb`, `python3 -m unittest -v` och `python3 dialogue/verify_eli.py`. Det sista återanvänder den sparade råbilden. Rendera inte om referensen i onödan.
+2. För en uttryckligen beställd rörelse, arbeta i en ny kopia av riggen. Använd kontrollerna i [Modeller](knowledge/Modeller.md). Munnen är ett stilla leende i originalet. Utvärdera vilouttryck, fotkontakt, hår, armar, läppsynk och kamera innan något längre klipp.
+3. En framtida videobeställning kräver separat prov av de två nya figurernas tal och kroppsrörelser. Den nuvarande Rhubarb-kopplingen är förberedd men bara provad med tidsdata i enhetstest. Gör inga röstköp. När video har godkänts kan hela Docker-provet och publiceringen genomföras.
