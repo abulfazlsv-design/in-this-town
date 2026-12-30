@@ -66,3 +66,9 @@ Eevee loggade två `EGL_BAD_MATCH` vid start men avslutades med kod 0. Alla tio 
 Efter NLMeans var samtliga tio Cycles-filer byte för byte identiska med referensen. Första Eevee-bilden skilde sig i 420 678 av 465 920 pixlar. Den genomsnittliga absoluta skillnaden var 9,71 av 255 per färgkanal. Molnen fick tydligare plana ytor och skuggorna under hakan och på marken förändrades. **Behåll Cycles och prioritera OptiX** för nästa separat godkända GPU-test enligt [[Docker]]. Tidsmålet är under 0,15 s per bild inklusive kodning.
 
 Testkoden ligger i `tools/eli_benchmark.py` och `tools/eli_probe.py`. Den ingår inte i Docker-imagen. Inga fler CPU-renderingstester är beställda. Använd de sparade mätvärdena.
+
+## RTX 4090 · statiskt grundprov
+
+Användaren rapporterade en lyckad körning med Eli V4 i 512 × 910, 30 fps, Cycles OptiX, 36 samplingar och tre ljusstudsar. **150 bildrutor tog 29,89 s, alltså 0,199 s per färdig ruta** avrundat. Det är 7,39 s över tidsgränsen 22,50 s för samma antal rutor. Testet gick att slutföra men klarade inte produktionsmålet på under 0,15 s per bild. Behåll kvalitetsinställningarna.
+
+[Rapporterade värden](../benchmarks/eli-v4/rtx4090.json). Den ursprungliga results.json och videon ingick inte i rapporten. Inga separata tider för Blender eller FFmpeg och ingen pixelkontroll på GPU kan utläsas. Jämför nästa körning med dessa värden, utan att upprepa grundprovet.
