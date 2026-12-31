@@ -99,7 +99,7 @@ def city():
         (96, 186, 19.5),
         (186, 252, -19),
         (252, 318, 4.35),
-        (318, 372, -27.5),
+        (318, 363, -27.5),  # Block.363 onwards is a separate brick wall
         (1688, 1777, 47),
     ]
     remove = []
@@ -136,7 +136,14 @@ def city():
         delta = Vector((x, 8.7, block.dimensions.z * 0.5)) - block.location
         for o in pieces[k]:
             o.location += delta
-        footprints.append((x - w / 2, x + w / 2))
+        # Check actual geometry, including the offset roof meshes. Origins
+        # and main wall widths alone miss pieces projecting into adjacent lots.
+        extents = [
+            (o.matrix_world @ Vector(v)).x + delta.x
+            for o in pieces[k]
+            for v in o.bound_box
+        ]
+        footprints.append((min(extents), max(extents)))
         shade = palette[k]
         box(x, 5.25, 2.37, w - 0.12, 0.78, 4.68, shade, 0.075, "Shop")
         for side in (-1, 1):
@@ -171,7 +178,11 @@ def city():
             box(x, 4.12, 8.45, 6, 0.1, 0.11, INKBLUE)
     footprints.append((24.5, 39.5))
     spans = sorted(footprints)
-    assert all(l[1] + 0.5 < r[0] for l, r in zip(spans, spans[1:]))
+    gap = min(right[0] - left[1] for left, right in zip(spans, spans[1:]))
+    if gap < 0.25:
+        raise ValueError(f"Overlapping buildings: {spans}")
+    sc["facade_gap"] = gap
+    print("Facade gap", gap)
     box(0, 0, -0.29, 188, 140, 0.39, "78ae8a", 0)
     box(0, -6.1, -0.052, 170, 12.2, 0.104, "525d76", 0, "Main street")
     # Perpendicular road sections meet at the edge, never occupying the same plane.

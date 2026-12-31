@@ -2,7 +2,7 @@
 
 ## The Last 100 Words · helversion
 
-[[The-Last-100-Words-120]] använder Eli V4 i en separat scenkopia. Publik ljudfri Blender-fil och privat arbetsmix. Tretton tider är reserverade för riktiga inspelningar. Granska rörelser och bildkomposition innan någon GPU-tid beställs. Behåll [[The-Last-100-Words]] som tidigare version.
+[[The-Last-100-Words-120]] · 2026-12-31. Eli V4 är fortsatt godkänd standard. Alla 13 privata röstklipp har integrerats. Tre Cycles-bilder och mätningar finns på avsnittssidan. Slutrendering, GPU-kostnad och publicering är ännu inte godkända. Behåll [[The-Last-100-Words]] som tidigare version.
 
 ## 2026-12-30 · Eli V4 · Nice video
 

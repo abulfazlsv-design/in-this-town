@@ -4,9 +4,9 @@
 
 [Obsidian, ljudlista och GPU-kommando](knowledge/The-Last-100-Words-120.md) · [13 inspelningar](shots/last100/episode/recordings.csv) · [Scenkontroll](shots/last100/episode/timing.json)
 
-Hela Blender-tidslinjen är förberedd med 3 600 rutor och 52 kamerainställningar. 48 lokala tester godkända. Arbetskopian är spelbar i privat Forhandsvisning.html. Ingen färdig MP4. Inga nya RunPod-jobb, röstköp eller prestandatester. Fortsätt med filmens innehåll. Utredningen av bildränder är pausad.
+Den privata produktionskopian är Last100-Cycles-Privat.zip. Alla 13 inspelningar är integrerade och verifierade. Återställ privat local/ från paketet om det saknas. Öppna local/feature/master/Episode.blend. Tidigare HTML och paketet Last100-120-Privat.zip saknar slutrösterna. Föregående utkast finns vid `a8a8c6b`.
 
-Återställ privata paketet om local/ saknas. Öppna local/feature/master/Episode.blend. Behåll local/words/master. Nästa steg är att ta emot nio berättarklipp och fyra repliker, markera ordstarter och köra Rhubarb på replikerna. Kontrollera munrörelser och kontakt före slutrendering. Arbetsmixen innehåller den verifierade öppningen och effekter. Export med ofärdigt ljud kräver ett aktivt val.
+49 lokala tester godkända. Tre riktiga Cycles-bilder finns i knowledge/Last100. Invänta användarens bildgranskning och uttryckliga kostnadsgodkännande innan GPU-körning. Använd kommandot på avsnittssidan utan utkastflagga. Ingen slutlig MP4 finns ännu. Kontrollera den färdiga filens rörelser, munformer, ränder och ljud innan publicering. Inga nya röstköp eller prestandatester behövs.
 
 [Öppningen](knowledge/The-Last-100-Words.md) finns kvar på [backupgrenen](https://github.com/abulfazlsv-design/in-this-town/tree/backup/last100-opening-2bf17b2) vid `2bf17b2`. Den tidigare MP4-filen har lämnats av användaren.
 

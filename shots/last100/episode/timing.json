@@ -1,8 +1,8 @@
 {
   "visual_standard": "Eli-Soft-v4",
   "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
-  "scene_sha256": "bd72ee7f57d89c667d12f49e7e305cc7c612437e215d6e042c0a00b0a26ec409",
-  "mix_sha256": "62f488e9c21cdd796725903725e717fabedbf6527706451bab6f381deb85d853",
+  "scene_sha256": "1637c54e1f02ae1d300985076389b35e328ff6c15a0928e3867feeb7f30764e6",
+  "mix_sha256": "214b23996a1f946c50eea1f1b28ad5527d022cfc23187e44f7408854cf2d2ef1",
   "packed_audio_public": 0,
   "frames": 3600,
   "fps": 30,
@@ -13,10 +13,14 @@
   "shots": 52,
   "samples": 36,
   "bounces": 3,
-  "pending_voices": 13,
+  "pending_voices": 0,
   "sampled_frames": 159,
-  "labels": 5938,
-  "caption_frames": 2502,
+  "labels": 5891,
+  "caption_frames": 2306,
   "max_labels": 6,
-  "omitted": 0
+  "omitted": 0,
+  "checked_mouth_frames": 43200,
+  "planted_pairs": 656,
+  "max_ankle_drift": 6.103538908019956e-05,
+  "facade_gap": 0.8334674835205078
 }

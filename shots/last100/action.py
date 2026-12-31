@@ -104,13 +104,16 @@ def expression(a, f, shock, brow, gaze, blink, viseme):
             key(part, "hide_viewport", f, closed)
 
 
-def legs(a, f, t, feet, sway, rise):
+def legs(a, f, t, feet, sway, rise, offsets=None):
     for i, side in enumerate(("R", "L")):
         delta, lift, progress = feet[i]
         hip = a["Hip." + side]
         foot = a["Foot." + side]
         key(hip, "location", f, (i - 0.5, 0, 1.98 + 0.11 * lift))
         v = Vector((-sway, t - delta, -1.58 - rise + 0.055 * lift))
+        if offsets:
+            v.x += offsets[i][0]
+            v.y += offsets[i][1]
         angle = atan2(v.y, -v.z)
         roll = atan2(-v.x, (v.y**2 + v.z**2) ** 0.5)
         rot = Matrix.Rotation(angle, 3, "X") @ Matrix.Rotation(roll, 3, "Y")

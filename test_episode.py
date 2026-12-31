@@ -2,6 +2,7 @@
 
 from contextlib import nullcontext
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from dialogue import eli, render_job
 from docker import pod
-from shots.last100.episode import script
+from shots.last100.episode import script, fetch
 from shots.last100 import story
 
 with patch.object(sys, "path", [str(eli.ROOT / "dialogue"), *sys.path]):
@@ -22,6 +23,44 @@ SCENE = D / "Silent.blend"
 
 
 class Film(unittest.TestCase):
+    def test_verified_download(self):
+        meta = json.loads((D / "timing.json").read_text())
+        self.assertEqual(meta["pending_voices"], 0)
+        self.assertEqual(meta["checked_mouth_frames"], 12 * 3600)
+        self.assertLess(meta["max_ankle_drift"], 0.00015)
+        self.assertGreater(meta["facade_gap"], 0.25)
+        report = json.dumps(
+            dict(scene_sha256=meta["scene_sha256"], frames=3600, method="optix")
+        ).encode()
+        raw = b"fixture"
+        manifest = json.dumps(
+            {
+                "Dialogue.mp4": hashlib.sha256(raw).hexdigest(),
+                "results.json": hashlib.sha256(report).hexdigest(),
+            }
+        ).encode()
+        with (
+            TemporaryDirectory() as work,
+            patch.object(fetch, "HTTPSConnection") as connector,
+        ):
+            dest = Path(work) / "movie.mp4"
+            response = connector.return_value.getresponse.return_value
+            response.status = 200
+            for final in [b"wrong", raw]:
+                payload = [manifest, report, final]
+                response.getheader.side_effect = [str(len(r)) for r in payload]
+                response.read.side_effect = payload
+                args = ("testpod", "last100", "x" * 32, dest)
+                if final != raw:
+                    with self.assertRaises(ValueError):
+                        fetch.collect(*args)
+                    self.assertFalse(dest.exists())
+                else:
+                    fetch.collect(*args)
+                    self.assertEqual(dest.read_bytes(), raw)
+                    with self.assertRaises(FileExistsError):
+                        fetch.collect(*args)
+
     def test_schedule(self):
         slots = script.slots()
         with (D / "recordings.csv").open(encoding="utf-8-sig") as file:

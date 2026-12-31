@@ -20,3 +20,4 @@
 !shots/last100/episode/timing.json
 !shots/last100/episode/script.py
 !shots/last100/episode/recordings.csv
+!shots/last100/episode/fetch.py

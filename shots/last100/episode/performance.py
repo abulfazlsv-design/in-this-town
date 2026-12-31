@@ -158,6 +158,7 @@ def direct(A, f, plan):
         brow=0.12,
         gaze=(0, 0),
         walk=None,
+        travel=None,
         scale=1,
         z=0,
         tilt=0,
@@ -176,6 +177,18 @@ def direct(A, f, plan):
             at, rate, steps, length = walk
             step = (t - at) * rate
             d, feet, move = gait(step, steps, length)
+        # Short steps in any direction, with each support foot fixed relative
+        # to the floor, including the reverse steps away from the embrace.
+        offsets = None
+        if travel:
+            at, duration, steps, dx, dy = travel
+            step = (t - at) * steps / duration
+            progress, targets, move = gait(step, steps, 1 / (steps - 1))
+            x += dx * progress
+            y += dy * progress
+            stride = Matrix.Rotation(-yaw, 3, "Z") @ Vector((dx, dy, 0)) / size
+            offsets = [stride * (distance - progress) for distance, _, _ in targets]
+            feet = [(0, lift, p) for _, lift, p in targets]
         run = bool(walk and walk[1] > 3.7)
         sway = 0.041 * sin(phase) * (1 - move) + move * 0.066 * sin(pi * step) + weight
         rise = 0.096 + move * ((0.102 if run else 0.052) * sin(step * pi) ** 2 - 0.03)
@@ -189,7 +202,7 @@ def direct(A, f, plan):
             + orient @ Vector((sway, -d, rise - 0.028)) * size,
         )
         key(root, "rotation_euler", f, (0, 0, yaw))
-        legs(a, f, d, feet, sway, rise)
+        legs(a, f, d, feet, sway, rise, offsets)
         key(
             a["Torso"],
             "rotation_euler",
@@ -262,9 +275,9 @@ def direct(A, f, plan):
 
     wave = sin(t * 12)
     if t < 24.8:
-        finger = ramp(17.7, 19.36) * (1 - ramp(21.05, 21.64))
-        nod = sum(beat(k, 0.198) for k in (21.67, 22.09, 22.49, 22.91, 23.28))
-        confused = ramp(20.3, 22.74)
+        finger = ramp(19.73, 21.54) * (1 - ramp(22.04, 22.56))
+        nod = sum(beat(k, 0.198) for k in (22.82, 23.24, 23.53, 23.88))
+        confused = ramp(21.61, 23.84)
         pose(
             "Eli",
             116.88,
@@ -314,7 +327,7 @@ def direct(A, f, plan):
             weight=0.06 * sin(t * 4),
             gaze=(show, -0.43),
         )
-        for j, (name, x) in enumerate([("Kit", 215), ("Finn", 225)]):
+        for j, (name, x) in enumerate([("Kit", 213.1), ("Finn", 226.65)]):
             laugh = ramp(26.63 + j * 0.45, 27.67 + j * 0.3)
             q = sin((t + j) * (11 + j * 1.6)) * laugh
             pose(
@@ -329,9 +342,9 @@ def direct(A, f, plan):
                 brow=0.66,
             )
         if title == "Presentation":
-            cam(219.55, 4.6, 12.77 - u, 1.47, 0.35, -1.26, y=1.77)
+            cam(219.65, 4.21, 12.54 - u * 0.72, 1.47, 0.39, -1.26, y=1.77)
         elif title == "Laughter":
-            cam(224.43, 4, 5.93, -1.75, 0.32)
+            cam(226.08, 4, 5.93, -1.75, 0.32)
         else:
             cam(217.4, 4.55, 3.81, 0.26, 0.15, y=1.89)
     elif t < 35.9:
@@ -396,7 +409,7 @@ def direct(A, f, plan):
                 32,
                 -4.9,
                 pi,
-                walk=(41.55, 4.31, 11, 0.911),
+                walk=(41.55, 4.31, 10, 0.91),
                 head=(-0.26, 0, 0.15),
                 shock=0.92,
             )
@@ -526,17 +539,18 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
             squeeze = ramp(81.25, 82.33)
             pose(
                 "Eli",
-                418.4 + 0.84 * squeeze,
+                418.4,
                 -0.44,
                 0.95,
                 scale=0.65,
                 head=(-0.26, 0.21, 0),
                 arms=(-1.28, -1.51),
                 wink=ramp(82, 82.42),
+                travel=(81.25, 1.08, 3, 0.84, 0),
             )
             pose(
                 "Mother",
-                421.52 - 0.82 * squeeze,
+                421.52,
                 0.05,
                 -1.06,
                 head=(0.32, 0.08, 0.2),
@@ -544,6 +558,7 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
                 wide=(0.32, 0.14),
                 tilt=0.21 * squeeze,
                 wink=ramp(82, 82.53),
+                travel=(81.25, 1.08, 3, -0.82, 0),
             )
             cam(420, 3.23, 7.63 - 0.43 * u, 0.64, 0.31, -1.26)
     else:
@@ -553,12 +568,18 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
         enter = ramp(105, 106.27)
         nod = beat(100.38, 0.7)
         panic = beat(112.89, 0.59) + 0.6 * beat(113.72, 0.38)
-        if t < 105.7:
+        if t < 105:
             pose(
                 "Mother",
-                322.53 - 1.42 * hug,
-                -0.53 - 0.47 * hug,
-                -0.72 - 0.43 * hug,
+                322.53 if t < 99.13 else 321.11,
+                -0.53 if t < 99.13 else -1,
+                -0.72,
+                twist=-0.43 * hug,
+                travel=(96.57, 1.55, 4, -1.42, -0.47)
+                if 96.57 <= t < 99.13
+                else (99.13, 1.5, 4, 1.42, 0.47)
+                if t >= 99.13
+                else None,
                 head=(
                     0.155 + cry * 0.165 - 0.28 * nod,
                     0.11 - 0.21 * nod,
@@ -587,21 +608,30 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
             reach = beat(90.45, 0.61) + beat(87.48, 0.5)
             smile = beat(103.2, 0.95)
             gazeup = beat(57.99, 0.85) + beat(91.65, 1.25) + beat(111.15, 0.66)
-            walk = (84.2, 2.23, 7, 0.54) if 84.2 <= t < 87.51 else None
-            ex = -2.08 if t < 84.2 else (-5.35 if walk else -2.11)
-            ey = -0.63 - 1.42 * ramp(84.2, 87) * (1 - ramp(91.4, 95.6))
-            if t >= 95.6:
-                ex = -2.11 + 1.12 * ramp(95.6, 96.9) + 0.09 * hug
-            if t >= 105:
-                ex = -1 + 2.89 * enter
-                ey = -0.41
+            travel = None
+            ex, ey = -2.08, -0.63
+            if 84.2 <= t < 91.4:
+                ex = -5.35
+                travel = (84.2, 2.77, 7, 3.24, -1.42)
+            elif 91.4 <= t < 95.6:
+                ex, ey = -2.11, -2.05
+                travel = (91.4, 1.34, 4, 0, 1.42)
+            elif 95.6 <= t < 105:
+                ex = -2.11
+                travel = (95.6, 1.3, 3, 1.12, 0)
+            elif t >= 105:
+                ex, ey = -0.99, -0.63
+                travel = (105, 1.43, 5, 2.88, 0.22)
             face = 0.82 if t < 105 else 0.82 - enter * 1.62
             lookdown = reach * 0.43 + beat(55, 0.88) * 0.24
             pose(
                 "Eli",
                 320 + ex,
                 ey,
-                pi / 2 if walk else face - 0.95 * reach,
+                face,
+                twist=-0.95 * reach + 0.21 * ramp(84.2, 84.6) * (1 - ramp(86.4, 87))
+                if t < 105
+                else 0,
                 head=(
                     lookdown - 0.32 * gazeup - 0.19 * panic - 0.13 * smile,
                     -0.09 + 0.28 * smile + 0.16 * panic,
@@ -617,7 +647,7 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
                 brow=0.57 - 0.92 * panic,
                 tilt=0.19 * reach + 0.115 * hug + 0.17 * panic,
                 wink=0.89 * hug + 0.9 * smile,
-                walk=walk,
+                travel=travel,
             )
         if 47.7 <= t < 68:
             explain = beat(52.11, 0.61) + beat(53.32, 0.54)
@@ -653,16 +683,16 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
             shrug = beat(107.3, 0.77) + beat(115.84, 1.25)
             pose(
                 "Jay",
-                313.66 if t < 106.5 else 318.39,
+                313.66,
                 -0.63,
-                pi / 2 - 0.82 * enter if t >= 106.5 else pi / 2,
+                pi / 2 - 0.82 * ramp(106.16, 106.68),
                 head=(-0.09 + 0.21 * offer, 0.18 * shrug, 0.2 - 0.26 * shrug),
                 arms=(-0.21 - 0.94 * shrug, -0.18 - 1.14 * offer - 0.86 * shrug),
                 wide=(0.13 + 1.01 * shrug, 0.08 + 0.88 * shrug),
                 brow=0.52,
                 gaze=(0.72, -0.75 * offer),
                 shock=0.31 + 0.44 * shrug,
-                walk=(105, 4.9, 8, 0.691) if t < 106.5 else None,
+                travel=(105, 1.43, 7, 4.73, 0),
             )
         device = 54.1 <= t < 60 or 84.2 <= t < 95.6 or 108.4 <= t < 110.65
         if device:
@@ -712,7 +742,7 @@ def ward(A, pose, stage, cam, hand, point, ramp, beat, title, t, u, wave):
         elif title == "Arrival":
             cam(317.7 + 1.9 * u, 3.35, 13.43 - 1.47 * u, 0.77, 0.62)
         elif title == "Friend":
-            cam(318.38, 4.31, 5.13 - 0.5 * u, 1.13, 0.14, y=-0.62)
+            cam(A["Jay"]["root"].location.x, 4.31, 5.13 - 0.5 * u, 1.13, 0.14, y=-0.62)
         elif title == "Million":
             cam(320, 3.62, 10.96 - 1.1 * u, 0.55, 0.98, y=-0.87)
         elif title == "Receipt":

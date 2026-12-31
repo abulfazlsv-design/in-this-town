@@ -116,7 +116,7 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
         *(
             [
                 "-x264-params",
-                "deblock=1,1:aq-mode=3:aq-strength=0.85",
+                "deblock=1,1:aq-mode=3:aq-strength=0.85:psy=0:no-dct-decimate=1",
                 "-field_order",
                 "progressive",
             ]

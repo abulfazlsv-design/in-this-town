@@ -2,11 +2,17 @@
 
 [[Start]] · [[VAL]] · [[The-Last-100-Words|Öppningen]] · [Ljudlista](../shots/last100/episode/recordings.csv) · [Blenderkontroll](../shots/last100/episode/timing.json)
 
-## Se avsnittet
+## Produktionsversion · 31 december 2026
 
-Öppna den nedladdade privata filen `Forhandsvisning.html` i en modern webbläsare med WebGL 2. Tryck på spelknappen eller välj ett klipp i menyn. Den spelar hela tidslinjen lokalt med Blender-modellernas geometri och nyckelbilder. Färger, ljus, text och skuggor är förenklade. Använd de 20 separata Cycles-bilderna för att bedöma miljöerna. Den slutliga MP4-filen återstår.
+**Alla 13 inspelningar är integrerade.** Granska bilderna före beslut om slutrendering. Ingen ny betald tjänst har använts. Den färdiga MP4-filen, kontroll av ljud och bild i rörelse samt publiceringsbeslut återstår.
 
-Öppna `local/feature/master/Episode.blend` i Blender 4.3.2 för att redigera scenen. Privata paketet innehåller en inpackad arbetsmix i Blender, en fristående WAV och en äldre öppning. Skydda även webbförhandsvisningen eftersom den innehåller privat ljud. GitHub innehåller bara ljudfri scen, kod, tidsplan och dokumentation.
+![Gatan](Last100/Cycles-54.png)
+![Skolan](Last100/Cycles-811.png)
+![Eli på sjukhuset](Last100/Cycles-3398.png)
+
+De tre bilderna kommer från Blender 4.3.2, Cycles CPU i 540 × 960 med 36 samplingar, tre studsar och det ordinarie NLMeans-filtret. De visar ruta 54, 811 och 3398. Gatubilden togs före inläggningen av rösterna efter 15 sekunder. Öppningens ljud, scen och tidpunkter är bevarade. HTML-filen från första utkastet är inaktuell.
+
+Öppna `local/feature/master/Episode.blend` i privata paketet för redigering. GPU-jobbet använder `shots/last100/episode/Silent.blend` och den privata mixen `local/feature/master/dialogue.wav`. Förvara hela paketet privat. GitHub innehåller animeringen utan ljud, kod, tidsplan, kontrollresultat och stillbilder. Se [[VAL]].
 
 ## Klippning och rörelse
 
@@ -23,65 +29,56 @@
 
 V4-originalfilerna är orörda. Scenkopian har tolv roller, sex omplacerade fasader, trottoarer, övergångsställen, butiker, lyktor, träd och bilar. Inomhusmiljöer och fotbollsplan ligger i samma projekt. Räknarna följer huvudena i kamerans koordinater. Pålagd text undviker krockar, skymda ansikten i två motbilder och närbilder på telefon och journal. Tal i berättarspåret kostar inga ord.
 
-## Ljud som återstår
+## Ljud och synk
 
-Nio berättarklipp med användarens sparade röst ”in this town” och fyra repliker saknas. Inga ersättningsröster. Arbetsmixen innehåller öppningen samt 73 nya ljudeffekter. Text och räknare visar manusets ungefärliga rytm utan att tysta munnar talar. Exakt synk kommer efter inspelning. Inspelningslistan anger längsta tid per fil.
+Den tidigare mixens första 720 000 ljudprov är oförändrade. Därefter används de 13 individuella MP3-filerna i Last100-Audio.zip, med verifierade kontrollsummor, 181 ordstarter från ElevenLabs och 74 lokala ljudeffekter. Arkivets alternativa samlingsspår används inte, så rösterna dubbleras inte. Nio berättarklipp med ”in this town” och fyra separata repliker. Mixen har 5 760 000 ljudprov vid 48 kHz, uppmätt −19,5 LUFS och −0,5 dBTP. Varje klipp har fast nivåjustering utan tidssträckning. Mamman behövde cirka +10 dB.
 
-**in this town** · `01_life.wav` · 00:15.00–00:29.30
+Rhubarb 1.14.0 använde separata PCM-kopior för alla fyra repliker. Vilopauser stänger munnen. Räknarna följer talarens egna ordstarter. Starttiderna för läkaren, födelsen, gåvan, vännen och Eli justerades från ljudpaketets förslag för att passa bildklippen. Tabellen anger slutlig placering. MP3-filer har samma basnamn som manusets WAV-platser.
 
-Meet Eli. He's spent his entire life trying to say as little as possible. He orders food by pointing, answers questions by nodding, and once survived an entire school presentation using nothing but pictures.
+| Fil | Roll | Start | Slut |
+|---|---|---|---|
+| 01_life.mp3 | in this town | 00:15.25 | 00:28.77 |
+| 02_call.mp3 | in this town | 00:30.50 | 00:36.02 |
+| 03_discovery.mp3 | in this town | 00:45.10 | 00:51.42 |
+| 04_doctor.mp3 | Doctor | 00:51.55 | 00:54.11 |
+| 05_catch.mp3 | in this town | 00:54.45 | 00:59.65 |
+| 06_file.mp3 | in this town | 01:00.30 | 01:06.06 |
+| 07_birth.mp3 | in this town | 01:08.00 | 01:13.92 |
+| 08_memories.mp3 | in this town | 01:15.40 | 01:21.48 |
+| 09_gift.mp3 | in this town | 01:30.80 | 01:35.12 |
+| 10_mother.mp3 | Mother | 01:40.00 | 01:41.52 |
+| 11_friend.mp3 | Friend (Jay) | 01:46.06 | 01:48.22 |
+| 12_eli.mp3 | Eli | 01:52.45 | 01:53.89 |
+| 13_end.mp3 | in this town | 01:54.80 | 01:59.44 |
 
-**in this town** · `02_call.wav` · 00:30.20–00:36.10
+## Efter godkännande av bilder och GPU-kostnad
 
-But one afternoon, Eli received a message that made him forget all about saving his words.
+Använd den befintliga V4-imagen enligt [[Runpod-start]]. Packa upp den privata kopian på temporär, skyddad lagring med ägare UID 10001 och katalogläge 0700. Lägg aldrig okrypterade ljudfiler på nätverksvolymen. Kontrollera att `town storage-check` visar encrypted och att HTTPS-tjänsten på port 8080 fungerar med ny hämtningskod. Från den privata projektroten startar följande kommando renderingen på en redan godkänd Pod.
 
-**in this town** · `03_discovery.wav` · 00:45.00–00:51.25
+```bash
+python3 -I shots/last100/episode/run.py last100-final-01
+```
 
-His mother had just one word left. And according to the doctor, there was only one way to save her.
+3 600 bilder, 30 fps, 540 × 960, Cycles OptiX, 36 samplingar och tre studsar. FFmpeg 7.1.5, fyra parallella NLMeans-arbetare, x264 fast CRF 8 och AAC. Byte av jobbnamn krävs vid omkörning. Kommandot startar ingen server och begär i sig inget autostopp. Kontrollera Podens stopp och eventuell separat autostoppsinställning. Den befintliga storleksgränsen är 512 MiB. Slutlig storlek och körtid är okända.
 
-**Doctor** · `04_doctor.wav` · 00:51.40–00:53.95
+Hämta via **Connect → HTTP 8080** med jobbnamnet `last100-final-01`, den privata koden och `Dialogue.mp4`. För automatisk hämtning till en separat betrodd dator med Python 3, starta detta under renderingen från samma projektversion och byt PODID mot riktigt id. Ange hämtningskoden i det dolda fältet. Inkludera inga hemligheter i kommandot.
 
-Someone has to give her their words.
+```bash
+python3 -I shots/last100/episode/fetch.py PODID last100-final-01 Last100.mp4
+```
 
-**in this town** · `05_catch.wav` · 00:54.10–00:59.95
+Klienten frågar den befintliga HTTPS-tjänsten efter manifestet i upp till 30 minuter. Den kontrollerar scen, antal rutor, renderare och kontrollsummor innan filen sparas. Tjänsten behöver vara igång vid hämtningen. Klienten påverkar inte Podens drift. Varken publik uppladdning eller automatisk publicering ingår.
 
-But there was a catch. Once you gave your words away, you could never take them back.
+## Verifiering
 
-**in this town** · `06_file.wav` · 01:00.00–01:06.10
+- 49 lokala tester godkända. Blender öppnade de två sparfilerna. Privat mix verifierad byte för byte. Den publika filen saknar ljud. Startkontroll med den riktiga mixen avbröts före GPU-anrop. Hämtningen testades med simulerade svar, inklusive korrupt innehåll.
+- 43 200 kontroller av munform och synlighet mot ljudsignalerna för 12 roller över 3 600 rutor. 159 extra stickprov kring klipp och överföringar. Kontroll av 656 par bildrutor med planterade fötter gav högst 0,000062 Blender-enheters förflyttning hos stödjande vrist. Detta avgör inte hur alla gester upplevs i rörelse.
+- Kameraföljande räknare använder gradvis skalning och tar hänsyn till föregående placering. Alla 5 891 valda placeringar fick plats. 2 306 bildrutor med undertexter. En separat bit tegelvägg följde tidigare med fel hus. Kontroll av fasaderna inklusive tak gav minst 0,833 enheters mellanrum.
+- Den gamla filmen var progressiv. Små hopp vid blockgränser i H.264 var en mätbar källa till ränder. Vid samma indata för tre bildprov sjönk radfelet vid var sextonde rad i jämna områden från 0,717/0,467/0,492 med öppningens CRF 15 till 0,512/0,346/0,372 med nya profilen. Värdena är medelabsolut skillnad mellan komprimeringsfel i intilliggande rader i 8-bitars luma där ursprungsskillnaden är under 5. Gata, klassrum och kram användes för mätningen. Kontrollera rörelse, blockmönster och läppsynk i färdig MP4 före publicering.
 
-Before Eli could make a decision, the doctor recognized his name and opened an old medical record.
+## Ny arbetskopia om redigering behövs
 
-**in this town** · `07_birth.wav` · 01:08.00–01:14.90
-
-Eli had been born with zero words. His mother had given him almost everything she had.
-
-**in this town** · `08_memories.wav` · 01:15.00–01:21.30
-
-For years, Eli thought his mother was just quiet. Now he finally understood why.
-
-**in this town** · `09_gift.wav` · 01:30.45–01:35.50
-
-He gave her ninety-nine words. And kept just one for himself.
-
-**Mother** · `10_mother.wav` · 01:39.20–01:41.95
-
-Why would you do that?
-
-**Friend (Jay)** · `11_friend.wav` · 01:45.70–01:48.25
-
-Bro, why didn't you just ask me?
-
-**Eli** · `12_eli.wav` · 01:52.45–01:53.95
-
-ARE YOU SERIOUS?
-
-**in this town** · `13_end.wav` · 01:54.10–01:59.70
-
-And that was the day Eli realized he really needed to make more friends.
-
-## När ljudet kommer
-
-Producenten lägger inspelningarna under `local/feature/voices/` och mäter ordstarter i varje klipp. Spara en JSON-fil per WAV med samma basnamn. Exempel på format för tre ord är `{"seconds":[0.05,0.42,0.94]}` i sekunder från filens början. Ett värde per blankstegsavgränsat ord. Justera tiderna efter originalet. Inga ord får hamna utanför sin plats. Rhubarb 1.14.0 läser bara karaktärsrepliker och ger munformer. Spara originalmixen från `local/words/master/` oförändrad. Välj ett nytt namn för varje tagning.
+Behåll nuvarande master. I det privata paketet finns de kontrollerade MP3-filerna och ordtiderna redan under `local/feature/voices`. Endast om katalogen saknas, importera användarens paket med `python3 shots/last100/episode/recordings.py /sökväg/Last100-Audio.zip`. Den tidigare privata öppningen i `local/words/master` måste finnas. Använd ett nytt namn för varje tagning.
 
 ```bash
 d=shots/last100/episode
@@ -90,24 +87,6 @@ python3 "$d/soundtrack.py" take02
 blender -b -Y assets/Eli-V4-Rig.blend --python-exit-code 1 -P "$d/build.py" -- "$w"
 blender -b -Y "$w/Episode.blend" --python-exit-code 1 -P "$d/check.py"
 blender -b -Y "$w/Silent.blend" --python-exit-code 1 -P "$d/check.py"
-blender -b -Y "$w/Silent.blend" --python-exit-code 1 -P "$d/preview.py"
 ```
 
-Spara föregående privata master. Granska den nya tagningen, byt sedan till dess katalog som privat master och kopiera enbart kontrollerade Silent.blend och timing.json till `shots/last100/episode/`. Bekräfta att pending_voices är noll före slutproduktion. Kör testerna igen.
-
-## GPU-kommandot efter uttryckligt tillstånd
-
-Använd den befintliga V4-imagen, [[Runpod-start]] och den privata projektmappen under UID 10001, skyddad med läge 0700. Låt hemligheterna stanna i miljön. Använd en ny hämtningskod. Arbetsfilerna får inte läggas okrypterade på nätverksvolymen. Kontrollera krypterad lagring och hämtning före jobbet. Från det privata paketets rot väljer detta kommando uttryckligen arbetsmixen med tomma röstplatser.
-
-```bash
-python3 -I shots/last100/episode/run.py last100-120-01 --draft-audio
-```
-
-För slutversionen utelämnas flaggan och ett nytt jobbnamn används. Exporten avbryts om röster saknas utan uttryckligt val av arbetsmix, scenens kontrollsumma är fel eller WAV-filen inte matchar. 3 600 bilder i 540 × 960, 30 fps, Cycles OptiX, 36 samplingar, tre studsar. FFmpeg 7.1.5 med fyra parallella NLMeans-arbetare, x264 fast CRF 8 och AAC. Hämta Dialogue.mp4 via den befintliga tjänsten. Följ upp stoppet i RunPod. Kommandot begär inte själv autostopp. Befintlig lagringsgräns på 512 MiB gäller fortfarande. Slutlig filstorlek och tid är inte uppmätta.
-
-## Kontroller och begränsningar
-
-- Alla 3 600 rutor ingår i beräkningen av textpositioner. 5 938 placeringar av räknare, som mest sex på en gång. Inga saknade placeringar för de valda synliga huvudena. 2 502 rutor har undertexter.
-- Blender öppnade båda sparfilerna. 159 stickprov kring 52 kamerainställningar och överföringar. Kontroll av arbetsmixens byte, tysta munnar, låst orientering i öppningen och avsaknad av ljud i den publika filen. 48 lokala tester godkända. Den arkiverade V4-referensen matchar efter filtrering.
-- Förhandsbilderna är 270 × 480 med 24 samplingar och lokal OIDN för granskning. Webbläsartestet kontrollerade uppspelning och hopp i tidslinjen. Arbetsvyn kan hoppa över bildrutor på långsamma datorer. Kontrollera särskilt handkontakt, skymda räknare, läppsynk och övergångar i den färdiga filmen.
-- Äldre MP4 är progressiv. En enskild kodningsjämförelse visade lägre avvikelse med det nya x264-valet. Utredningen av tv-liknande ränder pausades på användarens begäran. Ingen garanti om bildytan i rörelse. Inget fullständigt CPU- eller GPU-jobb kördes.
+Efter granskning, byt privat master och motsvarande publika Silent.blend och timing.json tillsammans. Originalen och äldre tagningar ska sparas separat.

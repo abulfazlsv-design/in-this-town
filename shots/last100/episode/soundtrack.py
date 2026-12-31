@@ -5,6 +5,7 @@ import sys, os, math, csv, json, random, subprocess as sp, shutil, wave, hashlib
 from array import array
 import script
 
+
 D = Path(__file__).resolve().parent
 ROOT = D.parents[2]
 RATE = 48000
@@ -89,6 +90,39 @@ def analyse(row, src, work):
     return cues
 
 
+def pause_gate(cues, voice):
+    # A sustained Rhubarb vowel can bridge a real pause. Rest in intervals
+    # below -46 dB relative to peak for >= 60 ms, keeping 10 ms at each edge.
+    threshold = max(map(abs, voice)) * 0.005
+    width = RATE // 100
+    quiet = [
+        max(map(abs, voice[i : i + width])) < threshold
+        for i in range(0, len(voice), width)
+    ]
+    first = None
+    for i, low in enumerate(quiet + [False]):
+        if low and first is None:
+            first = i
+        if low or first is None:
+            continue
+        if i - first >= 6:
+            lo, hi = (first + 1) / 100, (i - 1) / 100
+            new = []
+            for cue in cues:
+                a, b = cue["start"], cue["end"]
+                if b <= lo or a >= hi or cue["value"] == "X":
+                    new.append(cue)
+                    continue
+                if a < lo:
+                    new.append(dict(cue, end=lo))
+                new.append(dict(start=max(a, lo), end=min(b, hi), value="X"))
+                if b > hi:
+                    new.append(dict(cue, start=hi))
+            cues = new
+        first = None
+    return cues
+
+
 def assemble(work):
     os.umask(0o077)
     work.mkdir(parents=True, exist_ok=True)
@@ -110,11 +144,20 @@ def assemble(work):
     }
     for row in rows:
         path = takes / row["file"]
-        row["recorded"] = path.is_file()
+        variants = [p for p in (path, path.with_suffix(".mp3")) if p.is_file()]
+        if len(variants) > 1:
+            raise ValueError(f"Multiple takes for {path.stem}")
+        row["recorded"] = bool(variants)
         row["onsets"] = script.provisional(row)
         if row["recorded"]:
-            cue = path.with_suffix(".json")
-            times = json.loads(cue.read_text())["seconds"]
+            path = variants[0]
+            cue = json.loads(path.with_suffix(".json").read_text())
+            if (
+                cue.get("sha256")
+                and hashlib.sha256(path.read_bytes()).hexdigest() != cue["sha256"]
+            ):
+                raise ValueError("Stale word marks")
+            times = cue["seconds"]
             voice = decode(path)
             if (
                 len(times) != len(row["text"].split())
@@ -127,10 +170,41 @@ def assemble(work):
             if any(a >= b for a, b in zip(row["onsets"], row["onsets"][1:])):
                 raise ValueError("Onsets must increase")
             at = round(row["start"] * RATE)
-            mix[at : at + len(voice)] = voice
+            # Constant gain per take preserves the original phrasing and dynamics.
+            rms = math.sqrt(sum(v * v for v in voice) / len(voice))
+            if rms < 1e-5:
+                raise ValueError(f"Silent recording: {path.name}")
+            gain = min(0.83 / max(map(abs, voice)), 10 ** (-19.8 / 20) / rms)
+            row["gain_db"] = round(20 * math.log10(gain), 3)
+            mix[at : at + len(voice)] = array("f", (v * gain for v in voice))
             if row["role"] != "Narrator":
                 row["speaker"] = row["role"]
-                row["mouth"] = analyse(row, path, work)
+                # Give Rhubarb PCM from the very samples used in the mix, including
+                # any internal silences, with no MP3 decoder delay or retiming.
+                pcm = work / (path.stem + ".wav")
+                sp.run(
+                    [
+                        "ffmpeg",
+                        "-v",
+                        "error",
+                        "-nostdin",
+                        "-y",
+                        "-f",
+                        "f32le",
+                        "-ar",
+                        str(RATE),
+                        "-ac",
+                        "1",
+                        "-i",
+                        "-",
+                        "-c:a",
+                        "pcm_s16le",
+                        str(pcm),
+                    ],
+                    input=voice.tobytes(),
+                    check=True,
+                )
+                row["mouth"] = pause_gate(analyse(row, pcm, work), voice)
         if row["role"] != "Narrator":
             events.setdefault(row["role"], []).extend(row["onsets"])
     rng = random.Random(809)
@@ -147,9 +221,9 @@ def assemble(work):
             mix[a + j] += level * min(1, j / 104) * math.exp(-5 * u) * value
 
     for t, what, hz, dur in [
-        (19.39, "tray", 490, 0.13),
-        (21.64, "nod", 247, 0.12),
-        (22.06, "nod", 260, 0.11),
+        (21.54, "tray", 490, 0.13),
+        (22.82, "nod", 247, 0.12),
+        (23.24, "nod", 260, 0.11),
         (25.3, "chalk", 1630, 0.32),
         (27.5, "desk", 144, 0.2),
         (31.66, "phone", 1140, 0.28),
@@ -185,8 +259,8 @@ def assemble(work):
     for start, steps, dt in [
         (35.9, 25, 0.22),
         (41.62, 9, 0.24),
-        (84.2, 6, 0.37),
-        (105, 7, 0.21),
+        (84.58, 7, 2.77 / 7),
+        (105.18, 7, 1.43 / 7),
     ]:
         for i in range(steps):
             hit(start + i * dt, "step", 109 + (i % 2) * 18, 0.126, 0.097, 0.48)
