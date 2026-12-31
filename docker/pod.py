@@ -390,7 +390,9 @@ def job(argv, vault):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--script", type=Path)
     source.add_argument(
-        "--scene", choices=["hello", "last100"], help="Förberedda Eli V4-scener"
+        "--scene",
+        choices=["hello", "last100", "last100-full"],
+        help="Förberedda Eli V4-scener",
     )
     parser.add_argument(
         "--renderer", choices=["optix", "cuda", "cpu", "eevee"], default="optix"
@@ -403,10 +405,10 @@ def job(argv, vault):
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--grace", type=int, default=0)
     args = parser.parse_args(argv)
-    limit = 450 if args.scene == "last100" else 150
+    limit = {"last100": 450, "last100-full": 3600}.get(args.scene, 150)
     if args.frames is None:
         args.frames = limit
-    if args.scene == "last100" and vault is None:
+    if args.scene in ("last100", "last100-full") and vault is None:
         parser.error("last100 kräver krypterad lagring")
     if (
         not JOB.fullmatch(args.name)

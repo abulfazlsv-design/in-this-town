@@ -25,18 +25,23 @@ def source():
 def verified_cast(scene):
     if not scene.get("shot"):
         return len(scene.objects) == 2201
-    if scene["shot"] == "last100-v1":
+    if scene["shot"] in ("last100-v1", "last100-120"):
+        full = scene["shot"] == "last100-120"
+        actors = ("Kai", "Prince", "Bea", "Jay", "Rue")
+        if full:
+            actors += ("Kit", "Finn", "Mother", "Doctor", "Cash")
         return (
             scene.get("rig_sha256") == RIG_SHA
             and len(scene.objects) == scene.get("v4_objects")
-            and (scene.frame_start, scene.frame_end, scene.render.fps) == (1, 450, 30)
+            and (scene.frame_start, scene.frame_end, scene.render.fps)
+            == (1, 3600 if full else 450, 30)
             and (scene.render.resolution_x, scene.render.resolution_y) == (540, 960)
             and all(
                 f"{name}.Head.001" in scene.objects
                 and scene.objects[f"{name}.Head.001"].data
                 == scene.objects["Head.001"].data
                 and all(f"{name}.{control}" in scene.objects for control in CONTROLS)
-                for name in ("Kai", "Prince", "Bea", "Jay", "Rue")
+                for name in actors
             )
         )
     if scene["shot"] != "hello-v1" or len(scene.objects) != 2258:

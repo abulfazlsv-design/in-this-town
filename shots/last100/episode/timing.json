@@ -1,0 +1,22 @@
+{
+  "visual_standard": "Eli-Soft-v4",
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "scene_sha256": "bd72ee7f57d89c667d12f49e7e305cc7c612437e215d6e042c0a00b0a26ec409",
+  "mix_sha256": "62f488e9c21cdd796725903725e717fabedbf6527706451bab6f381deb85d853",
+  "packed_audio_public": 0,
+  "frames": 3600,
+  "fps": 30,
+  "size": [
+    540,
+    960
+  ],
+  "shots": 52,
+  "samples": 36,
+  "bounces": 3,
+  "pending_voices": 13,
+  "sampled_frames": 159,
+  "labels": 5938,
+  "caption_frames": 2502,
+  "max_labels": 6,
+  "omitted": 0
+}

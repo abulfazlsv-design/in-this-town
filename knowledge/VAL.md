@@ -1,5 +1,9 @@
 # Visuella beslut
 
+## The Last 100 Words · helversion
+
+[[The-Last-100-Words-120]] använder Eli V4 i en separat scenkopia. Publik ljudfri Blender-fil och privat arbetsmix. Tretton tider är reserverade för riktiga inspelningar. Granska rörelser och bildkomposition innan någon GPU-tid beställs. Behåll [[The-Last-100-Words]] som tidigare version.
+
 ## 2026-12-30 · Eli V4 · Nice video
 
 Användaren angav i uppdraget att Eli V4 ersätter den gamla grafiken som **enda godkända visuella standard**. Underlaget är originalfilerna i Eli-v4-Obsidian.zip. Beslutet gäller stillbilden, båda modellernas form, hår, kläder, material, ljus, byggnader, moln och bildens övriga detaljer.

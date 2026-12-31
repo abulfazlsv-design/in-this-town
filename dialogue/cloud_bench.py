@@ -14,27 +14,50 @@ from produce import finish, PRESETS, add_encoding_args
 
 
 def measure(out, method, frames=150, encoder="x264", workers=0, shot=None):
-    episode = shot == "last100"
-    limit = 450 if episode else 150
+    full = shot == "last100-full"
+    episode = full or shot == "last100"
+    limit = 3600 if full else 450 if episode else 150
     if method not in RENDERERS or not 1 <= frames <= limit:
         raise ValueError((method, frames))
     scene = eli.rig_source()
     preset = PRESETS["preview" if episode else "eli"]
     if shot is not None:
-        if shot not in ("hello", "last100") or method != "optix" or frames != limit:
+        if (
+            shot not in ("hello", "last100", "last100-full")
+            or method != "optix"
+            or frames != limit
+        ):
             raise ValueError(f"{shot} requires OptiX and {limit} frames")
         scene = (
-            eli.ROOT / "shots" / shot / ("Silent.blend" if episode else "Hello.blend")
+            eli.ROOT
+            / "shots"
+            / ("last100/episode" if full else shot)
+            / ("Silent.blend" if episode else "Hello.blend")
         )
         eli.check_scene_file(scene)
     out.mkdir(parents=True, mode=0o700)
     if episode:
         mix = Path(
             os.environ.get(
-                "TOWN_EPISODE_AUDIO", eli.ROOT / "local/words/master/dialogue.wav"
+                "TOWN_EPISODE_AUDIO",
+                eli.ROOT
+                / (
+                    "local/feature/master/dialogue.wav"
+                    if full
+                    else "local/words/master/dialogue.wav"
+                ),
             )
         )
         record = json.loads(scene.with_name("timing.json").read_text())
+        if full:
+            if record["frames"] != frames or record["rig_sha256"] != eli.RIG_SHA:
+                raise ValueError("Fel version av avsnittet")
+            if record["pending_voices"] and os.getenv("TOWN_ALLOW_DRAFT") != "1":
+                raise ValueError(
+                    "Inspelningar saknas. Kräver uttryckligt val av arbetsmix."
+                )
+            if encoder == "x264":
+                preset = dict(preset, crf=8, smooth=True)
         if not mix.is_file():
             raise ValueError("Saknar privat mix för The Last 100 Words")
         shutil.copyfile(mix, out / "dialogue.wav")
@@ -77,7 +100,7 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("method", choices=RENDERERS)
     parser.add_argument("--frames", type=int, default=150)
-    parser.add_argument("--scene", choices=["hello", "last100"])
+    parser.add_argument("--scene", choices=["hello", "last100", "last100-full"])
     add_encoding_args(parser)
     args = parser.parse_args()
     measure(

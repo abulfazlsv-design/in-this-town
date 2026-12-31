@@ -113,6 +113,16 @@ def encode(out, preset, encoder="x264", workers=0, producer=None):
         "-b:a",
         "160k",
         *codec(encoder, preset["crf"]),
+        *(
+            [
+                "-x264-params",
+                "deblock=1,1:aq-mode=3:aq-strength=0.85",
+                "-field_order",
+                "progressive",
+            ]
+            if preset.get("smooth") and encoder == "x264"
+            else []
+        ),
         "-movflags",
         "+faststart",
         str(partial),

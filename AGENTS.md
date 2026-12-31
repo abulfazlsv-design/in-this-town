@@ -12,6 +12,8 @@ Svara på svenska. Läs RESUME.md, knowledge/VAL.md och knowledge/Eli-v4.md inna
 
 ## The Last 100 Words
 
+Aktuell version är [120 sekunder](knowledge/The-Last-100-Words-120.md) i shots/last100/episode. Skydda även HTML-förhandsvisningen under local/. Håll arbetsmixen separat från slutmixen. Använd aldrig en ersättningsröst. Bevara den separata 450-rutorsversionen.
+
 Läs knowledge/The-Last-100-Words.md för den beställda scenkopian. Den får egen garderob, miljöutbyggnad, biroller och kamera. Bevara Eli V4-originalen. Skydda inspelningar, mix, privata Blender-filer och paket under local/. Endast kontrollerad Silent.blend får sparas i Git för avsnittet. Använd den levererade berättarrösten och Favela-renare. Generera inga nya röster. Ingen GPU-körning är godkänd.
 
 ## Produktion och säkerhet

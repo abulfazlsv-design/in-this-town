@@ -1,0 +1,120 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last 100 Words · Arbetskopia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#0d121d;color:#eef3ff;display:grid;place-items:center;font:14px system-ui}
+main{width:min(94vw,480px);padding:12px 0} header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+b{font-size:17px}small{color:#ffd457;font-weight:700;letter-spacing:1.6px}
+figure{position:relative;margin:12px auto;width:min(100%,calc((100dvh - 180px)*9/16));aspect-ratio:9/16;overflow:hidden;border-radius:10px}
+canvas{width:100%;height:100%;position:absolute;inset:0} audio{width:100%;height:36px;margin-bottom:8px}select{font:inherit;background:#253249;color:white;border:0;border-radius:6px;padding:7px;max-width:62%}
+p{color:#bbc6de;line-height:1.45;margin:7px 0;font-size:12px}output{font-variant-numeric:tabular-nums}
+</style>
+<main><header><b>The Last 100 Words</b><small>3D · ARBETSKOPIA</small></header>
+<figure><canvas id="screen3d" width="540" height="960"></canvas><canvas id="type" width="540" height="960"></canvas></figure>
+<audio id="sound" controls preload="auto" src="data:audio/mpeg;base64,AUDIO_BASE"></audio>
+<footer><select aria-label="Hoppa till scen" id="shots"></select><output id="frame">Läser in …</output></footer>
+<p id="info">Förenklat ljus och material. Efter 15 s hörs bara effekter. Replikerna visas som text tills de spelats in.</p></main>
+<script>
+async function unpack(s){
+ const stream=new Blob([Uint8Array.from(atob(s),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Response(stream).arrayBuffer()
+}
+async function start(){
+ const g=screen3d.getContext('webgl2',{antialias:true}),ctx=type.getContext('2d');
+ if(!g)throw Error('WebGL 2 behövs för att spela upp scenen.');
+ const data=await unpack("DATA_BIN"),a=new Float32Array(data);
+ const {camera,items,primitives,shots:cuts}=JSON.parse(new TextDecoder().decode(await unpack("DATA_JSON")));
+ const program=g.createProgram();
+ function shader(k,s){
+   const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);
+   if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(program,h)
+ }
+ shader(g.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 pos;layout(location=1) in vec3 normal;
+ uniform mat4 model,cam;out vec3 n;
+ void main(){
+   vec3 p=transpose(mat3(cam))*((model*vec4(pos,1.)).xyz-cam[3].xyz);
+   n=mat3(model)*normal;
+   gl_Position=vec4(p.x*2.567901,p.y*1.444444,-p.z*1.002275-.2002275,-p.z);
+ }`);
+ shader(g.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;in vec3 n;uniform vec4 tint;out vec4 outColor;
+ void main(){
+   vec3 N=normalize(n);float d=max(0.,dot(N,vec3(-.44,-.54,.72)));
+   float k=mix(.72+.38*d+.08*N.z,1.,tint.a);
+   outColor=vec4(k*tint.rgb,1.);
+ }`);
+ g.linkProgram(program);g.useProgram(program);g.enable(g.DEPTH_TEST);g.clearColor(.38,.69,.92,1);
+ const [model,cam,tint]=['model','cam','tint'].map(k=>g.getUniformLocation(program,k));
+ const vao=g.createVertexArray();g.bindVertexArray(vao);
+ for(let t of [g.ARRAY_BUFFER,g.ELEMENT_ARRAY_BUFFER]){
+   g.bindBuffer(t,g.createBuffer());g.bufferData(t,new Uint8Array(data),g.STATIC_DRAW)
+ }
+ g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);
+ const matrices=items.map(()=>new Float32Array(16)),local=new Float32Array(16),tmp=new Float32Array(16);
+ function mult(x,y,z){
+   for(let i=0;i<16;i+=4)for(let r=0;r<4;r++)
+     z[i+r]=x[r]*y[i]+x[r+4]*y[i+1]+x[r+8]*y[i+2]+x[r+12]*y[i+3]
+ }
+ function pose(v,m){
+   const [x,y,z,rx,ry,rz,u,w,h]=v,c=Math.cos,s=Math.sin;
+   const A=c(rx),B=s(rx),C=c(ry),D=s(ry),E=c(rz),F=s(rz);
+   m.set([E*C*u,F*C*u,-D*u,0,(E*D*B-F*A)*w,(F*D*B+E*A)*w,C*B*w,0,(E*D*A+F*B)*h,(F*D*A-E*B)*h,C*A*h,0,x,y,z,1])
+ }
+ function value(f,j,n,hold){
+   if(f<=a[j])return a[j+1];
+   let l=0,r=n;
+   while(l+1<r){let k=(l+r)>>1;if(a[j+2*k]>f)r=k;else l=k}
+   let q=j+2*l;
+   if(hold||r===n)return a[q+1];
+   return a[q+1]+(a[q+3]-a[q+1])*(f-a[q])/(a[q+2]-a[q])
+ }
+ function title([text,highlight,red],v){
+   if(v[2]>=0)return;
+   let x=270+v[0]*693.333,y=480-v[1]*693.333;
+   let size=v[6]*693.333;
+   ctx.font='900 '+size+'px Arial,sans-serif';ctx.lineJoin='round';ctx.textBaseline='middle';
+   ctx.strokeStyle='#100f19';ctx.lineWidth=size*.135;
+   let width=[...text].reduce((w,s)=>w+ctx.measureText(s).width,0);
+   let k=Math.min(1,490/width);
+   ctx.save();ctx.translate(Math.max(width*k/2+6,Math.min(534-width*k/2,x)),y);ctx.scale(k,1);
+   for(let stroke of [true,false]){
+     let start=-width/2;
+     for(let i=0;i<text.length;i++){
+       ctx.fillStyle=red?'#ff3031':highlight[i]==='1'?'#ffdb23':'#fff';
+       if(stroke)ctx.strokeText(text[i],start,0);else ctx.fillText(text[i],start,0);
+       start+=ctx.measureText(text[i]).width;
+     }
+   }ctx.restore()
+ }
+ cuts.forEach(([f,name],i)=>shots.add(new Option(new Date((f-1)*1000/30).toISOString().slice(14,19)+'  ·  '+name,i)));
+ shots.onchange=()=>{sound.currentTime=(cuts[shots.selectedIndex][0]-1)/30+.001};
+ type.onclick=()=>sound.paused?sound.play():sound.pause();
+ let last=0;
+ function show(f){
+   last=f;frame.textContent='Ruta '+f+' / 3600';shots.selectedIndex=cuts.findLastIndex(([k])=>k<=f);
+   ctx.clearRect(0,0,540,960);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+   for(let i=0;i<items.length;i++){
+     const [p,id,b,col,v,tracks,label]=items[i],m=matrices[i];let mat=b;
+     if(tracks.length){
+       for(const [k,j,n,h] of tracks)v[k]=value(f,j,n,h);
+       if(label){title(label,v);continue}
+       pose(v,local);mult(b,local,tmp);mat=tmp
+     }
+     if(p<0)m.set(mat);else mult(matrices[p],mat,m)
+   }
+   const c=matrices[camera];g.uniformMatrix4fv(cam,false,c);
+   for(let i=0;i<items.length;i++){
+     const [,id,,col,v]=items[i];if(id<0||v[9])continue;
+     const [j,ix,n,x,y,z,r]=primitives[id],m=matrices[i];
+     let X=m[0]*x+m[4]*y+m[8]*z+m[12]-c[12],Y=m[1]*x+m[5]*y+m[9]*z+m[13]-c[13],Z=m[2]*x+m[6]*y+m[10]*z+m[14]-c[14];
+     let d=-X*c[8]-Y*c[9]-Z*c[10],pad=r*1.75;
+     if(d+pad<.1||d-pad>88||Math.abs(X*c[0]+Y*c[1]+Z*c[2])>d*.39+pad||Math.abs(X*c[4]+Y*c[5]+Z*c[6])>d*.693+pad)continue;
+     g.vertexAttribPointer(0,3,g.FLOAT,false,24,j*4);g.vertexAttribPointer(1,3,g.FLOAT,false,24,j*4+12);
+     g.uniformMatrix4fv(model,false,m);g.uniform4fv(tint,col);g.drawElements(g.TRIANGLES,n,g.UNSIGNED_INT,4*ix)
+   }
+ }
+ function tick(){const f=Math.min(3600,1+Math.floor(sound.currentTime*30));if(f!==last)show(f);requestAnimationFrame(tick)}
+ tick()
+}
+start().catch(e=>{document.getElementById('info').textContent=e.message;console.error(e)})
+</script></html>

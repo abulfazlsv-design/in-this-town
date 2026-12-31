@@ -1,12 +1,14 @@
 # Fortsätt här – Eli V4
 
-**[Hälsningen](knowledge/Halsningen.md) är förberedd för OptiX och är ännu inte renderad.** Behåll Eli V4 och befintlig infrastruktur. Starta ingen Pod och använd inga betalda resurser. Gör inga fler CPU-renderingsexperiment. Läs AGENTS.md och [beslutet](knowledge/VAL.md).
+## Aktuellt · The Last 100 Words · 120 sekunder
 
-## Aktuellt · The Last 100 Words
+[Obsidian, ljudlista och GPU-kommando](knowledge/The-Last-100-Words-120.md) · [13 inspelningar](shots/last100/episode/recordings.csv) · [Scenkontroll](shots/last100/episode/timing.json)
 
-[Öppningen och kommandon](knowledge/The-Last-100-Words.md) · [450 kontrollerade rutor](shots/last100/timing.json). Denna beställning har förtur framför Hälsningen. 43 lokala tester godkända. Blender-scenen och ljudmixen är förberedda. Ingen MP4 eller GPU-körning ännu.
+Hela Blender-tidslinjen är förberedd med 3 600 rutor och 52 kamerainställningar. 48 lokala tester godkända. Arbetskopian är spelbar i privat Forhandsvisning.html. Ingen färdig MP4. Inga nya RunPod-jobb, röstköp eller prestandatester. Fortsätt med filmens innehåll. Utredningen av bildränder är pausad.
 
-Behåll det privata paketet med Episode.blend, originalinspelningarna, words.json och den verifierade 15-sekundersmixen. GitHub innehåller bara den ljudfria scenen och koden. Ingen röst ska genereras. Kör inga fler prestandaprov. Nästa steg är visuell granskning efter uttryckligt tillstånd för GPU-tid. Följ avsnittets instruktioner för den befintliga imagen, skyddad överföring och krypterad lagring.
+Återställ privata paketet om local/ saknas. Öppna local/feature/master/Episode.blend. Behåll local/words/master. Nästa steg är att ta emot nio berättarklipp och fyra repliker, markera ordstarter och köra Rhubarb på replikerna. Kontrollera munrörelser och kontakt före slutrendering. Arbetsmixen innehåller den verifierade öppningen och effekter. Export med ofärdigt ljud kräver ett aktivt val.
+
+[Öppningen](knowledge/The-Last-100-Words.md) finns kvar på [backupgrenen](https://github.com/abulfazlsv-design/in-this-town/tree/backup/last100-opening-2bf17b2) vid `2bf17b2`. Den tidigare MP4-filen har lämnats av användaren.
 
 ## Klart
 
