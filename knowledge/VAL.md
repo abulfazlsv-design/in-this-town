@@ -2,7 +2,7 @@
 
 ## The Last 100 Words · helversion
 
-[[The-Last-100-Words-120]] · 2026-12-31. Eli V4 är fortsatt godkänd standard. Alla 13 privata röstklipp har integrerats. Tre Cycles-bilder och mätningar finns på avsnittssidan. Slutrendering, GPU-kostnad och publicering är ännu inte godkända. Behåll [[The-Last-100-Words]] som tidigare version.
+[[The-Last-100-Words-120]] · 2026-12-31. Eli V4 är fortsatt godkänd standard. Alla 13 privata röstklipp har integrerats. Tre Cycles-bilder och mätningar finns på avsnittssidan. Användaren har godkänt ruta 54, 811 och 3398 samt en slutrendering av version `84a662b` på RTX 4090 med befintligt RunPod-saldo. Beslutet gäller enbart jobbet `last100-final-01`. Det omfattar inga nya inköp, omkörningar eller publicering. Behåll [[The-Last-100-Words]] som tidigare version.
 
 ## 2026-12-30 · Eli V4 · Nice video
 

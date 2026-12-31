@@ -4,7 +4,7 @@
 
 ## Produktionsversion · 31 december 2026
 
-**Alla 13 inspelningar är integrerade.** Granska bilderna före beslut om slutrendering. Ingen ny betald tjänst har använts. Den färdiga MP4-filen, kontroll av ljud och bild i rörelse samt publiceringsbeslut återstår.
+**Alla 13 inspelningar är integrerade.** Användaren har godkänt de tre bilderna och en slutrendering av `84a662b` enligt [[VAL]]. Jobbet väntar på RunPod-åtkomst. Ingen ny betald tjänst har använts. Den färdiga MP4-filen, kontroll av ljud och bild i rörelse samt publiceringsbeslut återstår.
 
 ![Gatan](Last100/Cycles-54.png)
 ![Skolan](Last100/Cycles-811.png)
@@ -51,7 +51,7 @@ Rhubarb 1.14.0 använde separata PCM-kopior för alla fyra repliker. Vilopauser 
 | 12_eli.mp3 | Eli | 01:52.45 | 01:53.89 |
 | 13_end.mp3 | in this town | 01:54.80 | 01:59.44 |
 
-## Efter godkännande av bilder och GPU-kostnad
+## Godkänd slutrendering på RTX 4090
 
 Använd den befintliga V4-imagen enligt [[Runpod-start]]. Packa upp den privata kopian på temporär, skyddad lagring med ägare UID 10001 och katalogläge 0700. Lägg aldrig okrypterade ljudfiler på nätverksvolymen. Kontrollera att `town storage-check` visar encrypted och att HTTPS-tjänsten på port 8080 fungerar med ny hämtningskod. Från den privata projektroten startar följande kommando renderingen på en redan godkänd Pod.
 

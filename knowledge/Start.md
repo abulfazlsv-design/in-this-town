@@ -2,7 +2,7 @@
 
 Öppna [[VAL]] först. Här finns den aktuella projektinformationen.
 
-- [[The-Last-100-Words-120|The Last 100 Words · 120 sekunder]] är avsnittet som nu granskas.
+- [[The-Last-100-Words-120|The Last 100 Words · 120 sekunder]] har godkända scenbilder och väntar på slutrendering.
 - [[The-Last-100-Words|Öppningen på 15 sekunder]] är sparad separat.
 - [[Eli-v4]] visar originalbilden och den exakta jämförelsen.
 - [[Eli-prestanda]] visar tio bilder per renderare och var tiden gick.

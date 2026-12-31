@@ -6,7 +6,7 @@
 
 Den privata produktionskopian är Last100-Cycles-Privat.zip. Alla 13 inspelningar är integrerade och verifierade. Återställ privat local/ från paketet om det saknas. Öppna local/feature/master/Episode.blend. Tidigare HTML och paketet Last100-120-Privat.zip saknar slutrösterna. Föregående utkast finns vid `a8a8c6b`.
 
-49 lokala tester godkända. Tre riktiga Cycles-bilder finns i knowledge/Last100. Invänta användarens bildgranskning och uttryckliga kostnadsgodkännande innan GPU-körning. Använd kommandot på avsnittssidan utan utkastflagga. Ingen slutlig MP4 finns ännu. Kontrollera den färdiga filens rörelser, munformer, ränder och ljud innan publicering. Inga nya röstköp eller prestandatester behövs.
+49 lokala tester godkända. Tre riktiga Cycles-bilder finns i knowledge/Last100. Bilderna och en GPU-slutrendering av version `84a662b` är godkända enligt [beslutet](knowledge/VAL.md). Jobbet `last100-final-01` har inte startats här. Molnmiljön saknar ansluten RunPod-åtkomst. Innan start, kontrollera att jobbet inte redan körs eller har sparats. Säkerställ privat överföring av mixen, befintlig krypterad lagring, ny hämtningskod och stopp efter verifierad lagring och hämtning. Använd kommandot på avsnittssidan utan utkastflagga. Ingen slutlig MP4 finns ännu. Kontrollera den färdiga filens rörelser, munformer, ränder och ljud innan publicering. Inga nya röstköp eller prestandatester behövs.
 
 [Öppningen](knowledge/The-Last-100-Words.md) finns kvar på [backupgrenen](https://github.com/abulfazlsv-design/in-this-town/tree/backup/last100-opening-2bf17b2) vid `2bf17b2`. Den tidigare MP4-filen har lämnats av användaren.
 
