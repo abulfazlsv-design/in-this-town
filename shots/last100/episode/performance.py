@@ -127,22 +127,9 @@ def props(A):
 starts = [k for k, _ in CUTS]
 
 
-def direct(A, f, plan):
-    i = bisect_right(starts, f) - 1
-    cut, title = CUTS[i]
-    end = starts[i + 1] if i + 1 < len(starts) else 3601
-    u = ease((f - cut) / (end - cut))
+def pose_for_frame(A, f, plan, active):
+    """Reuse the same V4 stance, gait, face and speech controls on other sets."""
     t = (f - 1) / 30
-    active = []
-    placed = set()
-    eye = aim = None
-
-    def stage(name, pos, rot=(0, 0, 0), size=1):
-        p = P[name]
-        placed.add(name)
-        key(p, "location", f, pos)
-        key(p, "rotation_euler", f, rot)
-        key(p, "scale", f, (size,) * 3)
 
     def pose(
         n,
@@ -249,6 +236,28 @@ def direct(A, f, plan):
         )
         vis = mouth_scale([line], n, t) if line and mouth_at(line, t) else None
         expression(a, f, shock, brow, gaze, blink, vis)
+
+    return pose
+
+
+def direct(A, f, plan):
+    i = bisect_right(starts, f) - 1
+    cut, title = CUTS[i]
+    end = starts[i + 1] if i + 1 < len(starts) else 3601
+    u = ease((f - cut) / (end - cut))
+    t = (f - 1) / 30
+    active = []
+    placed = set()
+    eye = aim = None
+
+    def stage(name, pos, rot=(0, 0, 0), size=1):
+        p = P[name]
+        placed.add(name)
+        key(p, "location", f, pos)
+        key(p, "rotation_euler", f, rot)
+        key(p, "scale", f, (size,) * 3)
+
+    pose = pose_for_frame(A, f, plan, active)
 
     def point(n, bone, offset):
         a = A[n]

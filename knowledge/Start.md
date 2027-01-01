@@ -2,6 +2,7 @@
 
 Öppna [[VAL]] först. Här finns den aktuella projektinformationen.
 
+- [[The-Forgotten-Job|The Forgotten Job · 40 sekunder]] är förberedd för ansluten ljud- och GPU-miljö.
 - [[The-Last-100-Words-120|The Last 100 Words · 120 sekunder]] har godkända scenbilder och väntar på slutrendering.
 - [[The-Last-100-Words|Öppningen på 15 sekunder]] är sparad separat.
 - [[Eli-v4]] visar originalbilden och den exakta jämförelsen.

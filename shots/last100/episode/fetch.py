@@ -15,7 +15,7 @@ from urllib.parse import urlencode
 LIMITS = {"manifest.json": 4096, "results.json": 16 << 20, "Dialogue.mp4": 512 << 20}
 
 
-def collect(pod, job, token, dest, wait=1800):
+def collect(pod, job, token, dest, wait=1800, *, timing=None):
     if not re.fullmatch(r"[a-z0-9]{5,40}", pod) or not re.fullmatch(
         r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}", job
     ):
@@ -25,7 +25,9 @@ def collect(pod, job, token, dest, wait=1800):
     if dest.exists():
         raise FileExistsError(dest)
     deadline = time.monotonic() + wait
-    expected = json.loads(Path(__file__).with_name("timing.json").read_text())
+    expected = json.loads(
+        (timing or Path(__file__).with_name("timing.json")).read_text()
+    )
     if expected["pending_voices"]:
         raise ValueError("Ofärdig ljudmix")
 
@@ -69,7 +71,7 @@ def collect(pod, job, token, dest, wait=1800):
     report = json.loads(checked("results.json"))
     if (
         report.get("scene_sha256") != expected["scene_sha256"]
-        or report.get("frames") != 3600
+        or report.get("frames") != expected["frames"]
         or report.get("method") != "optix"
     ):
         raise ValueError("Fel jobb eller scen")

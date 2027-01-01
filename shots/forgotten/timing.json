@@ -1,0 +1,11 @@
+{
+  "visual_standard": "Eli-Soft-v4",
+  "shot": "forgotten",
+  "frames": 1200,
+  "fps": 30,
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "scene_sha256": "f948b05d4709b8288dc52f85f281a9e9c4e66833b8dce5eeeda228c9a601903e",
+  "pending_voices": 9,
+  "music": true,
+  "mix_sha256": "03c8773dfaf92818de69670746e2bf18583ca71323ed0a6c2f720f64a9fe5d12"
+}

@@ -18,9 +18,9 @@ ROLES = {
 }
 
 
-def ensemble():
+def ensemble(roles=ROLES):
     result = {}
-    for n, (color, hair, outfit) in ROLES.items():
+    for n, (color, hair, outfit) in roles.items():
         a = cast.actor(n, color, hair, outfit)
         result[n] = a
         a["size"] = a["root"].scale.x

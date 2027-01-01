@@ -1,6 +1,12 @@
 # Fortsätt här – Eli V4
 
-## Aktuellt · The Last 100 Words · 120 sekunder
+## Aktuellt · The Forgotten Job · 40 sekunder
+
+[Manus, budget, ljud och kommandon](knowledge/The-Forgotten-Job.md). Använd arbetsversionen i `shots/forgotten` och privat `local/forgotten/cut03/Episode.blend`. Musiken ligger under local/forgotten tillsammans med voice-plan.json. För en annan miljö finns dessa två filer i Forgotten-Privat.zip. Behåll mappstrukturen. Läs beslutet i knowledge/VAL.md. Skapa inga ersättningsröster och starta aldrig GPU för arbetsversionen.
+
+49 ordinarie och fyra nya tester godkända. Originalet verifierat. Rösttagningar, verifiering med riktigt tal, liveöverföring, GPU och slutlig MP4 återstår. Inga krediter använda i den här miljön. Ansluten ChatGPT-miljö måste kontrollera priser, köra automatiseringen och stoppa vid fel. Ingen Docker-ombyggnad behövs.
+
+## The Last 100 Words · 120 sekunder
 
 [Obsidian, ljudlista och GPU-kommando](knowledge/The-Last-100-Words-120.md) · [13 inspelningar](shots/last100/episode/recordings.csv) · [Scenkontroll](shots/last100/episode/timing.json)
 

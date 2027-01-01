@@ -14,7 +14,7 @@ W, H = camera.W, camera.H
 
 def prepare(plan):
     spans = {}
-    for lo, hi, group, idx in captions(plan):
+    for lo, hi, group, idx in (captions(plan) if "meme" in plan else ()):
         if lo <= 450:
             for f in range(lo, hi):
                 spans[f] = (group, idx)
@@ -53,7 +53,7 @@ def title(text, color, highlight=None):
     return anchor
 
 
-def track(plan, screen):
+def track(plan, screen, *, caption_y=0.131, caption_size=0.082):
     spans = prepare(plan)
     previous = {}
     prevset = set()
@@ -93,7 +93,7 @@ def track(plan, screen):
             active.add(a)
 
         if f in caps:
-            place(caps[f], 0.5, 0.131, 0.082, 0.86)
+            place(caps[f], 0.5, caption_y, caption_size, 0.86)
             metrics["caption_frames"] += 1
         for name in sorted(
             heads, key=lambda k: (k not in ("Eli", "Crowd", "Mother"), k)
