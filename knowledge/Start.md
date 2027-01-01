@@ -1,5 +1,7 @@
 # In This Town · Eli V4
 
+- [[Me-No-Fat-Me-Fluffy]] är aktuellt. Paus under bildgranskning. Se sparade jobb och fortsättning.
+
 Öppna [[VAL]] först. Här finns den aktuella projektinformationen.
 
 - [[The-Forgotten-Job|The Forgotten Job · 40 sekunder]] är förberedd för ansluten ljud- och GPU-miljö.

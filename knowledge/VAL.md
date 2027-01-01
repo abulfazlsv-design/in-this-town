@@ -1,5 +1,9 @@
 # Visuella beslut
 
+## Me No Fat, Me Fluffy · 2027-01-01
+
+[[Me-No-Fat-Me-Fluffy]] pausad. Användaren gav ordagrann repliklista i chatten och valde ”Klipp efter me fluffy enligt manuset”. Bild och rörelse ej godkända. Behåll stadens identitet och befintlig V4. Privat ljud separat.
+
 ## The Forgotten Job · 2027-01-01
 
 [[The-Forgotten-Job]] har beställts med Eli V4, 40 sekunder och användarens In-This-Town-Bakgrundsmusik.wav. Budget för detta avsnitt är högst 1 USD för RunPod och 500 ElevenLabs-krediter totalt. Planera en tagning per replik och kontrollera kostnaden före start. Inget har förbrukats här. Slutfilen är inte granskad.

@@ -1,0 +1,15 @@
+id,role,text,first_frame,last_frame,status
+01,MOM,"Eli, your hamster is fat!",1,60,"planned, voice missing"
+02,HAMSTER — ORIGINAL MEME,Mommy say me fat. Me no fat. Me fluffy.,61,171,original
+03,NARRATOR,"In this town, everyone is Jamaican. Even my hamster.",271,360,"planned, voice missing"
+04,TOWNSPERSON,Wagwan!,361,377,"planned, voice missing"
+05,ELI,Good morning.,380,411,"planned, voice missing"
+06,NARRATOR,"Everyone suddenly stopped dancing. Apparently, Eli was the only person in town who hadn't understood the assignment.",428,588,"planned, voice missing"
+07,ELI,Yeah man!,590,612,"planned, voice missing"
+08,NARRATOR,"So Eli started copying everyone. The way they talked, the way they danced, even the way they walked. Meanwhile, his hamster was already fitting in perfectly.",616,864,"planned, voice missing"
+09,NARRATOR,"At lunchtime, Eli grabbed three Jamaican beef patties. But when his mom walked in, he panicked.",865,1011,"planned, voice missing"
+10,MOM,ELI?!,1014,1035,"planned, voice missing"
+11,NARRATOR,"Without hesitation, Eli blamed his hamster. The hamster looked completely innocent.",1037,1145,"planned, voice missing"
+12,NARRATOR,"Eventually, Eli stopped pretending and started dancing his own way. And surprisingly, everyone joined him.",1165,1320,"planned, voice missing"
+13,NARRATOR,"Turns out, he didn't need to be someone else to fit in.",1321,1445,"planned, voice missing"
+14,FINAL CAPTION,"Fake it like Eli, or dance like yourself?",1321,1500,screen only

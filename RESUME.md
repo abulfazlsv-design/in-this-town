@@ -1,6 +1,10 @@
 # Fortsätt här – Eli V4
 
-## Aktuellt · The Forgotten Job · 40 sekunder
+## Aktuellt · Me No Fat, Me Fluffy · paus 2027-01-01
+
+Läs [exakt arbetsläge och kvarvarande bilder](knowledge/Me-No-Fat-Me-Fluffy.md) först. Senaste Blender-kopia i shots/fluffy/Fluffy.blend. Kontrollera pågående eller klara bilder lokalt innan du fortsätter. Bildgodkännande först. Privat ljud i local/fluffy och Fluffy-Privat-ljud.zip. Ingen ny budget.
+
+## The Forgotten Job · 40 sekunder
 
 [Manus, budget, ljud och kommandon](knowledge/The-Forgotten-Job.md). Använd arbetsversionen i `shots/forgotten` och privat `local/forgotten/cut03/Episode.blend`. Musiken ligger under local/forgotten tillsammans med voice-plan.json. För en annan miljö finns dessa två filer i Forgotten-Privat.zip. Behåll mappstrukturen. Läs beslutet i knowledge/VAL.md. Skapa inga ersättningsröster och starta aldrig GPU för arbetsversionen.
 
