@@ -32,23 +32,26 @@ with tempfile.TemporaryFile(dir='/tmp') as tmp:
 """
 
 
-def transfer(host, pod):
+def transfer(host, pod, *, episode="forgotten"):
+    if episode not in ("forgotten", "fluffy"):
+        raise ValueError(episode)
+    home = HOME.parent / episode
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}", host) or not re.fullmatch(
         r"[a-z0-9]{5,40}", pod
     ):
         raise ValueError("Expected configured SSH alias and Pod id")
-    archive = HOME / "Forgotten-GPU.zip"
-    timing = HOME / "master/timing.json"
+    archive = home / f"{episode.title()}-GPU.zip"
+    timing = home / "master/timing.json"
     meta = json.loads(timing.read_text())
     if (
         meta["pending_voices"]
         or not meta["music"]
-        or meta["frames"] != 1200
-        or meta["shot"] != "forgotten"
+        or meta["frames"] != (1500 if episode == "fluffy" else 1200)
+        or meta["shot"] != episode
     ):
         raise ValueError("Final mix required")
     with ZipFile(archive) as z:
-        if z.read("local/forgotten/master/timing.json") != timing.read_bytes():
+        if z.read(f"local/{episode}/master/timing.json") != timing.read_bytes():
             raise ValueError("Wrong archive")
     with archive.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()

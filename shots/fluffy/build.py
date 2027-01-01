@@ -1,4 +1,4 @@
-"""Five independent still poses for look approval. Frame numbers are selectors, not episode timing."""
+"""Shared V4 look builder. Add --episode after the output directory to bake the full take."""
 
 import sys, bpy, math
 from pathlib import Path
@@ -21,6 +21,7 @@ from action import key
 from world import box, orb
 from performance import pose_for_frame
 
+episode_mode = "--episode" in sys.argv
 s = bpy.context.scene
 if (
     Path(bpy.data.filepath).resolve() != eli.rig_source()
@@ -113,9 +114,10 @@ for i, pt in enumerate(smile.data):
         v = getattr(pt, attr)
         v.z += 0.061 if i != 1 else -0.012
         v.x *= 1.34
-for f, val in ((1, 0.0), (5, 1.0)):
-    smile.value = val
-    smile.keyframe_insert(data_path="value", frame=f)
+if not episode_mode:
+    for f, val in ((1, 0.0), (5, 1.0)):
+        smile.value = val
+        smile.keyframe_insert(data_path="value", frame=f)
 
 H = hamster.build()
 pouch = box(0, -1.11, 0.538, 1.4, 0.221, 0.524, "1b1f33", 0.13, p=A["Eli"]["Torso"])
@@ -124,10 +126,11 @@ sides = [
     box(dx, -0.815, 0.53, 0.141, 0.557, 0.51, "1b1f33", 0.07, p=A["Eli"]["Torso"])
     for dx in [-0.612, 0.612]
 ]
-for obj in (pouch, rim, *sides):
-    for prop in ["hide_render", "hide_viewport"]:
-        key(obj, prop, 1, True)
-        key(obj, prop, 5, False)
+if not episode_mode:
+    for obj in (pouch, rim, *sides):
+        for prop in ["hide_render", "hide_viewport"]:
+            key(obj, prop, 1, True)
+            key(obj, prop, 5, False)
 pastry = orb(0, 0, 0, 1.07, 0.59, 0.274, "ffac29", name="Beef patty")
 for i in range(-5, 6):
     orb(
@@ -141,10 +144,11 @@ for i in range(-5, 6):
         pastry,
         "Crimp",
     )
-for prop in ["hide_render", "hide_viewport"]:
-    for f, hide in [(1, True), (4, False), (5, True)]:
-        for part in (pastry, *pastry.children):
-            key(part, prop, f, hide)
+if not episode_mode:
+    for prop in ["hide_render", "hide_viewport"]:
+        for f, hide in [(1, True), (4, False), (5, True)]:
+            for part in (pastry, *pastry.children):
+                key(part, prop, f, hide)
 cam = s.camera
 
 
@@ -377,30 +381,35 @@ def pose(f):
         )
 
 
-for f in range(1, 6):
-    pose(f)
-# One type specimen using only the supplied punchline. No estimated speech timing.
-caption = overlay.title("ME FLUFFY.", "ffffff", (3, 10))
-bpy.context.view_layer.update()
-width = max(
-    max(v[0] for v in o.bound_box) - min(v[0] for v in o.bound_box)
-    for o in caption.children
-)
-screen = 36 / 33
-scale = 0.73 * screen * 9 / 16 / width
-key(caption, "scale", 2, (scale * 2.7,) * 3)
-for f, loc in [(1, (0, 0, 2)), (2, (0, screen * 0.29 * 2.7, -2.7)), (3, (0, 0, 2))]:
-    key(caption, "location", f, loc)
-action.flush()
-for item in bpy.data.actions:
-    for fc in item.fcurves:
-        for pt in fc.keyframe_points:
-            pt.interpolation = "CONSTANT"
-s.frame_set(2)
-s["v4_objects"] = len(s.objects)
-assert not bpy.data.libraries and not bpy.data.sounds
-for area in bpy.context.screen.areas:
-    if area.type == "VIEW_3D":
-        area.spaces.active.region_3d.view_perspective = "CAMERA"
-        area.spaces.active.overlay.show_overlays = False
-bpy.ops.wm.save_as_mainfile(filepath=str(out / "Fluffy.blend"), compress=True)
+if episode_mode:
+    import episode
+
+    episode.bake(s, out, A, H, pastry, (pouch, rim, *sides), smile)
+else:
+    for f in range(1, 6):
+        pose(f)
+    # One type specimen using only the supplied punchline. No estimated speech timing.
+    caption = overlay.title("ME FLUFFY.", "ffffff", (3, 10))
+    bpy.context.view_layer.update()
+    width = max(
+        max(v[0] for v in o.bound_box) - min(v[0] for v in o.bound_box)
+        for o in caption.children
+    )
+    screen = 36 / 33
+    scale = 0.73 * screen * 9 / 16 / width
+    key(caption, "scale", 2, (scale * 2.7,) * 3)
+    for f, loc in [(1, (0, 0, 2)), (2, (0, screen * 0.29 * 2.7, -2.7)), (3, (0, 0, 2))]:
+        key(caption, "location", f, loc)
+    action.flush()
+    for item in bpy.data.actions:
+        for fc in item.fcurves:
+            for pt in fc.keyframe_points:
+                pt.interpolation = "CONSTANT"
+    s.frame_set(2)
+    s["v4_objects"] = len(s.objects)
+    assert not bpy.data.libraries and not bpy.data.sounds
+    for area in bpy.context.screen.areas:
+        if area.type == "VIEW_3D":
+            area.spaces.active.region_3d.view_perspective = "CAMERA"
+            area.spaces.active.overlay.show_overlays = False
+    bpy.ops.wm.save_as_mainfile(filepath=str(out / "Fluffy.blend"), compress=True)

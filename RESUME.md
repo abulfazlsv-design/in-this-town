@@ -2,7 +2,9 @@
 
 ## Aktuellt · Me No Fat, Me Fluffy · 2027-01-01
 
-[Fem grafikprov, manus och fortsättning](knowledge/Me-No-Fat-Me-Fluffy.md). Invänta bildgodkännande innan femsekundersprovet. Använd shots/fluffy/Fluffy.blend och knowledge/Fluffy/1.png till 5.png. De äldre arbetskopiorna i local/fluffy/full och approved-look saknar slutliga ärmar. Privat ljud i local/fluffy och Fluffy-Privat-ljud.zip under /workspace/shared/downloads. Tolv talade tagningar återstår. Inga röstköp eller GPU-kostnader godkända. 53 godkända tester och oförändrad V4-referens.
+Grafiken är godkänd. [Hela animationen](shots/fluffy/Silent.blend) är bakad för 50 sekunder och 1 500 rutor. Den tidigare Fluffy.blend har bara grafikproven. Den privata Blender-filen med arbetsmix ligger i local/fluffy/cut03/Episode.blend. Se [Obsidian](knowledge/Me-No-Fat-Me-Fluffy.md) och [överlämning till ChatGPT](shots/fluffy/RTX4090.md).
+
+Nästa steg är de tolv verkliga rösttagningarna, ordtiderna och rörelsegranskning. Behåll originalmemet och musiken. Inga ersättningsröster. Starta inte RunPod från Codex. ChatGPT ansvarar för GPU och kostnadskontroll. 57 tester godkända, V4-original verifierat. Ingen GPU-körning eller slutlig MP4 ännu.
 
 ## The Forgotten Job · 40 sekunder
 

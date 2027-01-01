@@ -391,7 +391,7 @@ def job(argv, vault):
     source.add_argument("--script", type=Path)
     source.add_argument(
         "--scene",
-        choices=["hello", "last100", "last100-full", "forgotten"],
+        choices=["hello", "last100", "last100-full", "forgotten", "fluffy"],
         help="Förberedda Eli V4-scener",
     )
     parser.add_argument(
@@ -405,11 +405,18 @@ def job(argv, vault):
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--grace", type=int, default=0)
     args = parser.parse_args(argv)
-    limit = {"last100": 450, "last100-full": 3600, "forgotten": 1200}.get(args.scene, 150)
+    limit = {
+        "last100": 450,
+        "last100-full": 3600,
+        "forgotten": 1200,
+        "fluffy": 1500,
+    }.get(args.scene, 150)
     if args.frames is None:
         args.frames = limit
-    if args.scene == "forgotten" and (vault is None or args.encoder != "x264"):
-        parser.error("Forgotten kräver krypterad lagring och x264")
+    if args.scene in ("forgotten", "fluffy") and (
+        vault is None or args.encoder != "x264"
+    ):
+        parser.error(f"{args.scene.title()} kräver krypterad lagring och x264")
     if args.scene in ("last100", "last100-full") and vault is None:
         parser.error("last100 kräver krypterad lagring")
     if (

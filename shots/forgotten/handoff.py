@@ -29,13 +29,15 @@ def validate_plan():
     return info
 
 
-def make_bundle(work, archive):
+def make_bundle(work, archive, *, episode="forgotten"):
+    if episode not in ("forgotten", "fluffy"):
+        raise ValueError(episode)
     record = json.loads((work / "timing.json").read_text())
     if (
         record["pending_voices"] != 0
         or record["music"] is not True
-        or record["shot"] != "forgotten"
-        or record["frames"] != END
+        or record["shot"] != episode
+        or record["frames"] != (1500 if episode == "fluffy" else END)
         or record["rig_sha256"] != eli.RIG_SHA
         or record["mix_sha256"] != eli.sha(work / "dialogue.wav")
     ):
@@ -48,7 +50,7 @@ def make_bundle(work, archive):
         ROOT / "docker/__init__.py",
         ROOT / "docker/pod.py",
         ROOT / "docker/vault.py",
-        D / "run.py",
+        ROOT / "shots" / episode / "run.py",
         eli.rig_source(),
         ROOT / "assets/Eli-Poppins-OFL.txt",
         work / "Silent.blend",

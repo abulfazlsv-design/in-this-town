@@ -16,9 +16,14 @@ Rutorna 1–5 i Blender är fem separata poser med egna kamerainställningar. V�
 | ![[Fluffy/4.png\|220]] | Gatuköket, Elis ärmar och pirogen i handen. |
 | ![[Fluffy/5.png\|220]] | Axlarna i dansposen, leendet och hamstern i tröjfickan. |
 
-## Nästa steg
+## Hela animationen · 2027-01-01
 
-Invänta godkännande av bilderna. Vid invändningar ändras endast berörda delar. Efter godkännande görs ett rörelseprov på fem sekunder. Använd originalmemet och kontrollera synk, blinkningar, päls, skuggor och kontakt med underlaget över flera rutor. Vänta sedan på separat godkännande av rörelsen. Ingen betald resurs får startas utan nytt kostnadsgodkännande.
+Användaren godkände grafiken och beställde hela animationen. [Öppna den animerade Blender-filen](../shots/fluffy/Silent.blend). De fem grafiska referenserna ovan ligger kvar i en separat scen. [Överlämning till ChatGPT för RTX 4090](../shots/fluffy/RTX4090.md).
+
+- 50 sekunder, 1 500 bildrutor, 39 kamerainställningar. Hamsterns öron, nos, kinder, nosparti och tassar är separata kontroller. Rörelserna följer Rhubarb och de betonade orden i originalklippet. Eli härmar Bea med fördröjning och dansar sedan i sin egen takt med hamstern i fickan.
+- Tre matklipp, stopp på den oskyldiga blicken och en tyst repris i text. Slutfrågan ligger kvar i 180 rutor. Kameran och hamstern återgår till öppningsposen.
+- Den privata tagningen finns i local/fluffy/cut03/Episode.blend. Musik, effekter och originalmeme är inbäddade. Git innehåller den ljudfria animationen, koden och kontrollsummorna. Behåll tolv tomma röstplatser tills riktiga inspelningar finns. Tiderna för övriga undertexter är preliminära.
+- 49 ordinarie tester, fyra från Forgotten och fyra för Fluffy gick igenom. Båda scenerna öppnades i Blender. 12 000 kontroller av människornas munlägen per fil, packat ljud, titel, loop och tre piroger verifierades. Små Cycles-bilder granskades på CPU. OptiX-val och spärr mot ofullständig mix testades lokalt med simulerad renderingsstart. Rörelse i uppspelning, riktiga rösttagningar, GPU, överföring och slutlig MP4 återstår.
 
 ## Kontroller och ändringar
 

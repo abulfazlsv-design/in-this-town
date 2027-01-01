@@ -2,7 +2,7 @@
 
 ## Me No Fat, Me Fluffy · 2027-01-01
 
-[[Me-No-Fat-Me-Fluffy]] har fem renderade grafikprov för granskning. Användaren gav ordagrann repliklista i chatten och valde ”Klipp efter me fluffy enligt manuset”. Bild och rörelse ej godkända. Behåll stadens identitet och befintlig V4. Privat ljud separat.
+[[Me-No-Fat-Me-Fluffy]] har godkänd grafik. Användaren skrev ”Jag godkänner grafiken. Fortsätt med animationen för hela avsnittet enligt vårt manus.” och ”Starta ingen RunPod själv. ChatGPT hanterar GPU-renderingen.” De fem referensbilderna i Git-version 16085cb ligger kvar. Bevara originalmemet klippt efter ”me fluffy”, Island Pocket, Eli V4, staden och exakt manus. Rörelsen och slutfilen är inte godkända ännu. Inget kostnadsbeslut för det här avsnittet.
 
 ## The Forgotten Job · 2027-01-01
 

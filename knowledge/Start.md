@@ -1,6 +1,6 @@
 # In This Town · Eli V4
 
-- [[Me-No-Fat-Me-Fluffy]] är aktuellt. Fem Cycles-bilder väntar på bildgodkännande.
+- [[Me-No-Fat-Me-Fluffy]] är aktuellt. Grafiken är godkänd. Hela animationen är förberedd. Tolv rösttagningar och GPU-rendering återstår.
 
 Öppna [[VAL]] först. Här finns den aktuella projektinformationen.
 

@@ -1,0 +1,12 @@
+{
+  "visual_standard": "Eli-Soft-v4",
+  "shot": "fluffy",
+  "frames": 1500,
+  "fps": 30,
+  "rig_sha256": "562429d03ec12cb20ef96d7ccbd24b00e128e9a42929686e022ce766128e55dd",
+  "scene_sha256": "eed67dd63838c78d43f97f1907da4a3250e859a6088ff40f0d6687847e47f5d1",
+  "pending_voices": 12,
+  "music": true,
+  "mix_sha256": "69ffee4c6c9f414f5ddc9314861419c84435e617fba828e9849bf59aca708b81",
+  "cuts": 39
+}

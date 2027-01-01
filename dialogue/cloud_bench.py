@@ -15,16 +15,21 @@ from produce import finish, PRESETS, add_encoding_args
 
 def measure(out, method, frames=150, encoder="x264", workers=0, shot=None):
     full = shot == "last100-full"
-    kitchen = shot == "forgotten"
-    episode = kitchen or full or shot == "last100"
-    limit = 1200 if kitchen else 3600 if full else 450 if episode else 150
+    private = shot in ("forgotten", "fluffy")
+    episode = private or full or shot == "last100"
+    limit = {
+        "last100": 450,
+        "last100-full": 3600,
+        "forgotten": 1200,
+        "fluffy": 1500,
+    }.get(shot, 150)
     if method not in RENDERERS or not 1 <= frames <= limit:
         raise ValueError((method, frames))
     scene = eli.rig_source()
     preset = PRESETS["preview" if episode else "eli"]
     if shot is not None:
         if (
-            shot not in ("hello", "last100", "last100-full", "forgotten")
+            shot not in ("hello", "last100", "last100-full", "forgotten", "fluffy")
             or method != "optix"
             or frames != limit
         ):
@@ -35,8 +40,8 @@ def measure(out, method, frames=150, encoder="x264", workers=0, shot=None):
             / ("last100/episode" if full else shot)
             / ("Silent.blend" if episode else "Hello.blend")
         )
-        if kitchen:
-            scene = eli.ROOT / "local/forgotten/master/Silent.blend"
+        if private:
+            scene = eli.ROOT / f"local/{shot}/master/Silent.blend"
         eli.check_scene_file(scene)
     out.mkdir(parents=True, mode=0o700)
     if episode:
@@ -52,7 +57,7 @@ def measure(out, method, frames=150, encoder="x264", workers=0, shot=None):
             )
         )
         record = json.loads(scene.with_name("timing.json").read_text())
-        if kitchen:
+        if private:
             mix = scene.with_name("dialogue.wav")
             if (
                 record.get("shot") != shot
@@ -61,9 +66,9 @@ def measure(out, method, frames=150, encoder="x264", workers=0, shot=None):
                 or encoder != "x264"
             ):
                 raise ValueError(
-                    "Forgotten kräver originalmusik, alla nio röster och x264"
+                    f"{shot.title()} kräver originalmusik, alla inspelningar och x264"
                 )
-        if full or kitchen:
+        if full or private:
             if record["frames"] != frames or record["rig_sha256"] != eli.RIG_SHA:
                 raise ValueError("Fel version av avsnittet")
             if record["pending_voices"] and os.getenv("TOWN_ALLOW_DRAFT") != "1":
@@ -115,7 +120,7 @@ if __name__ == "__main__":
     parser.add_argument("method", choices=RENDERERS)
     parser.add_argument("--frames", type=int, default=150)
     parser.add_argument(
-        "--scene", choices=["hello", "last100", "last100-full", "forgotten"]
+        "--scene", choices=["hello", "last100", "last100-full", "forgotten", "fluffy"]
     )
     add_encoding_args(parser)
     args = parser.parse_args()
