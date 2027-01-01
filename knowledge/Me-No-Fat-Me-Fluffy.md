@@ -2,21 +2,35 @@
 
 [[VAL]] · [[Eli-v4]] · [[The-Forgotten-Job]]
 
-## Paus 2027-01-01
+## Grafikprov 2027-01-01
 
-Användaren vill fortsätta efter en paus. Hämta [redigerbar Blender-scen](../shots/fluffy/Fluffy.blend), [ordagrant manus](../shots/fluffy/Script.txt) och [tidsplan](../shots/fluffy/Cues.csv). Bevara den senaste repliklistan från chatten. 50 s, 1 500 rutor, 30 fps. Inga nya kostnader godkända. Grafik och rörelse väntar på separata godkännanden.
+Fem bilder för granskning. [Redigerbar Blender-scen](../shots/fluffy/Fluffy.blend) · [Ordagrant manus](../shots/fluffy/Script.txt) · [Tidsplan](../shots/fluffy/Cues.csv)
+
+Rutorna 1–5 i Blender är fem separata poser med egna kamerainställningar. Välj en ruta i tidslinjen för att öppna respektive bild. Projektet innehåller inga röstinspelningar. Den planerade filmen är 50 sekunder och 1 500 rutor. Budgeten för föregående avsnitt gäller endast det avsnittet.
+
+| Bild | Att granska |
+|---|---|
+| ![[Fluffy/1.png\|220]] | Mammans pekning, Elis blick och hamsterns synliga ögon. |
+| ![[Fluffy/2.png\|220]] | Hamsterns päls, kinder, nos och typsnittets placering. |
+| ![[Fluffy/3.png\|220]] | Färg, skuggor och bakgrundsfigurer på den befintliga gatan. |
+| ![[Fluffy/4.png\|220]] | Gatuköket, Elis ärmar och pirogen i handen. |
+| ![[Fluffy/5.png\|220]] | Axlarna i dansposen, leendet och hamstern i tröjfickan. |
 
 ## Nästa steg
 
-1. Kontrollera knowledge/Fluffy och local/fluffy innan någon rendering startar. Bild 2 är klar. Första versionen av 1 har handen framför ögat och ska inte levereras. Korrigerad arm finns i den sparade scenen. CPU-jobben för korrigerad 1 samt 5, 4, 3 var igång vid pausen. De kan avbrytas om miljön stängs. Kontrollera local/fluffy/approved-look/check.log för 1 och local/fluffy/full.log för övriga. Godta bara färdigskrivna bilder. Korrigerad 1 kommer från local/fluffy/approved-look/1.png, aldrig local/fluffy/full/1.png. För 5, 4, 3 ligger råbilderna under local/fluffy/full/. Kontrollera kopiorna i knowledge/Fluffy mot råbilderna efter FFmpeg. Ersätt äldre 1. Spara nya färdiga bilder i Git.
-2. Öppna shots/fluffy/Fluffy.blend i Blender 4.3.2. Rutorna 1 till 5 väljer fem fristående poser, ingen färdig animation. Återskapa endast saknade bilder med befintliga shots/last100/episode/stills.py. Exempel för saknad ruta 3 från projektroten
+Invänta godkännande av bilderna. Vid invändningar ändras endast berörda delar. Efter godkännande görs ett rörelseprov på fem sekunder. Använd originalmemet och kontrollera synk, blinkningar, päls, skuggor och kontakt med underlaget över flera rutor. Vänta sedan på separat godkännande av rörelsen. Ingen betald resurs får startas utan nytt kostnadsgodkännande.
+
+## Kontroller och ändringar
+
+- Samma V4-rigg, butiker och gatuplan som tidigare. Jämför [tidigare gata](Last100/Cycles-54.png) och [Eli i Sunny Buns](Forgotten/8.png). Den nya scenen har varmare ljus, marknadsstånd och växtlighet. Eli bär sin mörka tröja.
+- Mammans arm är höjd för att lämna hamsterns ansikte synligt. Ärmarna på Eli, Finn och Bea fick ett extra lager tyg vid axelleden och innanför manschetten. Elis leende använder originalets slutna munlinje.
+- Alla fem bilder är renderade i Cycles på CPU. För 1, 3, 4 och 5 renderades de ändrade områdena på nytt med samma kamera och 36 samplingar. FFmpeg sammanfogade dem med respektive ursprungsbild före filtret `nlmeans=s=6:p=5:r=11`. Bild 2 är den tidigare färdiga närbilden. Blender-filen har GPU-valet kvar.
+- Blender 4.3.2 kan öppna den sparade scenen utan externa länkar. Poppins Bold är inbäddat. Vid behov kan hela rutor återskapas från projektroten. Använd bara de nummer som behöver renderas.
 
 ```bash
-blender -b -Y shots/fluffy/Fluffy.blend --python-exit-code 1 -P shots/last100/episode/stills.py -- local/fluffy/missing 100 36 3
-ffmpeg -v error -y -i local/fluffy/missing/3.png -vf nlmeans=s=6:p=5:r=11 -frames:v 1 knowledge/Fluffy/3.png
+blender -b -Y shots/fluffy/Fluffy.blend --python-exit-code 1 -P shots/last100/episode/stills.py -- local/fluffy/recheck 100 36 5
+ffmpeg -v error -i local/fluffy/recheck/5.png -vf nlmeans=s=6:p=5:r=11 -frames:v 1 local/fluffy/recheck/5-final.png
 ```
-
-3. Granska pekningen, närbilden, gatan, gatuköket och fickan. Visa alla fem bilder för godkännande. Först därefter fem sekunders rörelseprov. Vänta sedan på separat godkännande inför hela filmen. Kontrollera kostnader och behörigheter igen för detta avsnitt.
 
 ## Bild och ljud
 

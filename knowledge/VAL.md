@@ -2,7 +2,7 @@
 
 ## Me No Fat, Me Fluffy · 2027-01-01
 
-[[Me-No-Fat-Me-Fluffy]] pausad. Användaren gav ordagrann repliklista i chatten och valde ”Klipp efter me fluffy enligt manuset”. Bild och rörelse ej godkända. Behåll stadens identitet och befintlig V4. Privat ljud separat.
+[[Me-No-Fat-Me-Fluffy]] har fem renderade grafikprov för granskning. Användaren gav ordagrann repliklista i chatten och valde ”Klipp efter me fluffy enligt manuset”. Bild och rörelse ej godkända. Behåll stadens identitet och befintlig V4. Privat ljud separat.
 
 ## The Forgotten Job · 2027-01-01
 

@@ -1,8 +1,8 @@
 # Fortsätt här – Eli V4
 
-## Aktuellt · Me No Fat, Me Fluffy · paus 2027-01-01
+## Aktuellt · Me No Fat, Me Fluffy · 2027-01-01
 
-Läs [exakt arbetsläge och kvarvarande bilder](knowledge/Me-No-Fat-Me-Fluffy.md) först. Senaste Blender-kopia i shots/fluffy/Fluffy.blend. Kontrollera pågående eller klara bilder lokalt innan du fortsätter. Bildgodkännande först. Privat ljud i local/fluffy och Fluffy-Privat-ljud.zip. Ingen ny budget.
+[Fem grafikprov, manus och fortsättning](knowledge/Me-No-Fat-Me-Fluffy.md). Invänta bildgodkännande innan femsekundersprovet. Använd shots/fluffy/Fluffy.blend och knowledge/Fluffy/1.png till 5.png. De äldre arbetskopiorna i local/fluffy/full och approved-look saknar slutliga ärmar. Privat ljud i local/fluffy och Fluffy-Privat-ljud.zip under /workspace/shared/downloads. Tolv talade tagningar återstår. Inga röstköp eller GPU-kostnader godkända. 53 godkända tester och oförändrad V4-referens.
 
 ## The Forgotten Job · 40 sekunder
 

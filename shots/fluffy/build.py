@@ -71,6 +71,52 @@ roles = {
     for n in ("Finn", "Mother", "Bea", "Jay", "Rue", "Kai", "Eli", "Crowd")
 }
 A = actors.ensemble(roles)
+
+
+def fit_jacket(actor, color):
+    """Keep the original hand and cover the shoulder pivot as the arm rises."""
+    for side, sign in (("R", -1), ("L", 1)):
+        joint = actor["Shoulder." + side]
+        box(
+            sign * 1.195,
+            0,
+            1.50,
+            0.924,
+            1.01,
+            0.839,
+            color,
+            0.245,
+            name="Shoulder seam",
+            p=actor["Torso"],
+        )
+        # The long sleeve's rounded corners exposed the square arm underneath.
+        box(
+            0, 0, -0.54, 1.047, 1.069, 1.501, color, 0.092, name="Inner sleeve", p=joint
+        )
+        for part in joint.children:
+            if "Cuff" in part.name:
+                part.scale.x = 1.13
+                part.scale.y = 1.134
+                part.scale.z = 1.16
+
+
+for name in ("Eli", "Bea", "Finn"):
+    fit_jacket(A[name], actors.ROLES[name][0])
+
+# A closed smile uses the same three points, material and stroke as the V4 lip.
+lip = A["Eli"]["lip"]
+lip.data = lip.data.copy()
+lip.shape_key_add(name="Neutral")
+smile = lip.shape_key_add(name="Closed smile")
+for i, pt in enumerate(smile.data):
+    for attr in ("co", "handle_left", "handle_right"):
+        v = getattr(pt, attr)
+        v.z += 0.061 if i != 1 else -0.012
+        v.x *= 1.34
+for f, val in ((1, 0.0), (5, 1.0)):
+    smile.value = val
+    smile.keyframe_insert(data_path="value", frame=f)
+
 H = hamster.build()
 pouch = box(0, -1.11, 0.538, 1.4, 0.221, 0.524, "1b1f33", 0.13, p=A["Eli"]["Torso"])
 rim = box(0, -1.14, 0.757, 1.42, 0.236, 0.093, "363950", 0.04, p=A["Eli"]["Torso"])
